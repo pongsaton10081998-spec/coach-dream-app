@@ -280,6 +280,56 @@ h1,h2,.big,.count{color:#fff}
 .card .opill,.ex .opill{color:#7A5C0C;background:rgba(184,144,26,.14);border-color:rgba(184,144,26,.35)}
 .card .kick,.sheet .kick{color:#8A6A10}
 .thumb{background:#0E0F14}
+
+/* ═══ ฟีเจอร์เพิ่ม ═══ */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.suggest{margin-top:8px;font-size:14px;color:#2C3149;background:rgba(184,144,26,.12);border:1px solid rgba(184,144,26,.30);border-radius:12px;padding:8px 12px}
+.suggest b{color:#7A5C0C}
+.bestline{margin-top:6px;font-size:12px;color:#4A5068}
+.prb{display:inline-block;margin-left:4px;font-size:10px;font-weight:800;color:#14120A;background:linear-gradient(180deg,#F0CD66,#D4AF37);border-radius:6px;padding:1px 5px;vertical-align:middle;font-family:Inter,sans-serif}
+.mission{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #E7E9F0;font-size:14px;color:#15182B}
+.mission .mut{margin-left:auto}
+.mission .mk{width:24px;height:24px;border-radius:50%;border:2px solid #C9CDD8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none}
+.mission.mdone .mk{background:#0E0F14;border-color:#0E0F14;color:#E7C65A}
+.mission.mdone>span:nth-child(2){color:#4A5068;text-decoration:line-through}
+.streak{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#2C3149;flex-wrap:wrap}
+.streak .fire{font-family:Inter,sans-serif;font-weight:800;font-size:18px;color:#7A5C0C}
+.streak .mut{margin-left:auto}
+.g12{display:grid;gap:5px;margin-top:10px;align-items:center}
+.gh12{font-size:11px;color:#4A5068;text-align:center;font-weight:700}
+.gw12{font-size:12px;font-weight:800;color:#2C3149;font-family:Inter,sans-serif}.gw12.now{color:#7A5C0C}
+.gs12{font-size:11px;color:#4A5068;text-align:right;font-family:Inter,sans-serif}
+.gc12{height:30px;border-radius:8px;border:1px solid #DDE1EC;background:#F3F4F8;color:#15182B;font-weight:800;font-size:13px;padding:0;display:inline-block;width:100%}
+.gc12.done{background:#0E0F14;border-color:#0E0F14;color:#E7C65A}
+.gc12.part{background:rgba(184,144,26,.18);border-color:rgba(184,144,26,.45);color:#7A5C0C}
+.gc12.fut{opacity:.45}
+.legend12{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#4A5068}
+.legend12 span{display:flex;align-items:center;gap:6px}.legend12 i{width:16px;height:16px;border-radius:5px}
+.vbar{display:grid;grid-template-columns:90px 1fr 64px;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:#15182B}
+.vbar .vt{position:relative;height:12px;background:#ECEEF3;border-radius:6px;overflow:hidden}
+.vbar .vt i{position:absolute;left:0;top:0;bottom:0;background:#C9CDD8;border-radius:6px}
+.vbar .vt i.ok{background:linear-gradient(90deg,#D4AF37,#F0CD66)}
+.vbar .vt b{position:absolute;top:0;bottom:0;background:rgba(184,144,26,.14);border-left:1px dashed rgba(138,106,16,.5);border-right:1px dashed rgba(138,106,16,.5)}
+.vbar .vv{text-align:right;color:#4A5068;font-size:12px}
+.brow{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid #E7E9F0;font-size:14px;color:#15182B;flex-wrap:wrap}
+.brow>span:first-child{flex:1;min-width:40%}.brow b{font-family:Inter,sans-serif}
+.sheet .brow{border-color:#E3E6EF}
+.field.mini{height:36px;width:auto;margin:0;padding:0 10px;font-size:14px}
+.pct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.pct>div{background:#F3F4F8;border-radius:10px;padding:8px;text-align:center}
+.pct b{display:block;font-family:Inter,sans-serif;font-size:16px;color:#15182B}.pct span{font-size:11px;color:#4A5068}
+.plates{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pl{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-family:Inter,sans-serif;font-weight:800;font-size:13px;color:#fff;background:#2C3149;min-width:34px;height:64px;padding:0 6px}
+.pl.p25{background:#B3261E;height:84px}.pl.p20{background:#1F4FA8;height:80px}.pl.p15{background:#C9A12E;color:#14120A;height:74px}.pl.p10{background:#2E7D32;height:68px}.pl.p5{background:#F4F4F6;color:#15182B;height:56px;border:1px solid #C9CDD8}.pl.p2_5{background:#0E0F14;height:48px}.pl.p1_25{background:#8A8FA3;height:42px}
+.shprev{margin-top:12px;border-radius:16px;overflow:hidden;background:#0E0F14;display:flex;justify-content:center}
+.shprev img{display:block;max-width:100%;max-height:52vh}
+.shprev .mut{padding:40px;color:#fff}
+
+.sheet .chip,.card .chip{background:#EEF0F5;border-color:#E3E6EF;color:#2C3149}
+.sheet .chip.on,.card .chip.on{background:#0E0F14;border-color:#0E0F14;color:#fff}
+.sheet .seg{background:rgba(21,24,43,.06);border-color:transparent}
+.sheet .seg button{color:#2C3149}
+.sheet .seg button.on{background:#0E0F14;color:#fff;box-shadow:inset 0 -2px 0 #D4AF37}
 </style>
 </head>
 <body>
@@ -331,6 +381,9 @@ var google = { script: { run: (function(){
 <script>
 var S = null, LIB = null, tInt = null, BACK = null;
 var I = {
+  grid:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8901A" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  calc:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8901A" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+  share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
   play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg>',
   playf:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>',
   back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -374,7 +427,7 @@ function mode(tab, barTitle, barSub, onBack, right){
   app().appendChild(el('div','center','กำลังโหลด…'));
 }
 document.querySelectorAll('.nb').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-v')); }; });
-function go(v,a,b){ stopTimer(); if(v==='session') return session(a,b); if(v==='library') return library(); if(v==='progress') return progress(); if(v==='checkin') return checkin(); if(v==='food') return food(); home(); }
+function go(v,a,b){ stopTimer(); if(v==='session') return session(a,b); if(v==='library') return library(); if(v==='progress') return progress(); if(v==='checkin') return checkin(); if(v==='food') return food(); if(v==='overview') return overview(); if(v==='tools') return tools(); home(); }
 
 // ── หน้าหลัก ──
 function home(){
@@ -400,6 +453,7 @@ function home(){
       box.appendChild(lb); g.appendChild(box);
     });
     wc.appendChild(g); a.appendChild(wc);
+    var ms=el('div'); a.appendChild(ms); homeMissions(ms,h);
 
     var td=el('div','card hi today');
     if(h.allDone){
@@ -428,7 +482,7 @@ function home(){
     }
 
     var tl=el('div','tiles');
-    [['แผนอาหาร',I.food,'food'],['ความคืบหน้า',I.prog,'progress'],['เช็กอินรายสัปดาห์',I.cal,'checkin'],['ติดต่อโค้ช',I.chat2,'contact']].forEach(function(x){
+    [['แผนอาหาร',I.food,'food'],['ความคืบหน้า',I.prog,'progress'],['ภาพรวม 12 สัปดาห์',I.grid,'overview'],['เครื่องคำนวณ',I.calc,'tools'],['เช็กอินรายสัปดาห์',I.cal,'checkin'],['ติดต่อโค้ช',I.chat2,'contact']].forEach(function(x){
       var b=btn('tile',null,function(){ if(x[2]==='contact') location.href='https://line.me/R/ti/p/@262hshjd'; else go(x[2]); });
       b.appendChild(svgEl(x[1])); b.appendChild(document.createTextNode(x[0])); tl.appendChild(b);
     });
@@ -478,18 +532,22 @@ function exCard(x){
   l.appendChild(el('div','mut',x.sets+' เซ็ต × '+x.reps+' ครั้ง · พัก '+x.rest)); top.appendChild(l);
   var pb=el('div'); pb.style.cssText='display:flex;flex-direction:column;gap:6px;align-items:flex-end';
   var dv=btn('opill',null,function(){ exercise(x.name, x); }); dv.innerHTML=I.play.replace('18','14').replace('18','14')+'ดูท่า'; pb.appendChild(dv);
+  var cb=btn('opill','คำนวณ',function(){ liftCalcSheet(x); }); pb.appendChild(cb);
   var sw=btn('opill','เปลี่ยนท่า',function(){ openSwap(x); }); sw.style.borderColor='rgba(75,68,201,.35)'; sw.style.color='#2C3149'; pb.appendChild(sw);
   top.appendChild(pb); c.appendChild(top);
   if(x.prevSummary){ var p=el('div','prevbox'); p.appendChild(document.createTextNode('ครั้งก่อน '+x.prevSummary)); c.appendChild(p); }
+  var sg=suggestKg(x); if(sg){ var sgb=el('div','suggest'); sgb.appendChild(el('b',null,sg.title)); sgb.appendChild(el('span',null,sg.why)); c.appendChild(sgb); }
+  if(x.best){ c.appendChild(el('div','bestline','สถิติดีที่สุด '+x.best.kg+' kg × '+x.best.reps+' (W'+x.best.week+')')); }
   if(x.note){ var n=el('details'); n.style.marginTop='8px'; var sm=el('summary','mut','คำแนะนำโค้ช'); n.appendChild(sm); n.appendChild(el('div','coachtip',x.note)); c.appendChild(n); }
   var gh=el('div','grid gh'); ['เซ็ต','kg','ครั้ง',''].forEach(function(t){ gh.appendChild(el('div',null,t)); }); c.appendChild(gh);
   x.rows.forEach(function(r){
     var g=el('div','grid'), sn=el('div','sn',String(r.set));
     if(r.set>x.minSets) sn.appendChild(el('small',null,'ถ้ามี'));
-    var kg=el('input','in'); kg.inputMode='decimal'; kg.value=r.kg; kg.placeholder='kg'; kg.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' น้ำหนัก');
+    var kg=el('input','in'); kg.inputMode='decimal'; kg.value=r.kg; kg.placeholder=(sg&&sg.kg)?String(sg.kg):'kg'; kg.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' น้ำหนัก');
     var rp=el('input','in'); rp.inputMode='numeric'; rp.value=r.reps; rp.placeholder='—'; rp.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' จำนวนครั้ง');
     var ok=btn('ok'+(r.reps!==''?' saved':''),null,function(){ saveSet(x,r,kg,rp,ok,true); }); ok.setAttribute('aria-label','บันทึกเซ็ต '+r.set); ok.innerHTML=I.check;
     kg.onchange=rp.onchange=function(){ if(rp.value!=='') saveSet(x,r,kg,rp,ok,false); };
+    if(isPR(x,r.kg,r.reps)) sn.appendChild(el('span','prb','PR'));
     g.appendChild(sn); g.appendChild(kg); g.appendChild(rp); g.appendChild(ok);
     if(r.prev){ g.appendChild(el('div')); g.appendChild(el('div','prev','สัปดาห์ก่อน '+r.prev)); }
     c.appendChild(g);
@@ -500,21 +558,24 @@ function saveSet(x,r,kg,rp,ok,startRest){
   if(rp.value===''){ rp.focus(); toast('กรอกจำนวนครั้งก่อน'); return; }
   ok.classList.add('busy');
   google.script.run.withSuccessHandler(function(){
-    ok.classList.remove('busy'); ok.classList.add('saved'); r.kg=kg.value; r.reps=rp.value;
+    ok.classList.remove('busy'); ok.classList.add('saved'); r.kg=kg.value; r.reps=rp.value; markStart();
+    if(isPR(x,r.kg,r.reps)){ toast('🏆 สถิติใหม่! '+x.shown+' '+r.kg+' kg × '+r.reps); var sn=ok.parentNode.querySelector('.sn'); if(sn&&!sn.querySelector('.prb')) sn.appendChild(el('span','prb','PR')); }
     var all=x.rows.filter(function(z){ return z.set<=x.minSets; }).every(function(z){ return z.reps!==''; });
     if(all && !x.done){ x.done=true; toast('ครบ '+x.shown+' แล้ว'); }
-    if(startRest) rest(x.restSec);
+    if(startRest){ unlockAudio(); rest(x.restSec); }
   }).withFailureHandler(function(e){ ok.classList.remove('busy'); fail(e); }).saveSet(TOKEN,S.week,S.day,x.i,r.set,kg.value,rp.value);
 }
 function rest(sec){
   clearInterval(tInt); var end=Date.now()+sec*1000, n=document.getElementById('tnum');
+  var last=-1;
   function tick(){ var s=Math.max(0,Math.round((end-Date.now())/1000)); n.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);
-    if(s<=0){ clearInterval(tInt); n.textContent='ไปเซ็ตต่อไป'; if(navigator.vibrate) navigator.vibrate(300); } }
+    if(s!==last && s>0 && s<=3){ beep(660,0.12); } last=s;
+    if(s<=0){ clearInterval(tInt); n.textContent='ไปเซ็ตต่อไป'; beep(990,0.35); if(navigator.vibrate) navigator.vibrate([300,120,300]); } }
   tick(); tInt=setInterval(tick,500);
 }
 function stopTimer(){ clearInterval(tInt); var n=document.getElementById('tnum'); if(n) n.textContent='—'; }
-document.getElementById('tbox').onclick=function(){ if(S&&S.ex[CUR]) rest(S.ex[CUR].restSec); };
-document.getElementById('finish').onclick=function(){ toast('บันทึกแล้ว เยี่ยมมากครับ'); go('home'); };
+document.getElementById('tbox').onclick=function(){ unlockAudio(); if(S&&S.ex[CUR]) rest(S.ex[CUR].restSec); };
+document.getElementById('finish').onclick=function(){ stopTimer(); finishSession(); };
 
 // ── เปลี่ยนท่า ──
 var REASONS=[
@@ -693,6 +754,7 @@ function renderProgress(p){
   pc.appendChild(el('div','mut','รูปเห็นเฉพาะคุณกับโค้ช')).style.marginTop='8px';
   a.appendChild(pc);
 
+  a.appendChild(shareLaunch());
   if(p.track){
     a.appendChild(el('h2',null,'ผลวัดร่างกาย'));
     var box=el('div','tbl'), t=el('table'), hr=el('tr');
@@ -743,7 +805,7 @@ var FOODS=[
   ['ขนมปังโฮลวีท (แผ่น)',247,13,41,3.4,'แผ่น',30],['มันหวาน (สุก)',76,1.4,17.7,0.1,'g',1],['ข้าวโอ๊ต (ดิบ)',379,13.2,67.7,6.5,'g',1],
   ['กล้วยหอม (ลูก)',89,1.1,22.8,0.3,'ลูก',120],['ผลไม้ทั่วไป',55,0.6,14,0.2,'g',1],['ผักใบเขียว (สุก)',25,2,4,0.3,'g',1],
   ['นมจืด (มล.)',61,3.2,4.8,3.3,'มล.',1],['นมพร่องมันเนย (มล.)',42,3.4,5,1,'มล.',1],['กรีกโยเกิร์ตไขมัน 0%',59,10.2,3.6,0.4,'g',1],
-  ['อะโวคาโด',160,2,8.5,14.7,'g',1],['อัลมอนด์',579,21.2,21.6,49.9,'g',1],['น้ำมันพืช (ช้อนชา)',884,0,0,100,'ช้อนชา',4.5]
+  ['อะโวคาโด',160,2,8.5,14.7,'g',1],['อัลมอนด์',579,21.2,21.6,49.9,'g',1],['น้ำมันพืช (ช้อนโต๊ะ)',884,0,0,100,'ช้อนโต๊ะ',13.6]
 ];
 function food(){
   mode('food');
@@ -755,10 +817,10 @@ function target(key){ var t=(FOODDATA.plan.targets||[]).find(function(x){ return
 function renderFood(tab){
   FTAB=tab; var a=app(), n=FOODDATA;
   var hd=el('div'); hd.appendChild(el('div','kick','NUTRITION')); hd.appendChild(el('h1',null,'แผนอาหาร')); hd.appendChild(el('div','mut','คุณ'+n.name+(n.plan.updated?' · อัปเดต '+n.plan.updated:''))); a.appendChild(hd);
-  var seg=el('div','seg'); seg.style.gridTemplateColumns='repeat(3,minmax(0,1fr))'; seg.setAttribute('role','tablist');
-  [['แผนของฉัน',1],['คำนวณมื้อ',2],['คำนวณพลังงาน',3]].forEach(function(x){ var b=btn(tab===x[1]?'on':'',x[0],function(){ renderFood(x[1]); }); b.setAttribute('role','tab'); b.setAttribute('aria-selected',tab===x[1]); b.style.fontSize='14px'; seg.appendChild(b); });
+  var seg=el('div','seg'); seg.style.gridTemplateColumns='repeat(4,minmax(0,1fr))'; seg.setAttribute('role','tablist');
+  [['แผนของฉัน',1],['คำนวณมื้อ',2],['พลังงาน',3],['เทียบอาหาร',4]].forEach(function(x){ var b=btn(tab===x[1]?'on':'',x[0],function(){ renderFood(x[1]); }); b.setAttribute('role','tab'); b.setAttribute('aria-selected',tab===x[1]); b.style.fontSize='14px'; seg.appendChild(b); });
   a.appendChild(seg);
-  if(tab===1) foodPlan(a); else if(tab===2) foodMeal(a); else foodEnergy(a);
+  if(tab===1) foodPlan(a); else if(tab===2) foodMeal(a); else if(tab===3) foodEnergy(a); else foodSwap(a);
 }
 function foodPlan(a){
   var p=FOODDATA.plan;
@@ -850,6 +912,7 @@ function foodEnergy(a){
     var g=el('div','stats'); g.style.marginTop='10px';
     [['โปรตีน',prot],['คาร์บ',carb],['ไขมัน',fat]].forEach(function(x){ var d=el('div'); d.appendChild(el('div','mut',x[0])); var v=el('div','v',String(x[1])); v.style.fontSize='18px'; var uu=el('span',null,' g'); uu.style.cssText='font-size:12px;color:#A3A3A3'; v.appendChild(uu); d.appendChild(v); g.appendChild(d); });
     out.appendChild(g);
+    energyExtras(out,{kcal:kcal,prot:prot,carb:carb,fat:fat,w:w,goal:gl.v});
     out.appendChild(el('div','coachtip','BMR '+Math.round(bmr)+' kcal · ใช้ไปต่อวันราว '+Math.round(tdee)+' kcal'+(gl.v==='lose'?' · ลดราว 500 kcal เพื่อลดไขมันแบบค่อยเป็นค่อยไป':(gl.v==='gain'?' · เพิ่มราว 250 kcal':''))+' · โปรตีน '+pk+' g ต่อน้ำหนักตัว 1 กก.'));
   }
   calc();
@@ -902,6 +965,418 @@ function checkin(){
   });
 }
 
+
+// ═════════ ฟีเจอร์เพิ่ม: สถิติใหม่ · ภารกิจ · ภาพรวม · เครื่องคำนวณ · การ์ดแชร์ ═════════
+var STATS=null;
+function getStatsCached(cb, force){ if(STATS&&!force) return cb(STATS); google.script.run.withSuccessHandler(function(s){ STATS=s; cb(s); }).withFailureHandler(function(){ cb(null); }).getStats(TOKEN); }
+function e1rm(kg,reps){ return kg*(1+reps/30); }
+function round2(v,st){ st=st||2; return Math.round(v/st)*st; }
+function isPR(x,kg,reps){ kg=Number(kg); reps=Number(reps); if(!x.best||!kg||!reps) return false; return e1rm(kg,reps)>x.best.e+0.01; }
+function repTop(r){ var m=String(r||'').match(/(\d+)\s*[–\-~]\s*(\d+)/); if(m) return {lo:+m[1],hi:+m[2]}; var n=parseInt(r,10); return n?{lo:n,hi:n}:null; }
+function incFor(kg){ return kg>=40?2.5:(kg>=10?2:1); }
+// ข้อ 10: แนะนำน้ำหนักครั้งนี้จากครั้งก่อน
+function suggestKg(x){
+  var rr=repTop(x.reps); if(!rr) return null;
+  var prev=x.rows.map(function(r){ var m=String(r.prev||'').match(/([\d.]+)\s*×\s*(\d+)/); return m?{kg:+m[1],reps:+m[2]}:null; }).filter(Boolean);
+  if(!prev.length) return null;
+  var top=Math.max.apply(null,prev.map(function(p){ return p.kg; }));
+  if(!top) return null;
+  var allTop=prev.every(function(p){ return p.reps>=rr.hi; }), low=prev.some(function(p){ return p.reps<rr.lo; });
+  if(allTop){ var nk=Math.round((top+incFor(top))*10)/10; return {kg:nk,title:'แนะนำวันนี้ '+nk+' kg',why:' · ครั้งก่อนทำครบ '+rr.hi+' ครั้งทุกเซ็ต เพิ่มได้ '+incFor(top)+' kg'}; }
+  if(low) return {kg:top,title:'แนะนำวันนี้ '+top+' kg',why:' · ใช้น้ำหนักเดิม ทำให้ได้อย่างน้อย '+rr.lo+' ครั้งก่อนเพิ่ม'};
+  return {kg:top,title:'แนะนำวันนี้ '+top+' kg',why:' · น้ำหนักเดิม พยายามเพิ่มครั้งให้ถึง '+rr.hi};
+}
+// ── เสียงตัวจับเวลา (ข้อ 7) ──
+var AC=null;
+function unlockAudio(){ try{ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(C) AC=new C(); } if(AC&&AC.state==='suspended') AC.resume(); }catch(e){} }
+function beep(f,d){ try{ if(!AC) return; var o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(0.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(0.35,AC.currentTime+0.02); g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d+0.05); }catch(e){} }
+function markStart(){ try{ var k='cd_start_'+S.week+'_'+S.day; if(!localStorage.getItem(k)) localStorage.setItem(k,String(Date.now())); }catch(e){} }
+
+// ── ภารกิจรายสัปดาห์ + ฝึกต่อเนื่อง บนหน้าหลัก (ข้อ 4, 25) ──
+function homeMissions(box,h){
+  getStatsCached(function(st){
+    if(!st) return; box.textContent='';
+    var wk=(st.weeks||[]).find(function(w){ return w.week===st.week; })||{done:h.weekDone,planned:h.weekPlanned,prs:0};
+    var ms=[['ฝึกครบ '+wk.planned+' วัน',wk.done>=wk.planned&&wk.planned>0,wk.done+'/'+wk.planned],
+            ['เช็กอินสัปดาห์ '+st.week,(st.checkinWeeks||[]).indexOf(st.week)>=0,''],
+            ['ทำสถิติใหม่อย่างน้อย 1 ท่า',wk.prs>=1,wk.prs?wk.prs+' ท่า':'']];
+    var ok=ms.filter(function(m){ return m[1]; }).length;
+    var c=el('div','card'); var r=el('div','row'); r.appendChild(el('b',null,'ภารกิจสัปดาห์นี้'));
+    r.appendChild(el('span','mut','สำเร็จ '+ok+' / '+ms.length)); c.appendChild(r);
+    ms.forEach(function(m){ var li=el('div','mission'+(m[1]?' mdone':'')); li.appendChild(el('span','mk',m[1]?'✓':'')); li.appendChild(el('span',null,m[0])); if(m[2]) li.appendChild(el('span','mut',m[2])); c.appendChild(li); });
+    var sr=el('div','streak'); sr.appendChild(el('span','fire','🔥 '+st.streak)); sr.appendChild(el('span',null,st.streak?'สัปดาห์ที่ฝึกครบติดกัน':'ฝึกครบทั้งสัปดาห์เพื่อเริ่มนับต่อเนื่อง'));
+    sr.appendChild(el('span','mut','ฝึกแล้วทั้งหมด '+st.sessions+' ครั้ง')); c.appendChild(sr);
+    box.appendChild(c);
+  });
+}
+
+// ── ภาพรวม 12 สัปดาห์ + ประวัติ + ปริมาณต่อกล้ามเนื้อ + สถิติดีที่สุด (ข้อ 3, 5, 11, 26) ──
+var OVW=null;
+function overview(){ mode(null,'ภาพรวม 12 สัปดาห์',null,function(){ go('home'); }); getStatsCached(function(st){ if(!st){ fail(); return; } renderOverview(st); },true); }
+function fmtK(v){ return v>=10000?(Math.round(v/100)/10)+'k':String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function renderOverview(st){
+  var a=app();
+  var hd=el('div'); hd.appendChild(el('div','kick','OVERVIEW')); hd.appendChild(el('h1',null,'ภาพรวมการฝึก')); hd.appendChild(el('div','mut','คุณ'+st.name+' · สัปดาห์ '+st.week+' / '+st.totalWeeks)); a.appendChild(hd);
+  var g=el('div','stats');
+  [['ฝึกแล้ว',st.sessions,'ครั้ง'],['🔥 ต่อเนื่อง',st.streak,'สัปดาห์'],['น้ำหนักรวม',fmtK(st.totalVol),'kg'],['สถิติใหม่',st.prCount,'ครั้ง']].forEach(function(x){ var d=el('div'); d.appendChild(el('div','mut',x[0])); var v=el('div','v',String(x[1])); var u=el('span',null,' '+x[2]); v.appendChild(u); d.appendChild(v); g.appendChild(d); });
+  g.style.gridTemplateColumns='repeat(2,minmax(0,1fr))'; a.appendChild(g);
+
+  var c=el('div','card'); c.appendChild(el('b',null,'ตารางฝึก 12 สัปดาห์')); c.appendChild(el('div','mut','แตะช่องเพื่อดูว่าวันนั้นยกอะไรไปเท่าไร'));
+  var maxDays=Math.max.apply(null,st.weeks.map(function(w){ return w.days.length; }));
+  var tb=el('div','g12'); tb.style.gridTemplateColumns='44px repeat('+maxDays+',minmax(0,1fr)) 54px';
+  tb.appendChild(el('div','gh12','')); for(var i=1;i<=maxDays;i++) tb.appendChild(el('div','gh12','D'+i)); tb.appendChild(el('div','gh12','ครบ'));
+  st.weeks.forEach(function(w){
+    var wl=el('div','gw12'+(w.week===st.week?' now':''),'W'+w.week); tb.appendChild(wl);
+    for(var i=0;i<maxDays;i++){ var d=w.days[i];
+      if(!d){ tb.appendChild(el('div')); continue; }
+      var cls='gc12'+(d.done?' done':(d.sets?' part':''))+(w.week>st.week?' fut':'');
+      var b=btn(cls,d.done?'✓':(d.sets?'•':''),(function(w,d){ return function(){ dayLogSheet(w,d); }; })(w,d)); b.setAttribute('aria-label','สัปดาห์ '+w.week+' Day '+d.n+(d.done?' ฝึกครบ':'')); tb.appendChild(b); }
+    tb.appendChild(el('div','gs12',w.done+'/'+w.planned));
+  });
+  c.appendChild(tb);
+  var lg=el('div','legend12'); [['done','ฝึกครบ'],['part','ฝึกบางท่า'],['','ยังไม่ฝึก']].forEach(function(x){ var s=el('span'); s.appendChild(el('i','gc12 '+x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); }); c.appendChild(lg);
+  a.appendChild(c);
+
+  // ปริมาณต่อกล้ามเนื้อ
+  if(OVW===null) OVW=st.week;
+  var vw=(st.weeks.find(function(w){ return w.week===OVW; })||st.weeks[0]);
+  var vc=el('div','card'); var vr=el('div','row'); vr.appendChild(el('b',null,'เซ็ตต่อกลุ่มกล้ามเนื้อ'));
+  var sel=el('select','field mini'); st.weeks.filter(function(w){ return w.week<=st.week; }).forEach(function(w){ var o=el('option',null,'W'+w.week); o.value=w.week; if(w.week===OVW) o.selected=true; sel.appendChild(o); });
+  sel.onchange=function(){ OVW=Number(sel.value); renderOverview(st); }; vr.appendChild(sel); vc.appendChild(vr);
+  var gs=Object.keys(vw.groups||{}).map(function(k){ return [k,vw.groups[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  if(!gs.length) vc.appendChild(el('div','mut','ยังไม่มีเซ็ตที่บันทึกในสัปดาห์นี้'));
+  var mx=Math.max(20,Math.max.apply(null,gs.map(function(x){ return x[1]; }).concat([1])));
+  gs.forEach(function(x){ var r=el('div','vbar'); r.appendChild(el('span','vn',x[0])); var t=el('div','vt'); var f=el('i'); f.style.width=(x[1]/mx*100)+'%'; if(x[1]>=10&&x[1]<=20) f.className='ok'; t.appendChild(f); var z=el('b'); z.style.left=(10/mx*100)+'%'; z.style.width=(10/mx*100)+'%'; t.appendChild(z); r.appendChild(t); r.appendChild(el('span','vv',x[1]+' เซ็ต')); vc.appendChild(r); });
+  vc.appendChild(el('div','mut','แถบจางคือช่วงที่นิยม 10–20 เซ็ตต่อสัปดาห์สำหรับสร้างกล้ามเนื้อ · โปรแกรมจากโค้ชออกแบบตามเป้าหมายของคุณแล้ว'));
+  a.appendChild(vc);
+
+  // สถิติดีที่สุด
+  if((st.bests||[]).length){
+    var bc=el('div','card'); bc.appendChild(el('b',null,'สถิติดีที่สุดของแต่ละท่า'));
+    st.bests.slice(0,10).forEach(function(b){ var r=el('div','brow'); r.appendChild(el('span',null,b.name)); r.appendChild(el('b',null,b.kg+' kg × '+b.reps)); r.appendChild(el('span','mut','1RM ≈ '+Math.round(b.e1rm))); bc.appendChild(r); });
+    a.appendChild(bc);
+  }
+  a.appendChild(shareLaunch());
+}
+function dayLogSheet(w,d){
+  var sh=sheet('สัปดาห์ '+w.week+' Day '+d.n);
+  sh.appendChild(el('div','kick','W'+w.week+' · DAY '+d.n)); sh.appendChild(el('h1',null,d.title||('Day '+d.n)));
+  sh.appendChild(el('div','mut',(d.done?'ฝึกครบ':(d.sets?'ฝึกบางท่า':'ยังไม่ได้บันทึก'))+(d.sets?' · '+d.sets+' เซ็ต · รวม '+fmtK(d.vol)+' kg':'')));
+  (d.ex||[]).forEach(function(x){ var r=el('div','brow'); r.appendChild(el('span',null,x.name)); r.appendChild(el('span','mut',x.sets.join(', '))); sh.appendChild(r); });
+  var row=el('div','btns'); row.style.marginTop='14px';
+  if(w.week<=STATS.week) row.appendChild(btn('ghost','เปิดวันนี้',function(){ closeSheet(); session(w.week,d.n); }));
+  row.appendChild(btn('gbtn','ปิด',closeSheet)); sh.appendChild(row);
+}
+
+// ═════════ เครื่องคำนวณ (ข้อ 8, 9, 12, 13, 14, 15, 18) ═════════
+var TOOL='lift';
+function tools(){ mode(null,'เครื่องคำนวณ',null,function(){ go('home'); }); if(FOODDATA) return renderTools(); google.script.run.withSuccessHandler(function(n){ FOODDATA=n; renderTools(); }).withFailureHandler(function(){ renderTools(); }).getNutrition(TOKEN); }
+function renderTools(){
+  var a=app();
+  var hd=el('div'); hd.appendChild(el('div','kick','CALCULATORS')); hd.appendChild(el('h1',null,'เครื่องคำนวณ')); hd.appendChild(el('div','mut','ตัวเลขเป็นค่าประมาณ ใช้ประกอบแผนจากโค้ช')); a.appendChild(hd);
+  var ch=el('div','wrapchips');
+  [['lift','1RM · วอร์มอัป · แผ่นน้ำหนัก'],['hr','โซนหัวใจ'],['bf','% ไขมันจากสายวัด'],['ffmi','FFMI'],['goal','เวลาถึงเป้าหมาย'],['water','น้ำต่อวัน']].forEach(function(t){ ch.appendChild(btn('chip'+(TOOL===t[0]?' on':''),t[1],function(){ TOOL=t[0]; renderTools(); })); });
+  a.appendChild(ch);
+  var box=el('div'); box.style.cssText='display:flex;flex-direction:column;gap:12px'; a.appendChild(box);
+  ({lift:toolLift,hr:toolHR,bf:toolBF,ffmi:toolFFMI,goal:toolGoal,water:toolWater})[TOOL](box);
+}
+function inp(label,val,ph){ var l=el('label','lbl',label), f=el('input','field'); f.inputMode='decimal'; f.value=val||''; f.placeholder=ph||''; l.appendChild(f); return {l:l,f:f}; }
+function chipPick(label,opts,state,cb){ var w=el('div'); w.appendChild(el('span','lbl',label)); var c=el('div','wrapchips'); c.style.marginTop='6px'; var bs=[];
+  opts.forEach(function(o){ var b=btn('chip'+(state.v===o[0]?' on':''),o[1],function(){ state.v=o[0]; bs.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); cb(); }); bs.push(b); c.appendChild(b); }); w.appendChild(c); return w; }
+function resultCard(){ var c=el('div','card hi'); return c; }
+function kv(c,k,v,sub){ var r=el('div','brow'); r.appendChild(el('span',null,k)); r.appendChild(el('b',null,v)); if(sub) r.appendChild(el('span','mut',sub)); c.appendChild(r); }
+var PLATES=[25,20,15,10,5,2.5,1.25];
+function platesFor(total,bar){ var side=(total-bar)/2; if(side<0) return null; var out=[]; PLATES.forEach(function(p){ while(side>=p-0.001){ out.push(p); side-=p; } }); return {plates:out,left:Math.round(side*100)/100}; }
+function toolLift(box,x){
+  var st={v:(x&&/DB|Dumbbell|ดัมเบล|Machine|เครื่อง|Cable|เคเบิล|Smith/i.test(x.shown||x.name))?0:20}, w=inp('น้ำหนักที่ยก (kg)',x&&x.best?x.best.kg:''), r=inp('จำนวนครั้งที่ทำได้',x&&x.best?x.best.reps:'');
+  var t=inp('น้ำหนักเซ็ตทำงานวันนี้ (kg) · ใช้คิดวอร์มอัปและแผ่น',(x&&suggestKg(x)||{}).kg||'');
+  var two=el('div','two'); two.appendChild(w.l); two.appendChild(r.l); box.appendChild(two); box.appendChild(t.l);
+  box.appendChild(chipPick('บาร์',[[20,'บาร์ใหญ่ 20 kg'],[15,'บาร์ 15 kg'],[10,'บาร์ EZ ~10 kg'],[0,'ดัมเบล / เครื่อง']],st,calc));
+  var out=el('div'); out.style.cssText='display:flex;flex-direction:column;gap:12px'; box.appendChild(out);
+  [w.f,r.f,t.f].forEach(function(f){ f.oninput=calc; });
+  function calc(){
+    out.textContent='';
+    var kg=Number(w.f.value), rp=Number(r.f.value);
+    if(kg&&rp){
+      var one=e1rm(kg,rp), c=resultCard();
+      c.appendChild(el('div','lbl1','1RM โดยประมาณ (สูตร Epley)')); var big=el('div','big',String(Math.round(one))); big.appendChild(el('span',null,' kg')); c.appendChild(big);
+      var tb=el('div','pct'); [[1,100],[3,93],[5,87],[6,85],[8,80],[10,75],[12,70],[15,65]].forEach(function(p){ var d=el('div'); d.appendChild(el('b',null,round2(one*p[1]/100,st.v?2.5:1)+'')); d.appendChild(el('span',null,p[0]+' ครั้ง · '+p[1]+'%')); tb.appendChild(d); });
+      c.appendChild(tb); c.appendChild(el('div','coachtip','ใช้ดูว่าต้องทำ X ครั้งควรใช้น้ำหนักประมาณเท่าไร ไม่จำเป็นต้องทดสอบยก 1RM จริง'));
+      out.appendChild(c);
+    }
+    var tg=Number(t.f.value);
+    if(tg){
+      var wc=el('div','card'); wc.appendChild(el('b',null,'เซ็ตวอร์มอัปก่อน '+tg+' kg'));
+      var stp=st.v?2.5:1;
+      [[0,10,(st.v?'บาร์เปล่า':'เบามาก')],[40,8,''],[60,5,''],[80,3,'']].forEach(function(z,i){
+        var k=i===0?(st.v||round2(tg*0.3,stp)):Math.max(st.v,round2(tg*z[0]/100,stp)); kv(wc,'วอร์ม '+(i+1),k+' kg × '+z[1],z[2]); });
+      wc.appendChild(el('div','mut','พักสั้น 45–60 วิระหว่างเซ็ตวอร์ม แล้วเริ่มเซ็ตทำงาน'));
+      out.appendChild(wc);
+      if(st.v){ var pl=platesFor(tg,st.v), pc=el('div','card'); pc.appendChild(el('b',null,'แผ่นน้ำหนักที่ต้องใส่ (ข้างละ)'));
+        if(!pl) pc.appendChild(el('div','mut','น้ำหนักน้อยกว่าบาร์')); else { var pr=el('div','plates'); pl.plates.forEach(function(p){ var d=el('span','pl p'+String(p).replace('.','_'),String(p)); pr.appendChild(d); }); if(!pl.plates.length) pr.appendChild(el('span','mut','บาร์เปล่า')); pc.appendChild(pr); if(pl.left) pc.appendChild(el('div','mut','ขาดอีกข้างละ '+pl.left+' kg (ไม่มีแผ่นขนาดนี้)')); }
+        out.appendChild(pc); }
+    }
+    if(!(kg&&rp)&&!tg) out.appendChild(el('div','guide','ใส่น้ำหนักกับจำนวนครั้งเพื่อดู 1RM หรือใส่น้ำหนักเซ็ตทำงานเพื่อดูวอร์มอัปและแผ่นน้ำหนัก'));
+  }
+  calc();
+}
+function liftCalcSheet(x){ var sh=sheet('คำนวณ '+x.shown); sh.appendChild(el('div','kick','CALCULATOR')); sh.appendChild(el('h1',null,x.shown)); var b=el('div'); b.style.cssText='display:flex;flex-direction:column;gap:10px;margin-top:8px'; sh.appendChild(b); toolLift(b,x); var r=el('div','btns'); r.style.marginTop='12px'; r.appendChild(btn('gbtn','ปิด',closeSheet)); sh.appendChild(r); }
+function toolHR(box){
+  var age=inp('อายุ (ปี)',(FOODDATA&&FOODDATA.pre.age)||''), rh=inp('ชีพจรตอนพัก (ครั้ง/นาที)','','เช่น 65 · วัดตอนตื่นนอน');
+  var two=el('div','two'); two.appendChild(age.l); two.appendChild(rh.l); box.appendChild(two);
+  var out=el('div'); box.appendChild(out); age.f.oninput=rh.f.oninput=calc;
+  function calc(){ out.textContent=''; var A=Number(age.f.value), R=Number(rh.f.value)||70; if(!A){ out.appendChild(el('div','guide','ใส่อายุ (และชีพจรตอนพักถ้ามี) เพื่อคำนวณโซน')); return; }
+    var mx=Math.round(208-0.7*A), c=resultCard(); c.appendChild(el('div','lbl1','ชีพจรสูงสุดโดยประมาณ')); var b=el('div','big',String(mx)); b.appendChild(el('span',null,' ครั้ง/นาที')); c.appendChild(b);
+    [['โซน 1 · ฟื้นตัว / เดินเร็ว',.5,.6],['โซน 2 · เผาผลาญไขมัน คาร์ดิโอยาว',.6,.7],['โซน 3 · แอโรบิก เพิ่มความฟิต',.7,.8],['โซน 4 · หนัก ใกล้ขีดจำกัด',.8,.9],['โซน 5 · สูงสุด ช่วงสั้น ๆ',.9,1]].forEach(function(z){ kv(c,z[0],Math.round(R+(mx-R)*z[1])+'–'+Math.round(R+(mx-R)*z[2])); });
+    c.appendChild(el('div','coachtip','คำนวณแบบ Karvonen จากชีพจรตอนพัก '+R+(rh.f.value?'':' (ค่าเริ่มต้น)')+' · คาร์ดิโอ 150 นาที/สัปดาห์ส่วนใหญ่อยู่โซน 2')); out.appendChild(c); }
+  calc();
+}
+function toolBF(box){
+  var sx={v:(FOODDATA&&/หญิง|female/i.test(FOODDATA.pre.sex))?'f':'m'};
+  var h=inp('ส่วนสูง (ซม.)',(FOODDATA&&FOODDATA.pre.height)||''), n=inp('รอบคอ (ซม.)','','ใต้ลูกกระเดือก'), w=inp('รอบเอว (ซม.)','','ระดับสะดือ'), hp=inp('รอบสะโพก (ซม.)','','ส่วนที่กว้างที่สุด');
+  box.appendChild(chipPick('เพศ',[['m','ชาย'],['f','หญิง']],sx,function(){ hp.l.style.display=sx.v==='f'?'block':'none'; calc(); }));
+  var two=el('div','two'); [h,n,w,hp].forEach(function(x){ two.appendChild(x.l); x.f.oninput=calc; }); box.appendChild(two); hp.l.style.display=sx.v==='f'?'block':'none';
+  var out=el('div'); box.appendChild(out);
+  function calc(){ out.textContent=''; var H=+h.f.value,N=+n.f.value,W=+w.f.value,P=+hp.f.value, bf;
+    if(!H||!N||!W||(sx.v==='f'&&!P)){ out.appendChild(el('div','guide','วัดด้วยสายวัดตอนเช้า ยืนตรง หายใจปกติ')); return; }
+    bf=sx.v==='m'?495/(1.0324-0.19077*Math.log10(W-N)+0.15456*Math.log10(H))-450:495/(1.29579-0.35004*Math.log10(W+P-N)+0.221*Math.log10(H))-450;
+    if(!isFinite(bf)||bf<2||bf>60){ out.appendChild(el('div','guide','ตัวเลขดูไม่สมเหตุสมผล ลองวัดใหม่อีกครั้ง')); return; }
+    var c=resultCard(); c.appendChild(el('div','lbl1','% ไขมันโดยประมาณ (สูตร US Navy)')); var b=el('div','big',String(Math.round(bf*10)/10)); b.appendChild(el('span',null,' %')); c.appendChild(b);
+    var rg=sx.v==='m'?[[6,'นักกีฬา/แข่ง'],[14,'ฟิต'],[18,'ปานกลาง'],[25,'สูง']]:[[14,'นักกีฬา/แข่ง'],[21,'ฟิต'],[25,'ปานกลาง'],[32,'สูง']];
+    var lab=bf<rg[0][0]?'ต่ำมาก':(bf<rg[1][0]?rg[0][1]:(bf<rg[2][0]?rg[1][1]:(bf<rg[3][0]?rg[2][1]:rg[3][1])));
+    c.appendChild(el('div','coachtip','อยู่ในช่วง: '+lab+' · คลาดเคลื่อนได้ราว ±3% ใช้ดูแนวโน้มทุก 4 สัปดาห์ดีกว่าดูครั้งเดียว')); out.appendChild(c); }
+  calc();
+}
+function toolFFMI(box){
+  var h=inp('ส่วนสูง (ซม.)',(FOODDATA&&FOODDATA.pre.height)||''), w=inp('น้ำหนัก (กก.)',(FOODDATA&&FOODDATA.pre.weight)||''), f=inp('% ไขมัน','','จาก InBody หรือเครื่องคำนวณ % ไขมัน');
+  var two=el('div','two'); [h,w,f].forEach(function(x){ two.appendChild(x.l); x.f.oninput=calc; }); box.appendChild(two);
+  var out=el('div'); box.appendChild(out);
+  function calc(){ out.textContent=''; var H=+h.f.value/100,W=+w.f.value,F=+f.f.value; if(!H||!W||!F){ out.appendChild(el('div','guide','ใส่ส่วนสูง น้ำหนัก และ % ไขมัน')); return; }
+    var lean=W*(1-F/100), ff=lean/(H*H), adj=ff+6.1*(1.8-H), c=resultCard();
+    c.appendChild(el('div','lbl1','FFMI (ปรับตามส่วนสูง)')); var b=el('div','big',String(Math.round(adj*10)/10)); c.appendChild(b);
+    kv(c,'มวลไร้ไขมัน',Math.round(lean*10)/10+' kg');
+    var lab=adj<18?'ต่ำกว่าเฉลี่ย':(adj<20?'เฉลี่ย':(adj<22?'ดี มีกล้ามเนื้อชัด':(adj<25?'ดีมาก ระดับฝึกจริงจัง':'สูงมาก')));
+    c.appendChild(el('div','coachtip','ระดับ: '+lab+' · ผู้หญิงค่าเฉลี่ยราว 14–17 · ใช้ติดตามการสร้างกล้ามเนื้อระยะยาว')); out.appendChild(c); }
+  calc();
+}
+function toolGoal(box){
+  var st={v:0.5}, cw=inp('น้ำหนักตอนนี้ (กก.)',(FOODDATA&&FOODDATA.pre.weight)||''), gw=inp('น้ำหนักเป้าหมาย (กก.)','');
+  var two=el('div','two'); two.appendChild(cw.l); two.appendChild(gw.l); box.appendChild(two); cw.f.oninput=gw.f.oninput=calc;
+  box.appendChild(chipPick('ความเร็วต่อสัปดาห์ (% น้ำหนักตัว)',[[0.25,'ช้า 0.25%'],[0.5,'แนะนำ 0.5%'],[0.75,'เร็ว 0.75%']],st,calc));
+  var out=el('div'); box.appendChild(out);
+  function calc(){ out.textContent=''; var C=+cw.f.value,G=+gw.f.value; if(!C||!G||C===G){ out.appendChild(el('div','guide','ใส่น้ำหนักตอนนี้และเป้าหมาย')); return; }
+    var up=G>C, rate=up?Math.min(st.v,0.5)*0.5:st.v, w=C, wk=0; while((up?w<G:w>G)&&wk<260){ w+=(up?1:-1)*w*rate/100; wk++; }
+    var d=new Date(Date.now()+wk*7*864e5), c=resultCard();
+    c.appendChild(el('div','lbl1',up?'เวลาเพิ่มน้ำหนักถึงเป้า':'เวลาลดน้ำหนักถึงเป้า')); var b=el('div','big','~'+wk); b.appendChild(el('span',null,' สัปดาห์')); c.appendChild(b);
+    kv(c,'ถึงประมาณ',d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()); kv(c,'ต่อสัปดาห์ช่วงแรก',(Math.round(C*rate/100*100)/100)+' kg');
+    c.appendChild(el('div','coachtip',up?'เพิ่มช้า ๆ ราว 0.25% ต่อสัปดาห์ เพื่อให้เป็นกล้ามเนื้อมากกว่าไขมัน':'ลด 0.5–1% ต่อสัปดาห์ รักษากล้ามเนื้อได้ดี · มีช่วงน้ำหนักนิ่งได้เป็นปกติ')); out.appendChild(c); }
+  calc();
+}
+function waterL(w,trainMin){ return Math.round((w*0.033+(trainMin||0)/60*0.5)*10)/10; }
+function toolWater(box){
+  var st={v:60}, w=inp('น้ำหนัก (กก.)',(FOODDATA&&FOODDATA.pre.weight)||''); box.appendChild(w.l); w.f.oninput=calc;
+  box.appendChild(chipPick('วันนี้ออกกำลังกาย',[[0,'ไม่ได้ฝึก'],[60,'60 นาที'],[90,'90 นาที']],st,calc));
+  var out=el('div'); box.appendChild(out);
+  function calc(){ out.textContent=''; var W=+w.f.value; if(!W){ out.appendChild(el('div','guide','ใส่น้ำหนักตัว')); return; }
+    var L=waterL(W,st.v), c=resultCard(); c.appendChild(el('div','lbl1','น้ำที่ควรดื่มวันนี้')); var b=el('div','big',String(L)); b.appendChild(el('span',null,' ลิตร')); c.appendChild(b);
+    kv(c,'วันที่ไม่ได้ฝึก',waterL(W,0)+' ลิตร'); kv(c,'ระหว่างฝึก','ราว '+(Math.round(st.v/60*0.5*10)/10)+' ลิตร');
+    c.appendChild(el('div','coachtip','รวมน้ำจากเครื่องดื่มทุกอย่าง · อากาศร้อนหรือเหงื่อออกมากเพิ่มอีก 0.5 ลิตร · ปัสสาวะสีเหลืองอ่อนคือพอดี')); out.appendChild(c); }
+  calc();
+}
+
+// ── อาหาร: แบ่งมาโครต่อมื้อ + น้ำ + ปรับแคลอรีจากน้ำหนักจริง (ข้อ 16, 18, 19) ──
+function energyExtras(out,o){
+  var meals={v:Number(firstNum(target('มื้อ')))||4};
+  var box=el('div'); box.style.marginTop='12px'; out.appendChild(box);
+  function draw(){ box.textContent='';
+    box.appendChild(chipPick('แบ่งเป็นกี่มื้อ',[[3,'3 มื้อ'],[4,'4 มื้อ'],[5,'5 มื้อ']],meals,draw));
+    var m=meals.v, t=el('div','pct'); t.style.marginTop='8px';
+    [['พลังงาน/มื้อ',Math.round(o.kcal/m/10)*10,'kcal'],['โปรตีน/มื้อ',Math.round(o.prot/m),'g'],['คาร์บ/มื้อ',Math.round(o.carb/m),'g'],['ไขมัน/มื้อ',Math.round(o.fat/m),'g']].forEach(function(x){ var d=el('div'); d.appendChild(el('b',null,x[1]+' '+x[2])); d.appendChild(el('span',null,x[0])); t.appendChild(d); });
+    box.appendChild(t);
+    var oil=Math.round(o.fat*0.3/13.6*2)/2;
+    box.appendChild(el('div','coachtip','น้ำมันปรุงอาหารรวมทั้งวัน ไม่ควรเกินราว '+oil+' ช้อนโต๊ะ (ไขมันที่เหลือมาจากเนื้อสัตว์ ไข่ ถั่ว) · น้ำดื่ม '+waterL(o.w,60)+' ลิตรในวันที่ฝึก / '+waterL(o.w,0)+' ลิตรวันพัก'));
+    var ad=el('div'); box.appendChild(ad);
+    getStatsCached(function(st){ if(!st) return; adaptive(ad,st,o); });
+  }
+  draw();
+}
+function adaptive(box,st,o){
+  var pts=(st.checkins||[]).filter(function(c){ return c.kg!==''&&Number(c.kg); }).map(function(c){ return {x:c.week,y:Number(c.kg)}; });
+  var c=el('div','card'); c.style.marginTop='10px'; c.appendChild(el('b',null,'ปรับแคลอรีจากน้ำหนักจริง'));
+  if(pts.length<3){ c.appendChild(el('div','mut','ต้องมีน้ำหนักจากเช็กอินอย่างน้อย 3 สัปดาห์ (ตอนนี้มี '+pts.length+')')); box.appendChild(c); return; }
+  pts=pts.slice(-4); var n=pts.length, sx=0,sy=0,sxy=0,sxx=0; pts.forEach(function(p){ sx+=p.x; sy+=p.y; sxy+=p.x*p.y; sxx+=p.x*p.x; });
+  var slope=(n*sxy-sx*sy)/(n*sxx-sx*sx), last=pts[n-1].y, pct=slope/last*100, msg;
+  if(o.goal==='lose') msg=pct>-0.25?'น้ำหนักลดช้ากว่าที่ควร ลองลดอีกราว 150–200 kcal/วัน หรือเพิ่มเดินวันละ 3,000 ก้าว':(pct<-1?'ลดเร็วเกินไป เสี่ยงเสียกล้ามเนื้อ ลองเพิ่มอีกราว 150–200 kcal/วัน':'ลดในอัตราที่ดีแล้ว กินเท่าเดิมต่อ');
+  else if(o.goal==='gain') msg=pct<0.1?'น้ำหนักยังไม่ขึ้น ลองเพิ่มอีกราว 150 kcal/วัน':(pct>0.5?'ขึ้นเร็วเกินไป อาจเป็นไขมัน ลองลดลงราว 100–150 kcal/วัน':'เพิ่มในอัตราที่ดีแล้ว');
+  else msg=Math.abs(pct)<0.25?'น้ำหนักคงที่ดีแล้ว':(pct>0?'น้ำหนักขึ้นเล็กน้อย ลองลดราว 100 kcal/วัน':'น้ำหนักลงเล็กน้อย ลองเพิ่มราว 100 kcal/วัน');
+  kv(c,'เปลี่ยนเฉลี่ยต่อสัปดาห์',(slope>0?'+':'')+(Math.round(slope*100)/100)+' kg',(pct>0?'+':'')+(Math.round(pct*100)/100)+'%');
+  c.appendChild(el('div','coachtip',msg+' · คิดจากเช็กอิน '+n+' สัปดาห์ล่าสุด · แจ้งโค้ชก่อนปรับแผนจริง')); box.appendChild(c);
+}
+// ── ตัวเทียบแลกอาหาร (ข้อ 17) ──
+var SWAP={f:0,q:100};
+function foodCat(i){ var f=FOODS[i]; if(f[4]>=40||/น้ำมัน|อะโวคาโด|อัลมอนด์/.test(f[0])) return 'fat'; if(f[2]>=10&&f[2]*4>=f[3]*4) return 'pro'; return 'carb'; }
+function foodSwap(a){
+  a.appendChild(el('div','guide','เลือกอาหารที่มี แล้วดูว่าเทียบเท่ากับอาหารอื่นปริมาณเท่าไร · โปรตีนเทียบตามโปรตีน · ข้าว/แป้งเทียบตามคาร์บ · ไขมันเทียบตามไขมัน · เนื้อสัตว์ชั่งดิบ ข้าวชั่งสุก'));
+  var c=el('div','card'); var sel=el('select','field'); sel.style.cssText='height:44px;margin:0';
+  FOODS.forEach(function(f,i){ var o=el('option',null,f[0]); o.value=i; if(i===SWAP.f) o.selected=true; sel.appendChild(o); });
+  var r=el('div','row'); r.style.marginTop='8px'; var q=el('input','field'); q.inputMode='decimal'; q.value=SWAP.q; q.style.cssText='height:44px;margin:0;flex:1'; var u=el('span','mut',FOODS[SWAP.f][5]); r.appendChild(q); r.appendChild(u);
+  c.appendChild(sel); c.appendChild(r); a.appendChild(c);
+  var out=el('div','card hi'); a.appendChild(out);
+  sel.onchange=function(){ SWAP.f=Number(sel.value); var f=FOODS[SWAP.f]; SWAP.q=f[6]>1?1:(f[5]==='ช้อนโต๊ะ'?1:100); q.value=SWAP.q; u.textContent=f[5]; calc(); };
+  q.oninput=function(){ SWAP.q=q.value; calc(); };
+  function calc(){ out.textContent=''; var i=SWAP.f, f=FOODS[i], g=(Number(SWAP.q)||0)*f[6], cat=foodCat(i), ni=cat==='pro'?2:(cat==='carb'?3:4), base=f[ni]*g/100;
+    out.appendChild(el('div','lbl1',(cat==='pro'?'โปรตีน ':cat==='carb'?'คาร์บ ':'ไขมัน ')+(Math.round(base*10)/10)+' g · '+Math.round(f[1]*g/100)+' kcal เท่ากับ'));
+    if(!base){ out.appendChild(el('div','mut','ใส่ปริมาณ')); return; }
+    FOODS.forEach(function(h,j){ if(j===i||foodCat(j)!==cat||!h[ni]) return; var gg=base/h[ni]*100, amt=gg/h[6];
+      var txt=h[6]>1||h[5]==='ช้อนโต๊ะ'?(Math.round(amt*2)/2)+' '+h[5]:Math.round(amt/5)*5+' '+h[5];
+      kv(out,h[0],txt,Math.round(h[1]*gg/100)+' kcal'); });
+    out.appendChild(el('div','coachtip','พลังงานของแต่ละอย่างไม่เท่ากัน ดูตัวเลข kcal ประกอบ · ค่าประมาณจาก USDA'));
+  }
+  calc();
+}
+
+// ═════════ การ์ดแชร์ (ข้อ 20–24) ═════════
+var TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function thDate(d){ d=d||new Date(); return d.getDate()+' '+TH_M[d.getMonth()]+' '+(d.getFullYear()+543); }
+function finishSession(){
+  var sets=0, vol=0, pvol=0, psets=0, exDone=0, prs=[];
+  S.ex.forEach(function(x){
+    var any=false, bestE=0, bestR=null;
+    x.rows.forEach(function(r){ var k=Number(r.kg)||0, p=Number(r.reps)||0; if(/×/.test(r.prev||'')) psets++; if(p>0){ sets++; vol+=k*p; any=true; if(k&&e1rm(k,p)>bestE){ bestE=e1rm(k,p); bestR=r; } }
+      var m=String(r.prev||'').match(/([\d.]+)\s*×\s*(\d+)/); if(m) pvol+=(+m[1])*(+m[2]); });
+    if(any) exDone++;
+    if(bestR&&x.best&&bestE>x.best.e+0.01) prs.push({name:x.shown,kg:bestR.kg,reps:bestR.reps});
+  });
+  if(!sets){ toast('ยังไม่ได้บันทึกเซ็ตไหนเลย'); go('home'); return; }
+  var k='cd_start_'+S.week+'_'+S.day, st=0; try{ st=Number(localStorage.getItem(k))||0; }catch(e){}
+  var mins=st?Math.max(1,Math.round((Date.now()-st)/60000)):0; if(mins>240) mins=0;
+  STATS=null;
+  var data={kind:'day',title:S.shortTitle||('Day '+S.day),week:S.week,weekday:S.weekday,ex:exDone,sets:sets,vol:Math.round(vol),mins:mins,pct:(pvol&&sets>=psets)?Math.round((vol-pvol)/pvol*100):null,prs:prs,name:(S.name||'')};
+  shareSheet(data,'บันทึกแล้ว เยี่ยมมากครับ 💪',function(){ go('home'); });
+}
+function shareLaunch(){
+  var c=el('div','card'); c.appendChild(el('b',null,'แชร์ความคืบหน้า')); c.appendChild(el('div','mut','สร้างรูปสวย ๆ ไว้ลง Story หรือส่งให้เพื่อน'));
+  var g=el('div','tiles'); g.style.marginTop='10px';
+  [['สรุปสัปดาห์','week'],['ก่อน / หลัง','ba'],['ฉลองเป้าหมาย','ms']].forEach(function(x){ var b=btn('tile',null,function(){ shareFromStats(x[1]); }); b.appendChild(svgEl(I.share)); b.appendChild(document.createTextNode(x[0])); g.appendChild(b); });
+  c.appendChild(g); return c;
+}
+function shareFromStats(kind){
+  toast('กำลังสร้างรูป…');
+  getStatsCached(function(st){
+    if(!st){ fail(); return; }
+    var wk=st.weeks.find(function(w){ return w.week===st.week; })||st.weeks[0];
+    if(kind==='week'&&wk.done===0&&st.week>1){ var pw=st.weeks.find(function(w){ return w.week===st.week-1; }); if(pw) wk=pw; }
+    var d;
+    if(kind==='week') d={kind:'week',week:wk.week,done:wk.done,planned:wk.planned,days:wk.days.map(function(z){ return {wd:z.weekday,n:z.n,done:z.done,vol:z.vol}; }),vol:wk.vol,prs:wk.prs,streak:st.streak,name:st.name};
+    else if(kind==='ba'){ var ck=(st.checkins||[]).filter(function(c){ return c.kg!==''||c.waist!==''; }); var f=ck[0]||{}, l=ck[ck.length-1]||{};
+      function df(a,b){ a=Number(a); b=Number(b); return (a&&b&&a!==b)?Math.round((b-a)*10)/10:null; }
+      d={kind:'ba',photos:st.photos||[],dkg:df(f.kg,l.kg),dwaist:df(f.waist,l.waist),from:f.week||1,to:l.week||st.week,name:st.name,showPhoto:true,showNum:true}; }
+    else { var th=[1,5,10,20,30,40,50,75,100,150,200], m=0; th.forEach(function(t){ if(st.sessions>=t) m=t; });
+      var full=st.weeks.every(function(w){ return w.done===w.planned; });
+      d={kind:'ms',num:full?st.totalWeeks:m,label:full?'ครบ '+st.totalWeeks+' สัปดาห์':'ฝึกครบ '+m+' ครั้ง',vol:st.totalVol,prs:st.prCount,name:st.name};
+      if(!m&&!full){ toast('ฝึกให้ครบครั้งแรกก่อน แล้วมาฉลองกัน'); return; } }
+    shareSheet(d,null,null);
+  });
+}
+var SHR='story';
+function shareSheet(d,title,onClose){
+  var sh=sheet('แชร์');
+  sh.appendChild(el('div','kick','SHARE'));
+  sh.appendChild(el('h1',null,title||({day:'สรุปการฝึกวันนี้',week:'สรุปสัปดาห์',ba:'ก่อน / หลัง',ms:'ฉลองเป้าหมาย'})[d.kind]));
+  var seg=el('div','seg'); seg.style.marginTop='8px';
+  [['story','Story 9:16'],['sq','โพสต์ 1:1']].forEach(function(x){ seg.appendChild(btn(SHR===x[0]?'on':'',x[1],function(){ SHR=x[0]; shareSheet(d,title,onClose); })); });
+  sh.appendChild(seg);
+  if(d.kind==='ba'){ var o=el('div','wrapchips'); o.style.marginTop='8px';
+    [['showPhoto','แสดงรูป'],['showNum','แสดงตัวเลข']].forEach(function(x){ o.appendChild(btn('chip'+(d[x[0]]?' on':''),(d[x[0]]?'✓ ':'')+x[1],function(){ d[x[0]]=!d[x[0]]; if(!d.showPhoto&&!d.showNum) d[x[0]]=true; shareSheet(d,title,onClose); })); });
+    sh.appendChild(o); }
+  var pv=el('div','shprev'); pv.appendChild(el('div','mut','กำลังสร้างรูป…')); sh.appendChild(pv);
+  var row=el('div','btns'); row.style.marginTop='12px';
+  var sv=btn('ghost','บันทึกรูป'), sr=btn('gbtn',null); sr.innerHTML=I.share+' แชร์';
+  row.appendChild(sv); row.appendChild(sr); sh.appendChild(row);
+  var cl=btn('ghost',onClose?'กลับหน้าหลัก':'ปิด',function(){ closeSheet(); if(onClose) onClose(); }); cl.style.marginTop='8px'; sh.appendChild(cl);
+  sh.appendChild(el('div','mut','รูปจะแชร์เมื่อคุณกดเองเท่านั้น')).style.cssText='text-align:center;margin-top:6px;font-size:12px';
+  drawCard(d,SHR,function(cv){
+    pv.textContent=''; var im=el('img'); im.src=cv.toDataURL('image/png'); im.alt='ตัวอย่างรูปสำหรับแชร์'; pv.appendChild(im);
+    var fn='coachdream-'+d.kind+'-'+Date.now()+'.png';
+    sv.onclick=function(){ var l=document.createElement('a'); l.href=im.src; l.download=fn; document.body.appendChild(l); l.click(); l.remove(); toast('บันทึกรูปแล้ว'); };
+    sr.onclick=function(){ cv.toBlob(function(b){ var f=new File([b],fn,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:'Coach Dream'}).catch(function(){});
+      else { sv.onclick(); toast('มือถือนี้แชร์ตรงไม่ได้ บันทึกรูปแล้วไปโพสต์เองได้เลย'); } },'image/png'); };
+  });
+}
+// ── วาดการ์ดด้วย canvas ──
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function loadImg(src,cb){ if(!src) return cb(null); var i=new Image(); i.onload=function(){ cb(i); }; i.onerror=function(){ cb(null); }; i.src=src; }
+function drawCard(d,ratio,done){
+  var W=1080, H=ratio==='story'?1920:1080, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var c=cv.getContext('2d');
+  var F='Sarabun, Inter, sans-serif', FI='Inter, Sarabun, sans-serif';
+  function bg(){ var g=c.createLinearGradient(0,0,W*0.4,H); g.addColorStop(0,'#0F1015'); g.addColorStop(0.5,'#1F2332'); g.addColorStop(1,'#3A4260'); c.fillStyle=g; c.fillRect(0,0,W,H);
+    [[W,0,W*0.8,'rgba(212,175,55,0.30)'],[0,H,W*0.9,'rgba(212,175,55,0.32)']].forEach(function(o){ var r=c.createRadialGradient(o[0],o[1],0,o[0],o[1],o[2]); r.addColorStop(0,o[3]); r.addColorStop(1,'rgba(212,175,55,0)'); c.fillStyle=r; c.fillRect(0,0,W,H); }); }
+  function t(s,x,y,sz,col,wt,al,fam,ls){ c.font=(wt||400)+' '+sz+'px '+(fam||F); c.fillStyle=col||'#fff'; c.textAlign=al||'left'; c.textBaseline='alphabetic'; if(ls&&c.letterSpacing!==undefined) c.letterSpacing=ls+'px'; c.fillText(s,x,y); if(c.letterSpacing!==undefined) c.letterSpacing='0px'; }
+  function tile(x,y,w,h,v,unit,lab){ rr(c,x,y,w,h,32); c.fillStyle='rgba(255,255,255,0.10)'; c.fill(); c.strokeStyle='rgba(255,255,255,0.20)'; c.lineWidth=2; c.stroke();
+    c.font='800 '+(h>220?84:64)+'px '+FI; var vw=c.measureText(v).width; t(v,x+34,y+(h>220?120:96),h>220?84:64,'#fff',800,'left',FI);
+    if(unit) t(unit,x+34+vw+12,y+(h>220?120:96),30,'rgba(255,255,255,0.7)',600); t(lab,x+34,y+h-34,30,'rgba(255,255,255,0.78)',500); }
+  function foot(name){ t(name?'คุณ'+name:'',70,H-70,30,'rgba(255,255,255,0.72)',500); t('COACH DREAM',W-70,H-70,34,'#E7C65A',800,'right',FI,3); }
+  var sq=ratio!=='story', top=sq?90:150;
+  function go2(){
+    bg();
+    if(d.kind==='day'){
+      t('COACH DREAM · WORKOUT',70,top,26,'#E7C65A',700,'left',FI,6);
+      t(thDate()+' · สัปดาห์ '+d.week,70,top+48,30,'rgba(255,255,255,0.72)',500);
+      t(d.title,70,top+(sq?170:220),sq?104:140,'#fff',800,'left',FI);
+      t('ฝึกเสร็จแล้ว 💪',70,top+(sq?225:290),40,'rgba(255,255,255,0.8)',600);
+      var y0=top+(sq?270:370), tw=(W-140-24)/2, th=sq?170:240;
+      tile(70,y0,tw,th,String(d.ex),'ท่า',d.sets+' เซ็ต'); tile(70+tw+24,y0,tw,th,d.mins?String(d.mins):'—',d.mins?'นาที':'','เวลาฝึก');
+      tile(70,y0+th+24,tw,th,fmtK(d.vol),'kg','น้ำหนักรวมวันนี้'); tile(70+tw+24,y0+th+24,tw,th,d.pct===null?'—':((d.pct>0?'+':'')+d.pct+'%'),'','จากครั้งก่อน');
+      if(d.prs.length&&!sq){ var py=y0+th*2+60, ph=90+Math.min(d.prs.length,4)*62; rr(c,70,py,W-140,ph,32); c.fillStyle='rgba(255,255,255,0.93)'; c.fill();
+        t('NEW PERSONAL BEST · '+d.prs.length,110,py+66,26,'#8A6A10',800,'left',FI,5);
+        d.prs.slice(0,4).forEach(function(p,i){ var yy=py+128+i*62; t(p.name,110,yy,34,'#15182B',600); t(p.kg+' kg × '+p.reps+' ▲',W-110,yy,34,'#15182B',800,'right',FI); }); }
+      else if(d.prs.length){ t('🏆 สถิติใหม่ '+d.prs.length+' ท่า: '+d.prs.map(function(p){ return p.name; }).join(', ').slice(0,46),70,y0+th*2+80,30,'#E7C65A',700); }
+      foot(d.name);
+    } else if(d.kind==='week'){
+      t('WEEK '+d.week+' · SUMMARY',70,top,26,'#E7C65A',700,'left',FI,6);
+      t('สรุปการฝึกสัปดาห์ที่ '+d.week,70,top+48,30,'rgba(255,255,255,0.72)',500);
+      t(d.done+'/'+d.planned,70,top+(sq?190:260),sq?140:190,'#fff',800,'left',FI); t('วันที่ฝึกครบ',70,top+(sq?245:330),40,'rgba(255,255,255,0.85)',600);
+      t('🔥 '+d.streak,W-70,top+(sq?150:210),70,'#E7C65A',800,'right',FI); t('สัปดาห์ติดกัน',W-70,top+(sq?200:265),30,'rgba(255,255,255,0.75)',500,'right');
+      var by=top+(sq?300:430), bh=sq?300:520, n=d.days.length, bw=(W-140-(n-1)*24)/n, mx=Math.max.apply(null,d.days.map(function(z){ return z.vol; }).concat([1]));
+      d.days.forEach(function(z,i){ var x=70+i*(bw+24), h=z.vol?Math.max(30,z.vol/mx*bh):24; var g=c.createLinearGradient(0,by+bh-h,0,by+bh); g.addColorStop(0,'#F0CD66'); g.addColorStop(1,'#C9A12E');
+        rr(c,x,by+bh-h,bw,h,18); c.fillStyle=z.vol?g:'rgba(255,255,255,0.18)'; c.fill(); t(z.wd?({'จันทร์':'จ','อังคาร':'อ','พุธ':'พ','พฤหัส':'พฤ','ศุกร์':'ศ','เสาร์':'ส','อาทิตย์':'อา'})[z.wd]||('D'+z.n):'D'+z.n,x+bw/2,by+bh+50,30,'rgba(255,255,255,0.75)',600,'center'); });
+      var ty=by+bh+(sq?100:150);
+      if(!sq){ var tw2=(W-140-24)/2; tile(70,ty,tw2,220,fmtK(d.vol),'kg','น้ำหนักรวมทั้งสัปดาห์'); tile(70+tw2+24,ty,tw2,220,String(d.prs),'ท่า','สถิติใหม่'); }
+      else t('รวม '+fmtK(d.vol)+' kg · สถิติใหม่ '+d.prs+' ท่า',70,ty,32,'rgba(255,255,255,0.8)',600);
+      foot(d.name);
+    } else if(d.kind==='ba'){
+      t('PROGRESS · W'+d.from+' → W'+d.to,70,top,26,'#E7C65A',700,'left',FI,6);
+      t((d.to-d.from+1)+' สัปดาห์กับโค้ชดรีม',70,top+56,44,'#fff',700);
+      var py2=top+110, ph2=sq?(d.showNum?560:740):(d.showNum?1100:1400), pw=(W-140-24)/2;
+      if(d.showPhoto){ var ps=d.photos||[];
+        [[ps[0],'สัปดาห์ '+(ps[0]?ps[0].week:d.from),0],[ps[ps.length-1],'สัปดาห์ '+(ps.length?ps[ps.length-1].week:d.to),1]].forEach(function(o,i){
+          var x=70+i*(pw+24); rr(c,x,py2,pw,ph2,32); c.save(); c.clip(); c.fillStyle='rgba(255,255,255,0.10)'; c.fillRect(x,py2,pw,ph2);
+          if(o[0]&&o[0].img){ var im=o[0].img, s=Math.max(pw/im.width,ph2/im.height); c.drawImage(im,x+(pw-im.width*s)/2,py2+(ph2-im.height*s)/2,im.width*s,im.height*s); }
+          else t('ยังไม่มีรูป',x+pw/2,py2+ph2/2,32,'rgba(255,255,255,0.6)',500,'center');
+          c.restore(); rr(c,x+20,py2+20,200,56,28); c.fillStyle=i?'#E7C65A':'rgba(0,0,0,0.55)'; c.fill(); t(o[1],x+120,py2+58,26,i?'#14120A':'#fff',700,'center'); });
+      } else py2=top+110-ph2-24+ (sq?260:420);
+      if(d.showNum){ var ny=d.showPhoto?py2+ph2+30:top+200, nw=(W-140-24)/2, nh=sq?170:220;
+        tile(70,ny,nw,nh,d.dkg===null?'—':((d.dkg>0?'+':'')+d.dkg),'kg','น้ำหนักตัว'); tile(70+nw+24,ny,nw,nh,d.dwaist===null?'—':((d.dwaist>0?'+':'')+d.dwaist),'cm','รอบเอว'); }
+      foot(d.name);
+    } else {
+      t('MILESTONE UNLOCKED',W/2,top,26,'#E7C65A',700,'center',FI,6);
+      var cy=top+(sq?250:420), R=sq?150:200, g2=c.createRadialGradient(W/2-R*0.3,cy-R*0.4,10,W/2,cy,R); g2.addColorStop(0,'#FBE7A1'); g2.addColorStop(0.55,'#D4AF37'); g2.addColorStop(1,'#8A6A10');
+      c.save(); c.shadowColor='rgba(231,198,90,0.55)'; c.shadowBlur=90; c.beginPath(); c.arc(W/2,cy,R,0,Math.PI*2); c.fillStyle=g2; c.fill(); c.restore();
+      t(String(d.num),W/2,cy+R*0.36,R*1.0,'#14120A',900,'center',FI);
+      t(d.label,W/2,cy+R+(sq?100:150),sq?72:96,'#fff',800,'center');
+      if(!sq){ var tw3=(W-140-24)/2, ty3=cy+R+260; tile(70,ty3,tw3,220,fmtK(d.vol),'kg','น้ำหนักรวมที่ยก'); tile(70+tw3+24,ty3,tw3,220,String(d.prs),'','สถิติใหม่'); }
+      else t('ยกรวม '+fmtK(d.vol)+' kg · สถิติใหม่ '+d.prs+' ครั้ง',W/2,cy+R+170,34,'rgba(255,255,255,0.8)',600,'center');
+      foot(d.name);
+    }
+    done(cv);
+  }
+  var fontsReady=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 40px Sarabun'),document.fonts.load('800 40px Inter'),document.fonts.load('500 30px Sarabun')]).catch(function(){}):Promise.resolve();
+  fontsReady.then(function(){
+    if(d.kind==='ba'&&d.showPhoto){ var ps=d.photos||[], a=ps[0], b=ps[ps.length-1]; loadImg(a&&a.src,function(i1){ if(a) a.img=i1; loadImg(b&&b.src,function(i2){ if(b) b.img=i2; go2(); }); }); }
+    else go2();
+  });
+}
 
 // ── เริ่ม ──
 if(!TOKEN){ app().appendChild(el('div','center','ลิงก์ไม่ถูกต้อง กดปุ่มในเมนู LINE อีกครั้ง')); document.getElementById('nav').style.display='none'; }
