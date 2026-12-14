@@ -1192,7 +1192,7 @@ function finishSession(){
   var k='cd_start_'+S.week+'_'+S.day, st=0; try{ st=Number(localStorage.getItem(k))||0; }catch(e){}
   var mins=st?Math.max(1,Math.round((Date.now()-st)/60000)):0; if(mins>240) mins=0;
   STATS=null;
-  var data={kind:'day',title:S.shortTitle||('Day '+S.day),week:S.week,weekday:S.weekday,ex:exDone,sets:sets,vol:Math.round(vol),mins:mins,pct:(pvol&&sets>=psets)?Math.round((vol-pvol)/pvol*100):null,prs:prs,name:(S.name||'')};
+  var data={kind:'day',totalEx:S.ex.length,title:S.shortTitle||('Day '+S.day),week:S.week,weekday:S.weekday,ex:exDone,sets:sets,vol:Math.round(vol),mins:mins,pct:(pvol&&sets>=psets)?Math.round((vol-pvol)/pvol*100):null,prs:prs,name:(S.name||'')};
   shareSheet(data,'บันทึกแล้ว เยี่ยมมากครับ 💪',function(){ go('home'); });
 }
 function shareLaunch(){
@@ -1249,70 +1249,81 @@ function shareSheet(d,title,onClose){
 function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 function loadImg(src,cb){ if(!src) return cb(null); var i=new Image(); i.onload=function(){ cb(i); }; i.onerror=function(){ cb(null); }; i.src=src; }
 function drawCard(d,ratio,done){
-  var W=1080, H=ratio==='story'?1920:1080, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var c=cv.getContext('2d');
-  var F='Sarabun, Inter, sans-serif', FI='Inter, Sarabun, sans-serif';
-  function bg(){ var g=c.createLinearGradient(0,0,W*0.4,H); g.addColorStop(0,'#0F1015'); g.addColorStop(0.5,'#1F2332'); g.addColorStop(1,'#3A4260'); c.fillStyle=g; c.fillRect(0,0,W,H);
-    [[W,0,W*0.8,'rgba(212,175,55,0.30)'],[0,H,W*0.9,'rgba(212,175,55,0.32)']].forEach(function(o){ var r=c.createRadialGradient(o[0],o[1],0,o[0],o[1],o[2]); r.addColorStop(0,o[3]); r.addColorStop(1,'rgba(212,175,55,0)'); c.fillStyle=r; c.fillRect(0,0,W,H); }); }
-  function t(s,x,y,sz,col,wt,al,fam,ls){ c.font=(wt||400)+' '+sz+'px '+(fam||F); c.fillStyle=col||'#fff'; c.textAlign=al||'left'; c.textBaseline='alphabetic'; if(ls&&c.letterSpacing!==undefined) c.letterSpacing=ls+'px'; c.fillText(s,x,y); if(c.letterSpacing!==undefined) c.letterSpacing='0px'; }
-  function tile(x,y,w,h,v,unit,lab){ rr(c,x,y,w,h,32); c.fillStyle='rgba(255,255,255,0.10)'; c.fill(); c.strokeStyle='rgba(255,255,255,0.20)'; c.lineWidth=2; c.stroke();
-    c.font='800 '+(h>220?84:64)+'px '+FI; var vw=c.measureText(v).width; t(v,x+34,y+(h>220?120:96),h>220?84:64,'#fff',800,'left',FI);
-    if(unit) t(unit,x+34+vw+12,y+(h>220?120:96),30,'rgba(255,255,255,0.7)',600); t(lab,x+34,y+h-34,30,'rgba(255,255,255,0.78)',500); }
-  function foot(name){ t(name?'คุณ'+name:'',70,H-70,30,'rgba(255,255,255,0.72)',500); t('COACH DREAM',W-70,H-70,34,'#E7C65A',800,'right',FI,3); }
-  var sq=ratio!=='story', top=sq?90:150;
+  var W=1080, H=ratio==='story'?1920:1080, sq=ratio!=='story', cv=document.createElement('canvas'); cv.width=W; cv.height=H; var c=cv.getContext('2d');
+  var F='Inter, Sarabun, sans-serif';
+  var INK='#0E0F14', TX='#111318', MU='#5B6170', LN='#E6E8EC', GOLD='#B8901A', GOLDL='#E7C65A', GREEN='#1FA855', PALE='#E3EAF2';
+  function t(s,x,y,sz,col,wt,al,ls){ c.font=(wt||500)+' '+sz+'px '+F; c.fillStyle=col||TX; c.textAlign=al||'left'; c.textBaseline='alphabetic'; if(c.letterSpacing!==undefined) c.letterSpacing=(ls||0)+'px'; c.fillText(s,x,y); if(c.letterSpacing!==undefined) c.letterSpacing='0px'; return c.measureText(s).width; }
+  function wrap(s,x,y,maxW,sz,col,wt,lh){ c.font=(wt||600)+' '+sz+'px '+F; var words=String(s).split(' '), line='', yy=y; words.forEach(function(w){ var tst=line?line+' '+w:w; if(c.measureText(tst).width>maxW&&line){ t(line,x,yy,sz,col,wt); line=w; yy+=lh; } else line=tst; }); if(line) t(line,x,yy,sz,col,wt); return yy; }
+  function card(x,y,w,h,fill,stroke){ c.save(); c.shadowColor='rgba(16,18,27,0.06)'; c.shadowBlur=24; c.shadowOffsetY=8; rr(c,x,y,w,h,40); c.fillStyle=fill||'#fff'; c.fill(); c.restore(); if(stroke!==false){ rr(c,x,y,w,h,40); c.strokeStyle=LN; c.lineWidth=2; c.stroke(); } }
+  function ring(cx,cy,r,frac,col){ c.lineWidth=r*0.24; c.lineCap='round'; c.strokeStyle='#EEF0F3'; c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.stroke(); if(frac>0){ c.strokeStyle=col; c.beginPath(); c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(frac,1)); c.stroke(); } }
+  function stat(x,y,w,h,icon,label,val,sub,frac,col){ card(x,y,w,h);
+    t(icon+'  '+label,x+38,y+66,28,TX,700,'left',2);
+    var big=h>300?112:76; t(val,x+38,y+66+big+(h>300?36:30),big,TX,700);
+    if(sub) t(sub,x+38,y+h-34,28,MU,500);
+    if(frac!==null&&frac!==undefined) ring(x+w-96,y+h/2+14,h>300?66:48,frac,col||GOLD); }
+  function band(kick,head,bandH){
+    c.fillStyle=INK; c.fillRect(0,0,W,bandH+80);
+    var g=c.createRadialGradient(W,0,0,W,0,W*0.7); g.addColorStop(0,'rgba(212,175,55,0.22)'); g.addColorStop(1,'rgba(212,175,55,0)'); c.fillStyle=g; c.fillRect(0,0,W,bandH+80);
+    t(kick,70,sq?92:150,26,GOLDL,700,'left',6);
+    var ax=W-130, ay=sq?150:225; c.beginPath(); c.arc(ax,ay,60,0,Math.PI*2); c.fillStyle='rgba(255,255,255,0.06)'; c.fill(); c.lineWidth=4; c.strokeStyle=GOLDL; c.stroke();
+    t(String(d.name||'C').charAt(0).toUpperCase(),ax,ay+22,60,GOLDL,700,'center');
+    wrap(head,70,sq?175:265,W-300,sq?58:72,'#fff',700,sq?72:92);
+    c.fillStyle='#fff'; rr(c,0,bandH,W,H-bandH+60,60); c.fill();
+  }
+  function pill(y,text,sub){ var h=sq?110:130; c.save(); c.shadowColor='rgba(14,15,20,0.28)'; c.shadowBlur=30; c.shadowOffsetY=12; rr(c,70,y,W-140,h,h/2); var g=c.createLinearGradient(70,y,W-70,y+h); g.addColorStop(0,'#1A1D2B'); g.addColorStop(1,INK); c.fillStyle=g; c.fill(); c.restore();
+    var cx=70+h/2+6, cy=y+h/2; c.save(); c.translate(cx,cy); c.rotate(Math.PI/4); c.strokeStyle='#fff'; c.lineWidth=7; c.strokeRect(-20,-20,40,40); c.restore();
+    t(text,cx+56,cy+14,sq?38:42,'#fff',600); if(sub) t(sub,W-70-h/2+10,cy+12,30,GOLDL,700,'right',2); }
+  var bandH=sq?330:500, P=70, gap=28, cw=(W-P*2-gap)/2;
   function go2(){
-    bg();
+    c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+    var y;
     if(d.kind==='day'){
-      t('COACH DREAM · WORKOUT',70,top,26,'#E7C65A',700,'left',FI,6);
-      t(thDate()+' · สัปดาห์ '+d.week,70,top+48,30,'rgba(255,255,255,0.72)',500);
-      t(d.title,70,top+(sq?170:220),sq?104:140,'#fff',800,'left',FI);
-      t('ฝึกเสร็จแล้ว 💪',70,top+(sq?225:290),40,'rgba(255,255,255,0.8)',600);
-      var y0=top+(sq?270:370), tw=(W-140-24)/2, th=sq?170:240;
-      tile(70,y0,tw,th,String(d.ex),'ท่า',d.sets+' เซ็ต'); tile(70+tw+24,y0,tw,th,d.mins?String(d.mins):'—',d.mins?'นาที':'','เวลาฝึก');
-      tile(70,y0+th+24,tw,th,fmtK(d.vol),'kg','น้ำหนักรวมวันนี้'); tile(70+tw+24,y0+th+24,tw,th,d.pct===null?'—':((d.pct>0?'+':'')+d.pct+'%'),'','จากครั้งก่อน');
-      if(d.prs.length&&!sq){ var py=y0+th*2+60, ph=90+Math.min(d.prs.length,4)*62; rr(c,70,py,W-140,ph,32); c.fillStyle='rgba(255,255,255,0.93)'; c.fill();
-        t('NEW PERSONAL BEST · '+d.prs.length,110,py+66,26,'#8A6A10',800,'left',FI,5);
-        d.prs.slice(0,4).forEach(function(p,i){ var yy=py+128+i*62; t(p.name,110,yy,34,'#15182B',600); t(p.kg+' kg × '+p.reps+' ▲',W-110,yy,34,'#15182B',800,'right',FI); }); }
-      else if(d.prs.length){ t('🏆 สถิติใหม่ '+d.prs.length+' ท่า: '+d.prs.map(function(p){ return p.name; }).join(', ').slice(0,46),70,y0+th*2+80,30,'#E7C65A',700); }
-      foot(d.name);
+      band('WORKOUT · '+thDate(),'วันนี้ฝึก '+d.title+' เสร็จแล้ว 💪',bandH);
+      y=bandH+60; var sh=sq?260:340;
+      stat(P,y,cw,sh,'🏋','ท่า',String(d.ex),d.sets+' เซ็ต',d.totalEx?d.ex/d.totalEx:null,GOLD);
+      stat(P+cw+gap,y,cw,sh,'⚡','เวลา',d.mins?String(d.mins):'—',d.mins?'นาที':'',d.mins?d.mins/60:null,GREEN);
+      y+=sh+gap; var ph=sq?190:Math.max(560,280+Math.min(d.prs.length,4)*84);
+      card(P,y,W-P*2,ph,PALE,false);
+      t('🏆  น้ำหนักรวมวันนี้',P+38,y+64,28,TX,700,'left',2);
+      var vw=t(fmtK(d.vol)+' kg',P+38,y+(sq?150:160),sq?64:80,TX,700);
+      if(d.pct!==null){ var pt=(d.pct>0?'+':'')+d.pct+'%'; c.font='700 30px '+F; var pw=c.measureText(pt).width+70; rr(c,W-P-38-pw,y+34,pw,60,30); c.fillStyle='#fff'; c.fill(); c.beginPath(); c.arc(W-P-38-pw+28,y+64,7,0,Math.PI*2); c.fillStyle=d.pct>=0?GREEN:'#C0392B'; c.fill(); t(pt,W-P-38-18,y+75,30,d.pct>=0?'#137A3C':'#9B2C20',700,'right'); }
+      if(!sq&&d.prs.length){ t('สถิติใหม่วันนี้ · '+d.prs.length+' ท่า',P+38,y+250,28,'#7A5C0C',700,'left',2); d.prs.slice(0,4).forEach(function(p,i){ var yy=y+330+i*84; rr(c,P+28,yy-54,W-P*2-56,72,24); c.fillStyle='#fff'; c.fill(); t('▲  '+p.name,P+56,yy-6,32,TX,600); t(p.kg+' kg × '+p.reps,W-P-56,yy-6,32,'#7A5C0C',700,'right'); }); }
+      else if(!sq) t('ฝึกสม่ำเสมอ คือกุญแจของผลลัพธ์',P+38,y+260,30,MU,500);
+      pill(sq?H-150:H-230,'Coach Dream','สัปดาห์ '+d.week);
     } else if(d.kind==='week'){
-      t('WEEK '+d.week+' · SUMMARY',70,top,26,'#E7C65A',700,'left',FI,6);
-      t('สรุปการฝึกสัปดาห์ที่ '+d.week,70,top+48,30,'rgba(255,255,255,0.72)',500);
-      t(d.done+'/'+d.planned,70,top+(sq?190:260),sq?140:190,'#fff',800,'left',FI); t('วันที่ฝึกครบ',70,top+(sq?245:330),40,'rgba(255,255,255,0.85)',600);
-      t('🔥 '+d.streak,W-70,top+(sq?150:210),70,'#E7C65A',800,'right',FI); t('สัปดาห์ติดกัน',W-70,top+(sq?200:265),30,'rgba(255,255,255,0.75)',500,'right');
-      var by=top+(sq?300:430), bh=sq?300:520, n=d.days.length, bw=(W-140-(n-1)*24)/n, mx=Math.max.apply(null,d.days.map(function(z){ return z.vol; }).concat([1]));
-      d.days.forEach(function(z,i){ var x=70+i*(bw+24), h=z.vol?Math.max(30,z.vol/mx*bh):24; var g=c.createLinearGradient(0,by+bh-h,0,by+bh); g.addColorStop(0,'#F0CD66'); g.addColorStop(1,'#C9A12E');
-        rr(c,x,by+bh-h,bw,h,18); c.fillStyle=z.vol?g:'rgba(255,255,255,0.18)'; c.fill(); t(z.wd?({'จันทร์':'จ','อังคาร':'อ','พุธ':'พ','พฤหัส':'พฤ','ศุกร์':'ศ','เสาร์':'ส','อาทิตย์':'อา'})[z.wd]||('D'+z.n):'D'+z.n,x+bw/2,by+bh+50,30,'rgba(255,255,255,0.75)',600,'center'); });
-      var ty=by+bh+(sq?100:150);
-      if(!sq){ var tw2=(W-140-24)/2; tile(70,ty,tw2,220,fmtK(d.vol),'kg','น้ำหนักรวมทั้งสัปดาห์'); tile(70+tw2+24,ty,tw2,220,String(d.prs),'ท่า','สถิติใหม่'); }
-      else t('รวม '+fmtK(d.vol)+' kg · สถิติใหม่ '+d.prs+' ท่า',70,ty,32,'rgba(255,255,255,0.8)',600);
-      foot(d.name);
+      band('WEEK '+d.week+' · SUMMARY','สัปดาห์ที่ '+d.week+' ฝึกครบ '+d.done+' จาก '+d.planned+' วัน 🔥',bandH);
+      y=bandH+60; var sh2=sq?260:340;
+      stat(P,y,cw,sh2,'📅','วันที่ฝึก',d.done+'/'+d.planned,'วัน',d.planned?d.done/d.planned:0,GOLD);
+      stat(P+cw+gap,y,cw,sh2,'🔥','ต่อเนื่อง',String(d.streak),'สัปดาห์',Math.min(d.streak/12,1),GREEN);
+      y+=sh2+gap; var bh=sq?150:480; card(P,y,W-P*2,bh+(sq?60:210),PALE,false);
+      t('📊  น้ำหนักที่ยกแต่ละวัน',P+38,y+64,28,TX,700,'left',2);
+      var n=d.days.length, bx=P+38, bw=(W-P*2-76-(n-1)*20)/n, base=y+(sq?bh+20:bh+60), mx=Math.max.apply(null,d.days.map(function(z){ return z.vol; }).concat([1])), area=sq?70:bh-120;
+      d.days.forEach(function(z,i){ var x=bx+i*(bw+20), h=z.vol?Math.max(24,z.vol/mx*area):18; rr(c,x,base-h,bw,h,14); c.fillStyle=z.vol?(z.done?INK:'#9AA3B5'):'#fff'; c.fill();
+        var lab=z.wd?({'จันทร์':'จ','อังคาร':'อ','พุธ':'พ','พฤหัส':'พฤ','ศุกร์':'ศ','เสาร์':'ส','อาทิตย์':'อา'})[z.wd]||('D'+z.n):'D'+z.n; t(lab,x+bw/2,base+(sq?34:44),sq?24:28,MU,600,'center'); });
+      if(!sq) t('รวม '+fmtK(d.vol)+' kg · สถิติใหม่ '+d.prs+' ท่า',P+38,y+bh+172,30,TX,600);
+      pill(sq?H-150:H-230,'Coach Dream','W'+d.week);
     } else if(d.kind==='ba'){
-      t('PROGRESS · W'+d.from+' → W'+d.to,70,top,26,'#E7C65A',700,'left',FI,6);
-      t((d.to-d.from+1)+' สัปดาห์กับโค้ชดรีม',70,top+56,44,'#fff',700);
-      var py2=top+110, ph2=sq?(d.showNum?560:740):(d.showNum?1100:1400), pw=(W-140-24)/2;
-      if(d.showPhoto){ var ps=d.photos||[];
-        [[ps[0],'สัปดาห์ '+(ps[0]?ps[0].week:d.from),0],[ps[ps.length-1],'สัปดาห์ '+(ps.length?ps[ps.length-1].week:d.to),1]].forEach(function(o,i){
-          var x=70+i*(pw+24); rr(c,x,py2,pw,ph2,32); c.save(); c.clip(); c.fillStyle='rgba(255,255,255,0.10)'; c.fillRect(x,py2,pw,ph2);
-          if(o[0]&&o[0].img){ var im=o[0].img, s=Math.max(pw/im.width,ph2/im.height); c.drawImage(im,x+(pw-im.width*s)/2,py2+(ph2-im.height*s)/2,im.width*s,im.height*s); }
-          else t('ยังไม่มีรูป',x+pw/2,py2+ph2/2,32,'rgba(255,255,255,0.6)',500,'center');
-          c.restore(); rr(c,x+20,py2+20,200,56,28); c.fillStyle=i?'#E7C65A':'rgba(0,0,0,0.55)'; c.fill(); t(o[1],x+120,py2+58,26,i?'#14120A':'#fff',700,'center'); });
-      } else py2=top+110-ph2-24+ (sq?260:420);
-      if(d.showNum){ var ny=d.showPhoto?py2+ph2+30:top+200, nw=(W-140-24)/2, nh=sq?170:220;
-        tile(70,ny,nw,nh,d.dkg===null?'—':((d.dkg>0?'+':'')+d.dkg),'kg','น้ำหนักตัว'); tile(70+nw+24,ny,nw,nh,d.dwaist===null?'—':((d.dwaist>0?'+':'')+d.dwaist),'cm','รอบเอว'); }
-      foot(d.name);
+      band('PROGRESS · W'+d.from+' → W'+d.to,(d.to-d.from+1)+' สัปดาห์กับโค้ชดรีม ✨',bandH);
+      y=bandH+60;
+      if(d.showPhoto){ var ps=d.photos||[], ph2=sq?(d.showNum?330:520):(d.showNum?740:1000);
+        [[ps[0],'W'+(ps[0]?ps[0].week:d.from)],[ps[ps.length-1],'W'+(ps.length?ps[ps.length-1].week:d.to)]].forEach(function(o,i){ var x=P+i*(cw+gap); c.save(); rr(c,x,y,cw,ph2,40); c.clip(); c.fillStyle='#EEF0F3'; c.fillRect(x,y,cw,ph2);
+          if(o[0]&&o[0].img){ var im=o[0].img, s=Math.max(cw/im.width,ph2/im.height); c.drawImage(im,x+(cw-im.width*s)/2,y+(ph2-im.height*s)/2,im.width*s,im.height*s); } else t('ยังไม่มีรูป',x+cw/2,y+ph2/2,30,MU,500,'center');
+          c.restore(); rr(c,x+22,y+22,130,54,27); c.fillStyle=i?INK:'rgba(255,255,255,0.92)'; c.fill(); t(o[1],x+87,y+60,26,i?GOLDL:TX,700,'center'); });
+        y+=ph2+gap; }
+      if(d.showNum){ var sh3=sq?250:300;
+        stat(P,y,cw,sh3,'⚖','น้ำหนักตัว',d.dkg===null?'—':((d.dkg>0?'+':'')+d.dkg),'kg',null);
+        stat(P+cw+gap,y,cw,sh3,'📏','รอบเอว',d.dwaist===null?'—':((d.dwaist>0?'+':'')+d.dwaist),'cm',null); y+=sh3+gap; }
+      if(!sq||!d.showPhoto||!d.showNum) pill(sq?H-150:H-230,'Coach Dream','W'+d.to);
     } else {
-      t('MILESTONE UNLOCKED',W/2,top,26,'#E7C65A',700,'center',FI,6);
-      var cy=top+(sq?250:420), R=sq?150:200, g2=c.createRadialGradient(W/2-R*0.3,cy-R*0.4,10,W/2,cy,R); g2.addColorStop(0,'#FBE7A1'); g2.addColorStop(0.55,'#D4AF37'); g2.addColorStop(1,'#8A6A10');
-      c.save(); c.shadowColor='rgba(231,198,90,0.55)'; c.shadowBlur=90; c.beginPath(); c.arc(W/2,cy,R,0,Math.PI*2); c.fillStyle=g2; c.fill(); c.restore();
-      t(String(d.num),W/2,cy+R*0.36,R*1.0,'#14120A',900,'center',FI);
-      t(d.label,W/2,cy+R+(sq?100:150),sq?72:96,'#fff',800,'center');
-      if(!sq){ var tw3=(W-140-24)/2, ty3=cy+R+260; tile(70,ty3,tw3,220,fmtK(d.vol),'kg','น้ำหนักรวมที่ยก'); tile(70+tw3+24,ty3,tw3,220,String(d.prs),'','สถิติใหม่'); }
-      else t('ยกรวม '+fmtK(d.vol)+' kg · สถิติใหม่ '+d.prs+' ครั้ง',W/2,cy+R+170,34,'rgba(255,255,255,0.8)',600,'center');
-      foot(d.name);
+      band('MILESTONE UNLOCKED',d.label+' แล้ว 🎉',bandH);
+      y=bandH+60; var rh=sq?300:720; card(P,y,W-P*2,rh,PALE,false);
+      var R=sq?100:230, cx=W/2, cy=y+rh/2; ring(cx,cy,R,1,GOLD); t(String(d.num),cx,cy+(sq?32:70),sq?96:200,TX,800,'center');
+      if(!sq){ y+=rh+gap; stat(P,y,cw,340,'🏋','ยกรวม',fmtK(d.vol),'kg',null); stat(P+cw+gap,y,cw,340,'🏆','สถิติใหม่',String(d.prs),'ครั้ง',null); }
+      pill(sq?H-150:H-230,'Coach Dream',d.name?'คุณ'+d.name:'');
     }
     done(cv);
   }
-  var fontsReady=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 40px Sarabun'),document.fonts.load('800 40px Inter'),document.fonts.load('500 30px Sarabun')]).catch(function(){}):Promise.resolve();
+  var fontsReady=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('700 40px Inter'),document.fonts.load('700 40px Sarabun'),document.fonts.load('500 30px Sarabun')]).catch(function(){}):Promise.resolve();
   fontsReady.then(function(){
     if(d.kind==='ba'&&d.showPhoto){ var ps=d.photos||[], a=ps[0], b=ps[ps.length-1]; loadImg(a&&a.src,function(i1){ if(a) a.img=i1; loadImg(b&&b.src,function(i2){ if(b) b.img=i2; go2(); }); }); }
     else go2();
