@@ -271,6 +271,37 @@ h2{font-weight:700;color:var(--txt)}
 .ph.add,.ph.add span{color:var(--goldT)}
 .in::placeholder,.field::placeholder,.search input::placeholder{color:#626878}
 .guide{white-space:pre-line}
+.calhd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:4px}
+.calhd h1{margin:2px 0 0}
+.calnav{display:flex;gap:8px}
+.calnav .back{width:44px;height:44px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.calw{text-align:center;font-size:12px;font-weight:700;color:#5B6170;letter-spacing:.5px;padding-bottom:2px}
+.cd{aspect-ratio:1/1;border-radius:14px;border:0;background:transparent;font:600 16px/1 inherit;font-family:inherit;color:#111318;display:flex;align-items:center;justify-content:center;padding:0;min-height:40px;cursor:pointer}
+.cd.out{color:#A3A8B4}
+.cd.plan{background:#fff;border:1.5px solid #D5D9E0;box-shadow:0 2px 6px rgba(16,18,27,.05)}
+.cd.done{background:#0E0F14;color:#fff;box-shadow:0 4px 10px rgba(14,15,20,.25)}
+.cd.today{outline:2.5px solid #B8901A;outline-offset:1px}
+.cd.sel{transform:scale(1.06)}
+.cd.sel:not(.done):not(.plan){background:#EEF1F5}
+.callg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#5B6170;margin-bottom:16px}
+.callg span{display:inline-flex;align-items:center;gap:6px}
+.callg .lg{width:14px;height:14px;border-radius:5px;display:inline-block}
+.callg .lg.done{background:#0E0F14}.callg .lg.plan{background:#fff;border:1.5px solid #D5D9E0}.callg .lg.today{border:2.5px solid #B8901A}
+.calsec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}
+.calsec h2{margin:0;font-size:19px}
+.calpill{flex:none;font-size:12px;font-weight:700;color:#5A430A;background:#F4EBCF;border-radius:999px;padding:5px 10px}
+.calsec h2 .mut{font-weight:500}
+.calst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E6E8EC;border-radius:18px;padding:12px 12px;box-shadow:0 2px 8px rgba(16,18,27,.04)}
+.calc .ic{font-size:22px;line-height:1}
+.calc b{display:block;font-size:16px;color:#111318;margin-top:2px;word-break:break-word}
+.calc .mut{font-size:12px}
+.calex{padding:10px 0;border-top:1px solid #EEF0F3}
+.calex:first-of-type{border-top:0}
+.calex b{font-size:15px;color:#111318}
+.calex .mut{font-size:13px;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -369,7 +400,7 @@ function mode(tab, barTitle, barSub, onBack, right){
   app().appendChild(el('div','center','กำลังโหลด…'));
 }
 document.querySelectorAll('.nb').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-v')); }; });
-function go(v,a,b){ stopTimer(); if(v==='session') return session(a,b); if(v==='library') return library(); if(v==='progress') return progress(); if(v==='checkin') return checkin(); if(v==='food') return food(); if(v==='overview') return overview(); if(v==='tools') return tools(); home(); }
+function go(v,a,b){ stopTimer(); if(v==='session') return session(a,b); if(v==='library') return library(); if(v==='progress') return progress(); if(v==='checkin') return checkin(); if(v==='food') return food(); if(v==='overview') return overview(); if(v==='cal') return calendarPage(); if(v==='tools') return tools(); home(); }
 
 // ── หน้าหลัก ──
 function home(){
@@ -424,7 +455,7 @@ function home(){
     }
 
     var tl=el('div','tiles');
-    [['แผนอาหาร',I.food,'food'],['ความคืบหน้า',I.prog,'progress'],['ภาพรวม 12 สัปดาห์',I.grid,'overview'],['เครื่องคำนวณ',I.calc,'tools'],['เช็กอินรายสัปดาห์',I.cal,'checkin'],['ติดต่อโค้ช',I.chat2,'contact']].forEach(function(x){
+    [['แผนอาหาร',I.food,'food'],['ความคืบหน้า',I.prog,'progress'],['ปฏิทินฝึก',I.cal,'cal'],['เครื่องคำนวณ',I.calc,'tools'],['เช็กอินรายสัปดาห์',I.cal,'checkin'],['ติดต่อโค้ช',I.chat2,'contact']].forEach(function(x){
       var b=btn('tile',null,function(){ if(x[2]==='contact') location.href='https://line.me/R/ti/p/@262hshjd'; else go(x[2]); });
       b.appendChild(svgEl(x[1])); b.appendChild(document.createTextNode(x[0])); tl.appendChild(b);
     });
@@ -956,7 +987,89 @@ function homeMissions(box,h){
 
 // ── ภาพรวม 12 สัปดาห์ + ประวัติ + ปริมาณต่อกล้ามเนื้อ + สถิติดีที่สุด (ข้อ 3, 5, 11, 26) ──
 var OVW=null;
-function overview(){ mode(null,'ภาพรวม 12 สัปดาห์',null,function(){ go('home'); }); getStatsCached(function(st){ if(!st){ fail(); return; } renderOverview(st); },true); }
+function overview(){ CALV='grid'; calendarPage(); }
+
+// ── ปฏิทินฝึก ──
+var CALV='cal', CALM=null, CALSEL=null;
+var WD_FULL=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'], TH_MF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+function ymdOf(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function parseYmd(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m?new Date(+m[1],+m[2]-1,+m[3]):null; }
+function monOf(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
+function addD(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
+function calendarPage(){
+  mode(null,'ปฏิทินฝึก',null,function(){ go('home'); });
+  getStatsCached(function(st){ if(!st){ fail(); return; } renderCal(st); },true);
+}
+function calMap(st){
+  var M={}, today=new Date(); today.setHours(0,0,0,0);
+  function info(w,n){ var wk=st.weeks.find(function(x){ return x.week===w; }); return wk?wk.days.find(function(z){ return z.n===n; }):null; }
+  (st.cal||[]).forEach(function(r){ var d=info(r.week,r.day); if(!d) return; M[r.date]={kind:'done',week:r.week,day:d,mins:r.mins}; });
+  var seen={}; Object.keys(M).forEach(function(k){ seen[M[k].week+'_'+M[k].day.n]=k; });
+  // วันที่บันทึกก่อนมีปฏิทิน: ประมาณจากวันเริ่มคอร์ส + วันในสัปดาห์ของโปรแกรม
+  var start=parseYmd(st.start), m0=start?monOf(start):null;
+  st.weeks.forEach(function(w){ w.days.forEach(function(d){ var wi=WD_FULL.indexOf(d.weekday);
+    if(d.done&&!seen[w.week+'_'+d.n]&&m0&&wi>=0){ var dt=addD(m0,(w.week-1)*7+wi); if(dt<=today){ var k=ymdOf(dt); if(!M[k]) M[k]={kind:'done',week:w.week,day:d,mins:0,est:true}; } } }); });
+  // วันที่ต้องฝึก (ยังไม่ได้ฝึก) จากสัปดาห์ปัจจุบันเป็นต้นไป
+  var cw=st.weeks.find(function(w){ return w.week===st.week; }), anchor=monOf(today);
+  if(cw){ var first=Object.keys(M).filter(function(k){ return M[k].week===st.week&&!M[k].est; }).sort()[0]; if(first) anchor=monOf(parseYmd(first)); if(addD(anchor,7)<=today) anchor=monOf(today); }
+  st.weeks.forEach(function(w){ if(w.week<st.week) return; w.days.forEach(function(d){ var wi=WD_FULL.indexOf(d.weekday); if(d.done||wi<0) return;
+    var dt=addD(anchor,(w.week-st.week)*7+wi); if(dt<today) dt=null; if(!dt) return; var k=ymdOf(dt); if(!M[k]) M[k]={kind:'plan',week:w.week,day:d}; }); });
+  return M;
+}
+function renderCal(st){
+  var a=app();
+  var seg=el('div','seg'); seg.style.marginBottom='12px';
+  [['cal','ปฏิทิน'],['grid','12 สัปดาห์']].forEach(function(x){ seg.appendChild(btn(CALV===x[0]?'on':'',x[1],function(){ CALV=x[0]; renderCal(st); })); });
+  if(CALV==='grid'){ renderOverview(st); var ap=document.getElementById('app'); ap.insertBefore(seg,ap.firstChild); return; }
+  a.appendChild(seg);
+  var M=calMap(st), today=new Date(); today.setHours(0,0,0,0);
+  if(!CALM) CALM=new Date(today.getFullYear(),today.getMonth(),1);
+  var y=CALM.getFullYear(), mo=CALM.getMonth();
+  var hd=el('div','calhd'); var hl=el('div'); hl.appendChild(el('div','kick','CALENDAR')); hl.appendChild(el('h1',null,TH_MF[mo]+' '+(y+543))); hd.appendChild(hl);
+  var nav=el('div','calnav');
+  var pv=btn('back',null,function(){ CALM=new Date(y,mo-1,1); CALSEL=null; renderCal(st); }); pv.innerHTML=I.back; pv.setAttribute('aria-label','เดือนก่อน');
+  var nx=btn('back',null,function(){ CALM=new Date(y,mo+1,1); CALSEL=null; renderCal(st); }); nx.innerHTML=I.back; nx.firstChild.style.transform='scaleX(-1)'; nx.setAttribute('aria-label','เดือนถัดไป');
+  nav.appendChild(pv); nav.appendChild(nx); hd.appendChild(nav); a.appendChild(hd);
+  // สรุปเดือน
+  var mk=Object.keys(M).filter(function(k){ var d=parseYmd(k); return d.getMonth()===mo&&d.getFullYear()===y; });
+  var dn=mk.filter(function(k){ return M[k].kind==='done'; }), pl=mk.filter(function(k){ return M[k].kind==='plan'; });
+  var vol=dn.reduce(function(t,k){ return t+(M[k].day.vol||0); },0);
+  a.appendChild(el('div','mut','ฝึกแล้ว '+dn.length+' วัน'+(vol?' · ยกรวม '+fmtK(vol)+' kg':'')+(pl.length?' · รอฝึก '+pl.length+' วัน':'')));
+  // ตารางวัน
+  var g=el('div','calg');
+  ['จ','อ','พ','พฤ','ศ','ส','อา'].forEach(function(w){ g.appendChild(el('div','calw',w)); });
+  var first=new Date(y,mo,1), st0=addD(first,-((first.getDay()+6)%7)), last=new Date(y,mo+1,0), cells=Math.ceil((((first.getDay()+6)%7)+last.getDate())/7)*7;
+  for(var i=0;i<cells;i++){ (function(dt){ var k=ymdOf(dt), e=M[k], out=dt.getMonth()!==mo, cls='cd'+(out?' out':'')+(e?' '+e.kind:'')+(+dt===+today?' today':'')+(CALSEL===k?' sel':'');
+      var b=btn(cls,String(dt.getDate()),function(){ CALSEL=k; if(out){ CALM=new Date(dt.getFullYear(),dt.getMonth(),1); } renderCal(st); });
+      b.setAttribute('aria-label',thDate(dt)+(e?(e.kind==='done'?' ฝึกแล้ว':' วันฝึก'):''));
+      g.appendChild(b); })(addD(st0,i)); }
+  a.appendChild(g);
+  var lg=el('div','callg'); [['done','ฝึกแล้ว'],['plan','วันที่ต้องฝึก'],['today','วันนี้']].forEach(function(x){ var s2=el('span'); s2.appendChild(el('i','lg '+x[0])); s2.appendChild(document.createTextNode(x[1])); lg.appendChild(s2); }); a.appendChild(lg);
+  // รายละเอียดวันที่เลือก
+  var sk=CALSEL||(M[ymdOf(today)]?ymdOf(today):(dn.length?dn.sort().slice(-1)[0]:(pl.sort()[0]||null)));
+  if(!sk||!M[sk]){ var c0=el('div','card'); c0.appendChild(el('b',null,'ยังไม่มีวันฝึกในเดือนนี้')); c0.appendChild(el('div','mut','แตะวันในปฏิทินเพื่อดูรายละเอียด')); a.appendChild(c0); return; }
+  var e=M[sk], d=e.day, dt=parseYmd(sk);
+  var h2=el('div','calsec'); var t2=el('h2',null,''); t2.appendChild(el('span','mut',e.kind==='done'?'ฝึกแล้ว ':'แผนฝึก ')); t2.appendChild(document.createTextNode(WD_FULL[(dt.getDay()+6)%7]+' '+thDate(dt)));
+  h2.appendChild(t2); h2.appendChild(el('span','calpill','W'+e.week+' · Day '+d.n)); a.appendChild(h2);
+  var gg=el('div','calst');
+  var mins=e.mins||0;
+  [['💪','โปรแกรม',d.title||('Day '+d.n)],['⏱️','เวลา',e.kind==='done'?(mins?mins+' นาที':'—'):'60 นาที'],['🏋️','น้ำหนักรวม',e.kind==='done'?fmtK(d.vol)+' kg':'—'],['🔁','เซ็ต',e.kind==='done'?d.sets+' เซ็ต':(d.ex&&d.ex.length?d.ex.length+' ท่า':'—')]].forEach(function(x){
+    var c=el('div','calc'); c.appendChild(el('span','ic',x[0])); var tx=el('div'); tx.appendChild(el('div','mut',x[1])); tx.appendChild(el('b',null,x[2])); c.appendChild(tx); gg.appendChild(c); });
+  a.appendChild(gg);
+  if(e.est) a.appendChild(el('div','mut','* วันที่โดยประมาณ (บันทึกก่อนมีปฏิทิน)')).style.cssText='font-size:12px;margin-top:6px';
+  if(e.kind==='done'&&d.ex&&d.ex.length){ var lc=el('div','card'); lc.style.marginTop='10px'; lc.appendChild(el('b',null,'ท่าที่ทำ · '+d.ex.length+' ท่า'));
+    d.ex.forEach(function(x){ var r=el('div','calex'); var pr=(st.prs||[]).some(function(p){ return p.week===e.week&&p.day===d.n&&p.name===x.name; });
+      var nm=el('div'); nm.appendChild(el('b',null,x.name)); if(pr) nm.appendChild(el('span','prb','PR')); r.appendChild(nm); r.appendChild(el('div','mut',x.sets.join(' · ')+' (kg×ครั้ง)')); lc.appendChild(r); });
+    a.appendChild(lc); }
+  var cta;
+  if(e.kind==='done'){ cta=btn('gbtn',null,function(){
+      var list=d.ex.map(function(x){ var pr=(st.prs||[]).some(function(p){ return p.week===e.week&&p.day===d.n&&p.name===x.name; }); return {name:x.name,pr:pr,sets:x.sets.map(function(z){ var m=String(z).split('×'); return {kg:Number(m[0])||0,reps:Number(m[1])||0}; })}; });
+      var prs=(st.prs||[]).filter(function(p){ return p.week===e.week&&p.day===d.n; });
+      shareSheet({kind:'day',dateObj:dt,totalEx:list.length,title:d.title||('Day '+d.n),week:e.week,ex:list.length,sets:d.sets,vol:d.vol,mins:mins,pct:null,prs:prs,list:list,name:st.name},'แชร์วันฝึก',null); });
+    cta.innerHTML=I.share+' แชร์วันนี้'; }
+  else { cta=btn('gbtn','เริ่มฝึก Day '+d.n,function(){ go('session',e.week,d.n); }); }
+  cta.style.marginTop='14px'; a.appendChild(cta);
+}
 function fmtK(v){ return v>=10000?(Math.round(v/100)/10)+'k':String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
 function renderOverview(st){
   var a=app();
@@ -1196,7 +1309,7 @@ function finishSession(){
   if(!sets){ toast('ยังไม่ได้บันทึกเซ็ตไหนเลย'); go('home'); return; }
   var k='cd_start_'+S.week+'_'+S.day, st=0; try{ st=Number(localStorage.getItem(k))||0; }catch(e){}
   var mins=st?Math.max(1,Math.round((Date.now()-st)/60000)):0; if(mins>240) mins=0;
-  STATS=null;
+  STATS=null; try{ google.script.run.withSuccessHandler(function(){}).withFailureHandler(function(){}).logDay(TOKEN,S.week,S.day,mins); }catch(e){}
   var data={kind:'day',totalEx:S.ex.length,title:S.shortTitle||('Day '+S.day),week:S.week,weekday:S.weekday,ex:exDone,sets:sets,vol:Math.round(vol),mins:mins,pct:(pvol&&sets>=psets)?Math.round((vol-pvol)/pvol*100):null,prs:prs,list:list,name:(S.name||'')};
   shareSheet(data,'บันทึกแล้ว เยี่ยมมากครับ 💪',function(){ go('home'); });
 }
@@ -1292,7 +1405,7 @@ function drawCard(d,ratio,done){
     c.fillStyle='#fff'; c.fillRect(0,0,W,H);
     var y;
     if(d.kind==='day'){
-      band('WORKOUT · '+thDate(),'วันนี้ฝึก '+d.title+' เสร็จแล้ว 💪',bandH);
+      band('WORKOUT · '+thDate(d.dateObj),(d.dateObj?'ฝึก ':'วันนี้ฝึก ')+d.title+' เสร็จแล้ว 💪',bandH);
       var L=d.list||[];
       function fk(k){ return String(Math.round(k*10)/10); }
       function setTxt(st,maxW){ if(!st.length) return ''; var parts=st.map(function(r){ return r.kg?fk(r.kg)+'×'+r.reps:r.reps+' ครั้ง'; });
