@@ -422,6 +422,13 @@ body.authmode #top,body.authmode .nav{display:none!important}
  .auth.up .ahero{order:-1;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);padding:60px 90px 40px 40px}
 }
 /* hub + บัญชี */
+.hsec{font-size:12px;font-weight:700;letter-spacing:.5px;color:#8A7A4A;margin:18px 2px 8px}
+.hubc .htag{display:inline-block;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#F4EBCF;color:#7A5E0E;margin-bottom:5px}
+.hubc.gold .htag{background:#E7C65A;color:#14161D}
+.hubc.start{padding:18px 16px}.hubc.start>div{flex:1}
+.hubc .hch{flex:none;opacity:.5;display:flex}.hubc .hch svg{width:18px;height:18px}
+.codepanel{background:#fff;border:1px solid #E6E8EE;border-radius:18px;padding:16px;margin-top:-4px}
+.codepanel .mut{margin-top:10px;font-size:12.5px}
 .hubgrid{display:grid;grid-template-columns:1fr;gap:12px}
 .hubc{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:1px solid #E6E8EE;background:#fff;border-radius:18px;padding:16px;color:#14161D}
 .hubc .hi{width:46px;height:46px;flex:none;border-radius:14px;background:#14161D;color:#E7C65A;display:flex;align-items:center;justify-content:center}
@@ -1956,7 +1963,6 @@ function hubCards(box,full){
   }
   if(m.sched) cards.push(['ตารางนัดเทรนที่ยิม','ดูนัด แจ้งลา เลื่อนนัด',I.cal,function(){ location.href=m.sched.url+(m.sched.url.indexOf('from=')<0?'&from=cd':''); }]);
   if(m.ebook) cards.push(['อีบุ๊ก Coach Dream','THE COACH DREAM FITNESS GUIDE',I.book,function(){ window.open(m.ebook.url,'_blank','noopener'); }]);
-  if(full&&m.apply) cards.push(['สมัครเทรนออนไลน์ 12 สัปดาห์','กรอกใบสมัครและแบบสอบถามอาหาร',I.prog,function(){ location.href=m.apply.url; },true]);
   cards.push(['บัญชีของฉัน',(ME.line?'ผูก LINE แล้ว':'ยังไม่ได้ผูก LINE')+(ME.hasPass?' · มีรหัสผ่าน':''),I.grid,accountPage]);
   var g=el('div','hubgrid');
   cards.forEach(function(c){ var b=btn('hubc'+(c[4]?' gold':''),null,c[3]); var ic=el('span','hi'); ic.innerHTML=c[2].replace(/stroke="#B8901A"/g,'stroke="currentColor"'); b.appendChild(ic); var t=el('div'); t.appendChild(el('b',null,c[0])); t.appendChild(el('span',null,c[1])); b.appendChild(t); g.appendChild(b); });
@@ -1964,11 +1970,19 @@ function hubCards(box,full){
 }
 function codeCard(box,title){
   var c=el('div','card'); c.appendChild(el('b',null,title||'มีรหัสลูกเทรนจากโค้ช?'));
-  c.appendChild(el('div','mut','ใส่รหัสที่ได้จากโค้ช เช่น ON-012 (ออนไลน์) หรือ PT-031 (PT 1:1) ระบบจะเพิ่มโปรแกรมเข้าบัญชีนี้'));
-  var f=afield('รหัสลูกเทรน','text','PT-031'); f.input.autocapitalize='characters'; c.appendChild(f);
+  c.appendChild(el('div','mut','ใส่รหัสที่ได้จากโค้ช เช่น ON-7K4 (ออนไลน์) หรือ PT-M9R (PT 1:1) ระบบจะเพิ่มโปรแกรมเข้าบัญชีนี้'));
+  var f=afield('รหัสลูกเทรน','text','PT-M9R'); f.input.autocapitalize='characters'; c.appendChild(f);
   var b=btn('abtn','เพิ่มเข้าบัญชี',function(){ var v=f.input.value.trim(); if(!v) return toast('ใส่รหัสก่อนครับ'); b.disabled=true;
     rpc('authLinkCode',[SESS,v],function(m){ ME=m; toast('เพิ่มรหัส '+v.toUpperCase()+' แล้ว'); route(); },function(e){ b.disabled=false; fail(e); }); });
   c.appendChild(b); box.appendChild(c);
+}
+function startCard(tag,title,sub,icon,gold,fn){ var b=btn('hubc start'+(gold?' gold':''),null,fn); var ic=el('span','hi'); ic.innerHTML=icon.replace(/stroke="#B8901A"/g,'stroke="currentColor"'); b.appendChild(ic);
+  var t=el('div'); t.appendChild(el('i','htag',tag)); t.appendChild(el('b',null,title)); t.appendChild(el('span',null,sub)); b.appendChild(t); var ch=el('span','hch'); ch.innerHTML=I.chev.replace('#777','currentColor'); b.appendChild(ch); return b; }
+function codeForm(box){
+  var f=afield('รหัสลูกเทรน','text','เช่น ON-7K4 หรือ PT-M9R'); f.input.autocapitalize='characters'; box.appendChild(f);
+  var b=btn('abtn','เพิ่มโปรแกรมเข้าบัญชี',function(){ var v=f.input.value.trim(); if(!v) return toast('ใส่รหัสก่อนครับ'); b.disabled=true;
+    rpc('authLinkCode',[SESS,v],function(m){ ME=m; toast('เพิ่มรหัส '+v.toUpperCase()+' แล้ว'); route(); },function(e){ b.disabled=false; fail(e); }); });
+  box.appendChild(b); box.appendChild(el('div','mut','ยังไม่มีรหัส? ทักโค้ชใน LINE หรือกดสมัครเทรนออนไลน์ด้านบน'));
 }
 function hub(){
   document.body.classList.remove('authmode'); mode(null); var a=app(), m=(ME&&ME.modules)||{};
@@ -1977,9 +1991,19 @@ function hub(){
   if(on&&!on.active){ var c=el('div','card'); c.appendChild(el('b',null,'คอร์สเทรนออนไลน์')); c.appendChild(el('div','mut',on.msg||'คอร์สหมดอายุแล้ว')); a.appendChild(c); }
   if(m.pt&&!m.pt.active){ var cp=el('div','card'); cp.appendChild(el('b',null,'คอร์ส PT 1:1')); cp.appendChild(el('div','mut',m.pt.msg)); a.appendChild(cp); }
   if(m.pt&&m.pt.active&&!m.pt.sheet){ var cs=el('div','card'); cs.appendChild(el('b',null,'โปรแกรม PT')); cs.appendChild(el('div','mut','โค้ชกำลังเตรียมโปรแกรมให้ จะแจ้งใน LINE ครับ')); a.appendChild(cs); }
+  var showApply=!!m.apply, showCode=!(m.online&&m.online.active)&&!(m.pt&&m.pt.active);
+  if(showApply||showCode){
+    a.appendChild(el('div','hsec','เริ่มต้นใช้งาน · เลือกให้ตรงกับคุณ'));
+    var g0=el('div','hubgrid');
+    if(showApply) g0.appendChild(startCard('ลูกค้าใหม่ · ยังไม่มีรหัส','สมัครเทรนออนไลน์ 12 สัปดาห์','กรอกใบสมัครและแบบสอบถามอาหาร โค้ชจะติดต่อกลับทาง LINE',I.prog,true,function(){ location.href=m.apply.url; }));
+    if(showCode){ var cc=startCard('ลูกเทรนของโค้ช · มีรหัสแล้ว','ใส่รหัสลูกเทรน','ได้รหัส ON-xxx (ออนไลน์) หรือ PT-xxx (PT 1:1) จากโค้ชแล้ว กดเพื่อใส่รหัส',I.check,false,null);
+      var pn=el('div','codepanel'); pn.hidden=true; codeForm(pn); cc.onclick=function(){ pn.hidden=!pn.hidden; if(!pn.hidden) pn.querySelector('input').focus(); };
+      g0.appendChild(cc); g0.appendChild(pn); }
+    a.appendChild(g0);
+    a.appendChild(el('div','hsec','เมนูของฉัน'));
+  }
   hubCards(a,true);
   if(m.pt&&!m.sched){ var ct=el('div','card'); ct.appendChild(el('b',null,'เพิ่มตารางนัดเทรนเข้าแอป')); ct.appendChild(el('div','mut','เปิดลิงก์ตารางนัดที่โค้ชส่งให้ แล้วกดปุ่ม "เพิ่มเข้าแอป Coach Dream" ครั้งเดียว')); a.appendChild(ct); }
-  if(ME&&ME.linkCode) codeCard(a);
 }
 function accountPage(){
   document.body.classList.remove('authmode');
