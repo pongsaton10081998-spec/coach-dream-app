@@ -515,7 +515,13 @@ function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.st
 function fail(e){ toast((e && e.message) || 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง'); }
 function app(){ var a=document.getElementById('app'); a.textContent=''; return a; }
 function call(fn, args, ok){
-  var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ app().appendChild(el('div','center',(e&&e.message)||'โหลดไม่สำเร็จ')); });
+  var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ var m=(e&&e.message)||'โหลดไม่สำเร็จ';
+    // ลิงก์/คอร์สเดิมที่จำไว้ใช้ไม่ได้แล้ว → ล้างทิ้ง แล้วพาไปหน้ารวม (ถ้าล็อกอินอยู่) หรือหน้าเข้าสู่ระบบ
+    if(/ลิงก์หมดอายุ|ลิงก์ไม่ถูกต้อง|คอร์สนี้หมดอายุ/.test(m)&&TOKEN){ TOKEN=''; try{ localStorage.removeItem('cd_token'); }catch(x){} app().textContent='';
+      if(SESS){ rpc('authMe',[SESS],function(me){ ME=me; hub(); },function(){ loginPage('in'); }); }
+      else { loginPage('in'); toast('เข้าสู่ระบบด้วย LINE อีกครั้ง เพื่อเปิดโปรแกรมล่าสุด'); }
+      return; }
+    app().appendChild(el('div','center',m)); });
   r[fn].apply(r,[TOKEN].concat(args||[]));
 }
 // โหมดหน้าจอ: tab = มีแถบล่าง, bar = มีแถบหัวพร้อมปุ่มกลับ
