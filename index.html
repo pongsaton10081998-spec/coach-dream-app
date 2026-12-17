@@ -306,7 +306,7 @@ h2{font-weight:700;color:var(--txt)}
 .mfigs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .mside{display:flex;flex-direction:column;align-items:center}
 .mfig{width:100%;max-width:200px;height:auto;display:block;overflow:visible}
-.mg{transition:opacity .2s}
+.mg{transition:none}.mfig,.mfig *{-webkit-tap-highlight-color:transparent}
 .mg:hover{opacity:.9}
 .mlab{font-size:12px;color:#C9CCD3;letter-spacing:.06em;margin-top:2px}
 .mleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:12px;font-size:12px;color:#D6D8DD}
@@ -1557,6 +1557,7 @@ function musSvg(side,lv,sel,size,onTap,part){
   return svg;
 }
 function renderMuscle(st){
+  if(document.querySelector('#app .mfigs,#app .mfig')) window.NOREV=1;
   if(!TOKEN){ var a0=app(); a0.textContent=''; renderAtlas(a0,null); return; }
   var a=app(), R=musCount(st), lv={};
   Object.keys(MUS).forEach(function(k){ lv[k]=musLevel((R.C[k]||0)/R.nW); });
@@ -1582,13 +1583,13 @@ function renderMuscle(st){
     var dc=el('div','card mdet'); dc.id='mdet';
     var top=el('div','row'); var tl=el('div'); tl.appendChild(el('div','kick',m[1].toUpperCase())); tl.appendChild(el('h2',null,m[0])); top.appendChild(tl);
     top.appendChild(el('span','mstat l'+L,['ยังไม่ได้ฝึก','น้อย','กำลังดี','เยอะ'][L])); dc.appendChild(top);
-    var g2=el('div','calst'); [['🔁','เซ็ตต่อสัปดาห์',(Math.round(per*10)/10)+' เซ็ต'],['🏋️','ท่าที่ทำ',Object.keys(R.EX[k]||{}).length+' ท่า']].forEach(function(x){ var c=el('div','calc'); c.appendChild(el('span','ic',x[0])); var tx=el('div'); tx.appendChild(el('div','mut',x[1])); tx.appendChild(el('b',null,x[2])); c.appendChild(tx); g2.appendChild(c); }); dc.appendChild(g2);
+    var g2=el('div','calst'); [['','เซ็ตต่อสัปดาห์',(Math.round(per*10)/10)+' เซ็ต'],['','ท่าที่ทำ',Object.keys(R.EX[k]||{}).length+' ท่า']].forEach(function(x){ var c=el('div','calc'); var tx=el('div'); tx.appendChild(el('div','mut',x[1])); tx.appendChild(el('b',null,x[2])); c.appendChild(tx); g2.appendChild(c); }); dc.appendChild(g2);
     var inf=MUS_INFO[k];
-    if(inf){ var kb=el('div','mknow'); var kh=el('div','mkh'); kh.appendChild(el('b',null,'📖 ความรู้กล้ามเนื้อ')); kh.appendChild(el('span','mcount',inf.n)); kb.appendChild(kh);
+    if(inf){ var kb=el('div','mknow'); var kh=el('div','mkh'); kh.appendChild(el('b',null,'ความรู้กล้ามเนื้อ')); kh.appendChild(el('span','mcount',inf.n)); kb.appendChild(kh);
       kb.appendChild(el('div','mfn','หน้าที่หลัก: '+inf.fn));
       kb.appendChild(el('div','mhint','แตะชื่อมัดเพื่อดูตำแหน่งบนรูป'));
       inf.parts.forEach(function(pt,i){ var deep=(MUS_DEEP[k]||[]).indexOf(i)>=0; var r=btn('mpart'+(MPART===i?' on':''),null,function(){ MPART=(MPART===i?null:i); renderMuscle(st); var c=document.querySelector('.mcard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); }); r.appendChild(el('span','mpn',String(i+1))); var tx=el('div'); var nm=el('div','mpt'); nm.appendChild(el('b',null,pt[0])); nm.appendChild(el('span',null,pt[1])); tx.appendChild(nm); tx.appendChild(el('div','mpd',pt[2])); if(deep) tx.appendChild(el('span','mdeep','ชั้นลึก · อยู่ใต้มัดอื่น มองจากภายนอกไม่เห็น')); r.appendChild(tx); kb.appendChild(r); });
-      kb.appendChild(el('div','mtip','💡 '+inf.tip)); dc.appendChild(kb); }
+      kb.appendChild(el('div','mtip',inf.tip)); dc.appendChild(kb); }
     var done=Object.keys(R.EX[k]||{});
     if(done.length){ dc.appendChild(el('div','lbl1','ท่าที่ฝึกกล้ามนี้')).style.cssText='margin-top:14px;font-weight:700;color:#111318';
       done.sort(function(x,y){ return R.EX[k][y]-R.EX[k][x]; }).forEach(function(n){ var r=btn('mrow',null,function(){ exercise(n); }); r.appendChild(el('span',null,n)); r.appendChild(el('b',null,R.EX[k][n]+' เซ็ต')); dc.appendChild(r); }); }
@@ -1657,10 +1658,10 @@ function renderAtlas(a,st){
     dc.appendChild(el('div','kick',(pp?pp[1]:m[1]).toUpperCase()));
     dc.appendChild(el('h2',null,pp?pp[0]:m[0]));
     if(pp) dc.appendChild(el('div','mfn',pp[2]));
-    var kb=el('div','mknow'); var kh=el('div','mkh'); kh.appendChild(el('b',null,'📖 กลุ่ม'+m[0])); kh.appendChild(el('span','mcount',inf.n)); kb.appendChild(kh);
+    var kb=el('div','mknow'); var kh=el('div','mkh'); kh.appendChild(el('b',null,'กลุ่ม'+m[0])); kh.appendChild(el('span','mcount',inf.n)); kb.appendChild(kh);
     kb.appendChild(el('div','mfn','หน้าที่หลัก: '+inf.fn));
     inf.parts.forEach(function(pt,i){ var deep=(MUS_DEEP[k]||[]).indexOf(i)>=0; var r=btn('mpart'+(MPART===i?' on':''),null,function(){ tap(k,i); }); r.appendChild(el('span','mpn',String(i+1))); var tx=el('div'); var nm=el('div','mpt'); nm.appendChild(el('b',null,pt[0])); nm.appendChild(el('span',null,pt[1])); tx.appendChild(nm); tx.appendChild(el('div','mpd',pt[2])); if(deep) tx.appendChild(el('span','mdeep','ชั้นลึก · อยู่ใต้มัดอื่น มองจากภายนอกไม่เห็น')); r.appendChild(tx); kb.appendChild(r); });
-    kb.appendChild(el('div','mtip','💡 '+inf.tip)); dc.appendChild(kb);
+    kb.appendChild(el('div','mtip',inf.tip)); dc.appendChild(kb);
     if(TOKEN){ var gb=btn('btn ghost','ดูการฝึกกล้ามนี้ของฉัน',function(){ MVIEW='train'; renderMuscle(st); setTimeout(function(){ var d=document.getElementById('mdet'); if(d) d.scrollIntoView({behavior:'smooth',block:'start'}); },30); });
     gb.style.marginTop='12px'; dc.appendChild(gb); } a.appendChild(dc); }
   // โครงสร้างมัดกล้ามเนื้อ
@@ -1668,7 +1669,7 @@ function renderAtlas(a,st){
   var arch=el('div','arch');
   [['Whole muscle','กล้ามเนื้อทั้งมัด','เช่น Biceps หุ้มด้วยเยื่อพังผืด'],['Fascicle','มัดกล้ามเนื้อย่อย','กลุ่มเส้นใยที่รวมกันเป็นมัดเล็ก'],['Muscle fiber','เส้นใยกล้ามเนื้อ','เซลล์กล้ามเนื้อ 1 เซลล์ ยาวได้หลายเซนติเมตร'],['Myofibril','ใยกล้ามเนื้อฝอย','หน่วยหดตัวในเส้นใย ทำให้เกิดแรง'],['Tendon','เอ็นยึดกระดูก','ปลายกล้ามเนื้อที่ยึดกับกระดูก ส่งแรงให้กระดูกขยับ']]
     .forEach(function(x,i){ var r=el('div','arow'); var dot=el('span','adot'); dot.style.width=dot.style.height=(i===4?12:30-i*5)+'px'; if(i===4){ dot.style.borderRadius='4px'; dot.style.width='26px'; dot.style.background='linear-gradient(90deg,#E9E2CC,#C9BE9E)'; } r.appendChild(dot); var t=el('div'); var nm=el('div','mpt'); nm.appendChild(el('b',null,x[1])); nm.appendChild(el('span',null,x[0])); t.appendChild(nm); t.appendChild(el('div','mpd',x[2])); r.appendChild(t); arch.appendChild(r); });
-  sc.appendChild(arch); sc.appendChild(el('div','mtip','💡 การฝึกเวทกระตุ้นให้เส้นใยกล้ามเนื้อใหญ่ขึ้น (Hypertrophy) จำนวนเส้นใยแทบไม่เพิ่ม แต่แต่ละเส้นหนาขึ้น')); a.appendChild(sc);
+  sc.appendChild(arch); sc.appendChild(el('div','mtip','การฝึกเวทกระตุ้นให้เส้นใยกล้ามเนื้อใหญ่ขึ้น (Hypertrophy) จำนวนเส้นใยแทบไม่เพิ่ม แต่แต่ละเส้นหนาขึ้น')); a.appendChild(sc);
   // ประเภทกล้ามเนื้อ
   var tc=el('div','card'); tc.appendChild(el('b',null,'ประเภทของกล้ามเนื้อ')); tc.appendChild(el('div','mut','Types of muscle'));
   var tg=el('div','mtypes');
@@ -1742,7 +1743,7 @@ function renderCal(st){
   var gg=el('div','calst');
   var mins=e.mins||0;
   [['💪','โปรแกรม',d.title||('Day '+d.n)],['⏱️','เวลา',e.kind==='done'?(mins?mins+' นาที':'—'):'60 นาที'],['🏋️','น้ำหนักรวม',e.kind==='done'?fmtK(d.vol)+' kg':'—'],['🔁','เซ็ต',e.kind==='done'?d.sets+' เซ็ต':(d.ex&&d.ex.length?d.ex.length+' ท่า':'—')]].forEach(function(x){
-    var c=el('div','calc'); c.appendChild(el('span','ic',x[0])); var tx=el('div'); tx.appendChild(el('div','mut',x[1])); tx.appendChild(el('b',null,x[2])); c.appendChild(tx); gg.appendChild(c); });
+    var c=el('div','calc'); var tx=el('div'); tx.appendChild(el('div','mut',x[1])); tx.appendChild(el('b',null,x[2])); c.appendChild(tx); gg.appendChild(c); });
   a.appendChild(gg);
   if(e.est) a.appendChild(el('div','mut','* วันที่โดยประมาณ (บันทึกก่อนมีปฏิทิน)')).style.cssText='font-size:12px;margin-top:6px';
   if(e.kind==='done'&&d.ex&&d.ex.length){ var lc=el('div','card'); lc.style.marginTop='10px'; lc.appendChild(el('b',null,'ท่าที่ทำ · '+d.ex.length+' ท่า'));
@@ -2393,7 +2394,7 @@ function accountPage(){
   var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SEL='.abtn,.gbtn,.ghost,.chip,.hubc,.opill,.opt,.mcard,.gbtnx,.fmore';
   document.addEventListener('pointerdown',function(e){
-    var b=e.target.closest&&e.target.closest(SEL); if(!b||b.disabled) return;
+    var b=e.target.closest&&e.target.closest(SEL); if(!b||b.disabled) return; if(e.target.closest('.mfigs,.mpart,.mdet')) return;
     if(navigator.vibrate) try{ navigator.vibrate(8); }catch(x){}
     if(RM) return;
     var cs=getComputedStyle(b); if(cs.position==='static') b.style.position='relative'; if(cs.overflow!=='hidden') b.style.overflow='hidden';
@@ -2405,6 +2406,7 @@ function accountPage(){
   var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shw'); io.unobserve(en.target); } }); },{threshold:.08});
   var root=document.getElementById('app');
   new MutationObserver(function(ms){ var n=0;
+    if(window.NOREV){ window.NOREV=0; return; }
     ms.forEach(function(m){ m.addedNodes.forEach(function(x){
       if(x.nodeType!==1||x.classList.contains('gauth')||x.classList.contains('center')) return;
       x.classList.add('rv'); x.style.transitionDelay=Math.min(n++,6)*55+'ms'; io.observe(x);
