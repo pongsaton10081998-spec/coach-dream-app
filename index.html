@@ -422,18 +422,32 @@ body.authmode #top,body.authmode .nav{display:none!important}
  .auth.up .ahero{order:-1;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);padding:60px 90px 40px 40px}
 }
 /* hub + บัญชี */
-.fdate{justify-content:space-between;align-items:center;margin:4px 0 10px}.fdate b{font-size:16px}.fdate button:disabled{opacity:.3}
-.fsum .flbl{font-size:13px;color:#7A5C0C;font-weight:700}
-.fst{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.fst.ok{background:#E3F4E8;color:#1D7A3E}.fst.lo{background:#FFF3D6;color:#8A5A00}.fst.hi{background:#FDE7E4;color:#B3261E}
-.fbar{height:9px;border-radius:9px;background:#ECEEF3;overflow:hidden;margin-top:6px}.fbar i{display:block;height:100%;border-radius:9px}
-.fok{background:#2E9D57}.flo{background:#D9A520}.fhi{background:#D9534F}.fnone{background:#C9CDD8}
-.fmeal .fitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #EEF0F4;font-size:14px}
-.fmeal .fitem .mut{font-size:12px}
-.fweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.fwd{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;border-radius:10px;font-size:12px;color:#4A5068}
-.fwd.on{background:#F4EBCF;color:#14161D;font-weight:800}
-.fwb{width:18px;height:64px;border-radius:8px;background:#ECEEF3;display:flex;align-items:flex-end;overflow:hidden}.fwb i{display:block;width:100%}
+.fdate{justify-content:space-between;align-items:center;margin:2px 0 10px}.fdate b{font-size:16px}.fdate button:disabled{opacity:.3}
+.fsub{margin:10px 0 2px}
+.fglass{position:relative;border-radius:22px;padding:16px;background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(248,240,214,.7) 55%,rgba(236,224,186,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(120,95,20,.10),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.flbl{font-size:13px;color:#7A5C0C;font-weight:700}
+.fmore{background:rgba(255,255,255,.7);border:1px solid rgba(184,144,26,.25);border-radius:12px;width:36px;height:32px;font-size:18px;line-height:1;color:#7A5C0C}
+.fbig{font-size:30px;font-weight:800;margin-top:2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.fbig>span:first-of-type{font-size:14px;font-weight:600;color:#4A5068}
+.fbig .fst{margin-left:auto;align-self:center}
+.fst{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.8)}
+.fst.ok{background:linear-gradient(135deg,rgba(244,226,166,.9),rgba(231,198,90,.75));color:#5C4508}.fst.lo{background:rgba(255,255,255,.6);color:#4A5068;border-color:rgba(20,22,29,.08)}.fst.hi{background:linear-gradient(135deg,rgba(250,214,210,.9),rgba(232,140,135,.6));color:#8E1F1A}
+.fbar{height:10px;border-radius:99px;background:rgba(20,22,29,.06);border:1px solid rgba(255,255,255,.7);overflow:hidden;margin-top:8px;box-shadow:inset 0 1px 2px rgba(20,22,29,.06)}
+.fbar i{display:block;height:100%;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.fok{background:linear-gradient(90deg,#F6E7B4,#E7C65A 55%,#C9A227)}.flo{background:linear-gradient(90deg,rgba(231,198,90,.35),rgba(201,162,39,.55))}.fhi{background:linear-gradient(90deg,#F4C7C3,#D9534F)}.fnone{background:rgba(20,22,29,.14)}
+.fmac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.fm{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.fm .mut{font-size:12px}.fm b{font-size:17px}.fm b span{font-size:12px;font-weight:500;color:#4A5068}.fm .fbar{height:7px;margin-top:5px}
+.fms{font-size:11px;font-weight:700;margin-top:4px}.fms.ok{color:#7A5C0C}.fms.lo{color:#4A5068}.fms.hi{color:#B3261E}
+.fweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.fwd{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;border-radius:10px;font-size:11px;color:#4A5068}
+.fwd.on{background:rgba(255,255,255,.75);color:#14161D;font-weight:800}
+.fwb{width:14px;height:40px;border-radius:99px;background:rgba(20,22,29,.06);border:1px solid rgba(255,255,255,.8);display:flex;align-items:flex-end;overflow:hidden}.fwb i{display:block;width:100%;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.fwb .fok{background:linear-gradient(180deg,#F6E7B4,#C9A227)}.fwb .fhi{background:linear-gradient(180deg,#F4C7C3,#D9534F)}.fwb .flo{background:linear-gradient(180deg,rgba(231,198,90,.4),rgba(201,162,39,.6))}
+.fcap{font-size:12px;color:#5A6075;margin-top:8px}
+.flist{margin-top:10px}.flist>.mut{font-size:13px}
+.fmh{font-size:12px;font-weight:700;color:#7A5C0C;margin:10px 0 2px}.fmh:first-child{margin-top:0}
+.fitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #EEF0F4;font-size:14px}.fitem .mut{font-size:12px}
+.fdel{background:none;border:0;width:36px;height:36px;font-size:20px;color:#8A90A3;border-radius:10px}
 .hsec{font-size:12px;font-weight:700;letter-spacing:.5px;color:#8A7A4A;margin:18px 2px 8px}
 .hubc .htag{display:inline-block;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#F4EBCF;color:#7A5E0E;margin-bottom:5px}
 .hubc.gold .htag{background:#E7C65A;color:#14161D}
@@ -945,16 +959,17 @@ function food(){
   if(TOKEN) mode('food'); else mode(null,'อาหาร',null,function(){ go('home'); });
   nutri(function(n){ FOODDATA=n; renderFood(FTAB||1); });
 }
-var FOODDATA=null, FTAB=1, MEAL=[];
+var FOODDATA=null, FTAB=1, FTOOL=2, MEAL=[];
 function firstNum(s){ var m=String(s||'').replace(/,/g,'').match(/\d+(\.\d+)?/); return m?Number(m[0]):0; }
 function target(key){ var t=(FOODDATA.plan.targets||[]).find(function(x){ return x.label.indexOf(key)===0; }); return t?t.value:''; }
 function renderFood(tab){
   FTAB=tab; var a=app(), n=FOODDATA;
   var hd=el('div'); hd.appendChild(el('div','kick','NUTRITION')); hd.appendChild(el('h1',null,'แผนอาหาร')); hd.appendChild(el('div','mut','คุณ'+n.name+(n.plan.updated?' · อัปเดต '+n.plan.updated:''))); a.appendChild(hd);
   var seg=el('div','seg'); seg.style.gridTemplateColumns='repeat(4,minmax(0,1fr))'; seg.setAttribute('role','tablist');
-  seg.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
-  [['แผน',1],['บันทึก',5],['คำนวณ',2],['พลังงาน',3],['เทียบ',4]].forEach(function(x){ var b=btn(tab===x[1]?'on':'',x[0],function(){ renderFood(x[1]); }); b.setAttribute('role','tab'); b.setAttribute('aria-selected',tab===x[1]); b.style.fontSize='14px'; seg.appendChild(b); });
+  seg.style.gridTemplateColumns='repeat(3,minmax(0,1fr))'; var isTool=tab===2||tab===3||tab===4;
+  [['แผน',1],['บันทึก',5],['เครื่องมือ',FTOOL]].forEach(function(x){ var on=x[1]===tab||(x[0]==='เครื่องมือ'&&isTool); var b=btn(on?'on':'',x[0],function(){ renderFood(x[1]); }); b.setAttribute('role','tab'); b.setAttribute('aria-selected',on); seg.appendChild(b); });
   a.appendChild(seg);
+  if(isTool){ FTOOL=tab; var sub=el('div','wrapchips fsub'); [['คำนวณมื้อ',2],['พลังงาน',3],['เทียบอาหาร',4]].forEach(function(x){ sub.appendChild(btn('chip'+(tab===x[1]?' on':''),x[0],function(){ renderFood(x[1]); })); }); a.appendChild(sub); }
   if(tab===1) foodPlan(a); else if(tab===5) foodLog(a); else if(tab===2) foodMeal(a); else if(tab===3) foodEnergy(a); else foodSwap(a);
 }
 function foodPlan(a){
@@ -1049,50 +1064,76 @@ function foodLog(a){
   if(!FDAY) FDAY=todayYmd();
   var box=el('div'); a.appendChild(box);
   if(FLOG===null){ box.appendChild(el('div','center','กำลังโหลด…')); flogRpc('foodLogGet',[14],function(){ renderFood(5); },function(){ box.textContent=''; }); return; }
-  var T=myTargets(), items=FLOG.filter(function(x){ return x.d===FDAY; });
+  var T=myTargets(), tdy=todayYmd(), items=FLOG.filter(function(x){ return x.d===FDAY; });
   var sum={k:0,p:0,c:0,f:0}; items.forEach(function(x){ sum.k+=x.k; sum.p+=x.p; sum.c+=x.c; sum.f+=x.f; });
-  // วันที่
-  var nav=el('div','row fdate'); var tdy=todayYmd();
-  var pv=btn('back',null,function(){ FDAY=shiftYmd(FDAY,-1); renderFood(5); }); pv.innerHTML='‹'; pv.setAttribute('aria-label','วันก่อน');
-  var nx=btn('back',null,function(){ FDAY=shiftYmd(FDAY,1); renderFood(5); }); nx.innerHTML='›'; nx.setAttribute('aria-label','วันถัดไป'); if(FDAY>=tdy) nx.disabled=true;
+  var nav=el('div','row fdate');
+  var pv=btn('back',null,function(){ FDAY=shiftYmd(FDAY,-1); renderFood(5); }); pv.textContent='‹'; pv.setAttribute('aria-label','วันก่อน');
+  var nx=btn('back',null,function(){ FDAY=shiftYmd(FDAY,1); renderFood(5); }); nx.textContent='›'; nx.setAttribute('aria-label','วันถัดไป'); if(FDAY>=tdy) nx.disabled=true;
   nav.appendChild(pv); nav.appendChild(el('b',null,(FDAY===tdy?'วันนี้ · ':'')+fDate(FDAY))); nav.appendChild(nx); box.appendChild(nav);
-  // สรุปเทียบเป้า
-  var sc=el('div','card hi fsum');
-  if(!T){ sc.appendChild(el('b',null,'ยังไม่มีเป้าต่อวัน'));
-    sc.appendChild(el('div','coachtip','โค้ชยังไม่ได้ใส่เป้าในแผนอาหาร ระหว่างนี้ไปที่แท็บ "พลังงาน" คำนวณ แล้วกด "ใช้ตัวเลขนี้เป็นเป้าบันทึกอาหาร"'));
-    var g0=el('div','stats'); g0.style.marginTop='10px'; [['พลังงาน',Math.round(sum.k),'kcal'],['โปรตีน',Math.round(sum.p),'g'],['คาร์บ / ไขมัน',Math.round(sum.c)+' / '+Math.round(sum.f),'g']].forEach(function(x){ var d=el('div'); d.appendChild(el('div','mut',x[0])); d.appendChild(el('div','v',x[1]+' '+x[2])).style.fontSize='17px'; g0.appendChild(d); }); sc.appendChild(g0);
+  // สรุป
+  var sc=el('div','fglass');
+  var top=el('div','row'); top.appendChild(el('span','flbl','พลังงานรวม'));
+  var mb=btn('fmore',null,function(){ targetMenu(T); }); mb.setAttribute('aria-label','ตั้งค่าเป้า'); mb.textContent='⋯'; top.appendChild(mb); sc.appendChild(top);
+  var big=el('div','fbig',Math.round(sum.k).toLocaleString());
+  big.appendChild(el('span',null,T?' / '+T.k.toLocaleString()+' kcal':' kcal'));
+  var ks=T?mstat(sum.k,T.k):['',''];
+  if(T&&items.length){ var ps0=mstat(sum.p,T.p,true), all=[ks,ps0,mstat(sum.c,T.c),mstat(sum.f,T.f)].every(function(x){ return !x[0]||x[0]==='ok'; });
+    var ch=el('span','fst '+(all?'ok':ks[0]),all?'✓ ตามเป้า':ks[1]+' kcal'); big.appendChild(ch); }
+  sc.appendChild(big);
+  if(T){ sc.appendChild(fbar(sum.k,T.k,ks[0]||'none'));
+    var g=el('div','fmac');
+    [['โปรตีน',sum.p,T.p,true],['คาร์บ',sum.c,T.c],['ไขมัน',sum.f,T.f]].forEach(function(m){ var st=m[2]?mstat(m[1],m[2],m[3]):['',''], d=el('div','fm');
+      d.appendChild(el('span','mut',m[0])); var v=el('b',null,String(Math.round(m[1]))); v.appendChild(el('span',null,m[2]?' / '+Math.round(m[2]):' g')); d.appendChild(v);
+      d.appendChild(fbar(m[1],m[2]||1,m[2]?(st[0]||'none'):'none')); if(items.length&&m[2]) d.appendChild(el('span','fms '+st[0],st[1]));
+      g.appendChild(d); }); sc.appendChild(g);
+    // 7 วัน
+    var wk=el('div','fweek'), okd=0, logged=0;
+    for(var i=6;i>=0;i--){ (function(y){ var k=FLOG.filter(function(x){ return x.d===y; }).reduce(function(s,x){ return s+x.k; },0), st=k?mstat(k,T.k)[0]:'none'; if(k){ logged++; if(st==='ok') okd++; }
+      var col=btn('fwd'+(y===FDAY?' on':''),null,function(){ FDAY=y; renderFood(5); }); var bw=el('span','fwb'); var bi=el('i','f'+st); bi.style.height=Math.max(k?8:0,Math.min(100,Math.round(k/T.k*100)))+'%'; bw.appendChild(bi); col.appendChild(bw);
+      col.appendChild(el('span',null,new Date(y+'T12:00:00Z').toLocaleDateString('th-TH',{weekday:'narrow',timeZone:'UTC'}))); col.setAttribute('aria-label',fDate(y)+' '+Math.round(k)+' kcal'); wk.appendChild(col); })(shiftYmd(tdy,-i)); }
+    sc.appendChild(wk); sc.appendChild(el('div','fcap','7 วันล่าสุด · ตามเป้า '+okd+' จาก '+logged+' วันที่บันทึก'));
   } else {
-    var ks=mstat(sum.k,T.k), ps=mstat(sum.p,T.p,true), cs=mstat(sum.c,T.c), fs=mstat(sum.f,T.f);
-    var allOk=items.length && [ks,ps,cs,fs].every(function(s){ return !s[0]||s[0]==='ok'; });
-    var top=el('div','row'); top.appendChild(el('span','flbl','พลังงานรวม')); if(items.length) top.appendChild(el('span','fst '+(allOk?'ok':ks[0]),allOk?'✓ ตามเป้าทั้งวัน':ks[1]+' kcal')); sc.appendChild(top);
-    var big=el('div','big',Math.round(sum.k).toLocaleString()); var u=el('span',null,' / '+T.k.toLocaleString()+' kcal'); u.style.cssText='font-size:14px;color:#4A5068'; big.appendChild(u); sc.appendChild(big);
-    sc.appendChild(fbar(sum.k,T.k,ks[0]));
-    [['โปรตีน',sum.p,T.p,ps],['คาร์บ',sum.c,T.c,cs],['ไขมัน',sum.f,T.f,fs]].forEach(function(m){ if(!m[2]) return;
-      var r=el('div','row'); r.style.marginTop='12px'; var l=el('span',null,m[0]+' '); var vv=el('b',null,Math.round(m[1])+' / '+Math.round(m[2])+' g'); l.appendChild(vv); r.appendChild(l); if(items.length) r.appendChild(el('span','fst '+m[3][0],m[3][1]+(m[3][0]!=='ok'?' g':''))); sc.appendChild(r); sc.appendChild(fbar(m[1],m[2],m[3][0])); });
-    sc.appendChild(el('div','mut',(T.src==='coach'?'เป้าจากแผนอาหารของโค้ช':'เป้าที่คุณตั้งเอง (จากแท็บพลังงาน)')+(T.est?' · คาร์บ/ไขมันคำนวณโดยประมาณ':'')+' · ตามเป้า = ±10%')).style.marginTop='12px';
+    var nt=el('div','fcap'); nt.textContent='ยังไม่มีเป้าต่อวัน · กด ⋯ เพื่อตั้งเป้าจากเครื่องคำนวณพลังงาน'; sc.appendChild(nt);
+    var g2=el('div','fmac'); [['โปรตีน',sum.p],['คาร์บ',sum.c],['ไขมัน',sum.f]].forEach(function(m){ var d=el('div','fm'); d.appendChild(el('span','mut',m[0])); var v=el('b',null,String(Math.round(m[1]))); v.appendChild(el('span',null,' g')); d.appendChild(v); g2.appendChild(d); }); sc.appendChild(g2);
   }
   box.appendChild(sc);
-  // มื้อ
+  // รายการวันนี้
+  var lc=el('div','card flist');
+  if(!items.length){ lc.appendChild(el('div','mut','ยังไม่ได้บันทึก'+(FDAY===tdy?'วันนี้':'วันนี้')+' · กดเพิ่มอาหารด้านล่าง')); }
   ['เช้า','กลางวัน','เย็น','ว่าง'].forEach(function(meal){
-    var its=items.filter(function(x){ return x.meal===meal; }), c=el('div','card fmeal');
-    var h=el('div','row'); var hk=its.reduce(function(s,x){ return s+x.k; },0); h.appendChild(el('b',null,'มื้อ'+meal)); h.appendChild(el('span','mut',its.length?Math.round(hk)+' kcal':'')); c.appendChild(h);
-    its.forEach(function(x){ var r=el('div','fitem'); var t=el('div'); t.appendChild(el('div',null,x.name+(x.q?' · '+x.q+' '+x.unit:''))); t.appendChild(el('div','mut',x.k+' kcal · P '+x.p+' · C '+x.c+' · F '+x.f)); r.appendChild(t);
-      var d=btn('back',null,function(){ if(!confirm('ลบ '+x.name+'?')) return; flogRpc('foodLogDel',[x.id],function(){ renderFood(5); }); }); d.setAttribute('aria-label','ลบ '+x.name); d.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4E5570" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; r.appendChild(d); c.appendChild(r); });
-    var pn=el('div'); pn.hidden=true;
-    var ab=btn('ghost','+ เพิ่มอาหาร',function(){ pn.hidden=!pn.hidden; if(!pn.hidden&&!pn.firstChild) addForm(pn,meal); }); ab.style.marginTop='8px'; c.appendChild(ab); c.appendChild(pn); box.appendChild(c);
+    var its=items.filter(function(x){ return x.meal===meal; }); if(!its.length) return;
+    var hk=its.reduce(function(s,x){ return s+x.k; },0); lc.appendChild(el('div','fmh','มื้อ'+meal+' · '+Math.round(hk)+' kcal'));
+    its.forEach(function(x){ var r=el('div','fitem'); var t=el('div'); t.appendChild(el('div',null,x.name+(x.q?' '+x.q+' '+x.unit:''))); t.appendChild(el('div','mut',x.k+' kcal · P '+x.p+' · C '+x.c+' · F '+x.f)); r.appendChild(t);
+      var d=btn('fdel',null,function(){ if(!confirm('ลบ '+x.name+'?')) return; flogRpc('foodLogDel',[x.id],function(){ renderFood(5); }); }); d.setAttribute('aria-label','ลบ '+x.name); d.textContent='×'; r.appendChild(d); lc.appendChild(r); });
   });
-  // 7 วันล่าสุด
-  if(T){ var wk=el('div','card'); wk.appendChild(el('b',null,'7 วันล่าสุด')); var bars=el('div','fweek');
-    for(var i=6;i>=0;i--){ (function(y){ var k=FLOG.filter(function(x){ return x.d===y; }).reduce(function(s,x){ return s+x.k; },0), st=k?mstat(k,T.k)[0]:'none';
-      var col=btn('fwd'+(y===FDAY?' on':''),null,function(){ FDAY=y; renderFood(5); }); var bw=el('div','fwb'); var bi=el('i','f'+st); bi.style.height=Math.min(100,Math.round(k/T.k*100))+'%'; bw.appendChild(bi); col.appendChild(bw);
-      col.appendChild(el('span',null,new Date(y+'T12:00:00Z').toLocaleDateString('th-TH',{weekday:'narrow',timeZone:'UTC'}))); col.setAttribute('aria-label',fDate(y)+' '+Math.round(k)+' kcal'); bars.appendChild(col); })(shiftYmd(tdy,-i)); }
-    wk.appendChild(bars); var okd=0; for(var j=0;j<7;j++){ var yy=shiftYmd(tdy,-j), kk=FLOG.filter(function(x){ return x.d===yy; }).reduce(function(s,x){ return s+x.k; },0); if(kk&&mstat(kk,T.k)[0]==='ok') okd++; }
-    wk.appendChild(el('div','mut','พลังงานตามเป้า '+okd+' / 7 วัน · แท่งเขียว = ตามเป้า ±10%')).style.marginTop='8px'; box.appendChild(wk); }
-  box.appendChild(el('div','mut','โค้ชเห็นบันทึกนี้ในชีตโปรแกรมของคุณ (แท็บ "บันทึกอาหาร") · เนื้อสัตว์ชั่งดิบ · ข้าวชั่งสุก · ค่าเป็นค่าประมาณ'));
+  box.appendChild(lc);
+  var ab=btn('abtn','+ เพิ่มอาหาร',function(){ addSheet(); }); ab.style.marginTop='10px'; box.appendChild(ab);
+  box.appendChild(el('div','fcap','ค่าเป็นค่าประมาณ · โค้ชเห็นบันทึกนี้ในชีตโปรแกรมของคุณ'));
+}
+function targetMenu(T){
+  var ov=el('div','sheetbg'), sh=el('div','sheet'); ov.style.display='flex';
+  function close(){ document.body.removeChild(ov); }
+  sh.appendChild(el('b',null,'เป้าต่อวัน'));
+  sh.appendChild(el('div','mut',T?(T.src==='coach'?'ใช้เป้าจากแผนอาหารของโค้ช'+(T.est?' (คาร์บ/ไขมันคำนวณโดยประมาณ)':''):'ใช้เป้าที่คุณตั้งเองจากเครื่องคำนวณพลังงาน')+' · ตามเป้า = ±10% · โปรตีนถึง 90% ถือว่าถึงเป้า':'ยังไม่มีเป้า ตั้งได้จากเครื่องคำนวณพลังงาน')).style.marginTop='6px';
+  if(!T||T.src==='me'){ var e=btn('abtn',T?'แก้เป้า':'ตั้งเป้า',function(){ close(); renderFood(3); }); e.style.marginTop='14px'; sh.appendChild(e); }
+  if(T&&T.src==='me'){ var c=btn('ghost','ยกเลิกเป้านี้',function(){ try{ localStorage.removeItem('cd_ftarget'); }catch(x){} close(); toast('ยกเลิกเป้าแล้ว'); renderFood(5); }); c.style.marginTop='8px'; sh.appendChild(c); }
+  var x=btn('ghost','ปิด',close); x.style.marginTop='8px'; sh.appendChild(x);
+  ov.appendChild(sh); ov.onclick=function(ev){ if(ev.target===ov) close(); }; document.body.appendChild(ov);
 }
 function fbar(v,t,st){ var w=el('div','fbar'); var i=el('i','f'+(st||'none')); i.style.width=Math.min(100,t?Math.round(v/t*100):0)+'%'; w.appendChild(i); return w; }
-function addForm(pn,meal){
-  var mode={own:false}, sel=el('select','field'); sel.style.cssText='height:44px;font-size:15px;margin:8px 0 0';
+function addSheet(){
+  var ov=el('div','sheetbg'), sh=el('div','sheet'); ov.style.display='flex';
+  function close(){ document.body.removeChild(ov); }
+  var h=new Date(Date.now()+7*36e5).getUTCHours(), cur={m:h<10?'เช้า':h<15?'กลางวัน':h<21?'เย็น':'ว่าง'};
+  sh.appendChild(el('b',null,'เพิ่มอาหาร · '+(FDAY===todayYmd()?'วันนี้':fDate(FDAY))));
+  var w=el('div','wrapchips'); w.style.marginTop='10px'; var bs=[];
+  ['เช้า','กลางวัน','เย็น','ว่าง'].forEach(function(m){ var b=btn('chip'+(cur.m===m?' on':''),'มื้อ'+m,function(){ cur.m=m; bs.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); }); bs.push(b); w.appendChild(b); });
+  sh.appendChild(w);
+  var pn=el('div'); addForm(pn,function(){ return cur.m; },close); sh.appendChild(pn);
+  ov.appendChild(sh); ov.onclick=function(ev){ if(ev.target===ov) close(); }; document.body.appendChild(ov);
+}
+function addForm(pn,mealFn,close){
+  var mode={own:false}, sel=el('select','field'); sel.style.cssText='height:44px;font-size:15px;margin:10px 0 0';
   FOODS.forEach(function(f,i){ var o=el('option',null,f[0]); o.value=i; sel.appendChild(o); });
   var q=el('input','field'); q.inputMode='decimal'; q.placeholder='ปริมาณ'; q.style.cssText='height:44px;margin:8px 0 0';
   var unit=el('span','mut',FOODS[0][5]); sel.onchange=function(){ unit.textContent=FOODS[sel.value][5]; prev(); };
@@ -1100,14 +1141,16 @@ function addForm(pn,meal){
   var own=el('div'); own.hidden=true; var of={};
   [['name','ชื่ออาหาร','text'],['k','พลังงาน (kcal)'],['p','โปรตีน (g)'],['c','คาร์บ (g)'],['f','ไขมัน (g)']].forEach(function(x){ var i=el('input','field'); i.placeholder=x[1]; i.inputMode=x[2]?'text':'decimal'; i.style.cssText='height:44px;margin:8px 0 0'; of[x[0]]=i; own.appendChild(i); });
   var pv=el('div','mut'); pv.style.marginTop='6px'; q.oninput=prev;
-  function prev(){ pv.textContent=Number(q.value)>0?(function(x){ return x.k+' kcal · โปรตีน '+x.p+' g · คาร์บ '+x.c+' g · ไขมัน '+x.f+' g'; })(itemOf(Number(sel.value),Number(q.value))):''; }
+  function prev(){ pv.textContent=Number(q.value)>0?(function(x){ return x.k+' kcal · โปรตีน '+x.p+' g · คาร์บ '+x.c+' g · ไขมัน '+x.f+' g'; })(itemOf(Number(sel.value),Number(q.value))):'เนื้อสัตว์ชั่งดิบ · ข้าว/เส้นชั่งสุก'; }
+  prev();
   var tg=btn('chip','กรอกเองจากฉลาก',function(){ mode.own=!mode.own; own.hidden=!mode.own; sel.hidden=mode.own; r1.hidden=mode.own; pv.hidden=mode.own; tg.classList.toggle('on',mode.own); }); tg.style.marginTop='8px';
-  var sv=btn('abtn','บันทึกเข้ามื้อ'+meal,function(){
+  var sv=btn('abtn','บันทึก',function(){
     var it; if(mode.own){ if(!of.name.value.trim()||!(Number(of.k.value)>0)) return toast('ใส่ชื่อและพลังงานก่อนครับ'); it={name:of.name.value.trim(),q:'',unit:'',k:Number(of.k.value)||0,p:Number(of.p.value)||0,c:Number(of.c.value)||0,f:Number(of.f.value)||0}; }
     else { if(!(Number(q.value)>0)) return toast('ใส่ปริมาณก่อนครับ'); it=itemOf(Number(sel.value),Number(q.value)); }
-    sv.disabled=true; flogAdd(FDAY,meal,[it],function(){ toast('บันทึกแล้ว'); renderFood(5); },function(){ sv.disabled=false; }); });
-  sv.style.marginTop='10px';
-  pn.appendChild(sel); pn.appendChild(r1); pn.appendChild(pv); pn.appendChild(tg); pn.appendChild(own); pn.appendChild(sv);
+    var meal=mealFn(); sv.disabled=true; flogAdd(FDAY,meal,[it],function(){ toast('บันทึกเข้ามื้อ'+meal+'แล้ว'); if(close) close(); renderFood(5); },function(){ sv.disabled=false; }); });
+  sv.style.marginTop='12px';
+  var cx=btn('ghost','ยกเลิก',function(){ if(close) close(); else pn.hidden=true; }); cx.style.marginTop='8px';
+  pn.appendChild(sel); pn.appendChild(r1); pn.appendChild(pv); pn.appendChild(tg); pn.appendChild(own); pn.appendChild(sv); pn.appendChild(cx);
 }
 function foodEnergy(a){
   var pre=FOODDATA.pre||{};
