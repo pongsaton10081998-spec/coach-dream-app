@@ -524,6 +524,72 @@ body.authmode #top,body.authmode .nav{display:none!important}
 .rv.shw{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .ok.saved{animation:okpop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes okpop{50%{transform:scale(1.15)}}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none}.gkick,.gh1,.gsub,.gcard{animation:none;opacity:1;transform:none}.gfc{opacity:1;transform:none}.gbtnx::after{display:none}}
+
+/* ── ธีม glass (body.gl) ── */
+html:has(body.gl){background:#0E1016}body.gl{background:transparent!important;color:#F4F5F8}
+body.gl::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(165deg,#0E1016 0%,#1C2030 45%,#363D58 80%,#4A5473 100%)}
+body.gl::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at 100% 0%,rgba(212,175,55,.42),transparent 70%),radial-gradient(380px circle at 100% 92%,rgba(212,175,55,.22),transparent 70%),radial-gradient(420px circle at 0% 50%,rgba(150,160,200,.20),transparent 70%)}
+body.gl #app{background:transparent}
+body.gl .kick{color:#E7C65A}
+body.gl h1,body.gl h2,body.gl b{color:#fff}
+body.gl h1{background:linear-gradient(90deg,#fff 0%,#fff 55%,#F6E7B4 80%,#E7C65A);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.gl .mut{color:rgba(255,255,255,.62)}
+body.gl .card,body.gl .stats>div,body.gl .tile{background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);color:#F4F5F8}
+body.gl .card{border-radius:24px}
+body.gl .stats .v{color:#fff}body.gl .stats .v span{color:rgba(255,255,255,.6)!important}body.gl .stats .d{color:#E7C65A}
+body.gl .ph{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55)}
+body.gl .ph.add{background:rgba(231,198,90,.08);border:1.5px dashed rgba(231,198,90,.65)}body.gl .ph.add,body.gl .ph.add span{color:#E7C65A}
+body.gl .ph .cap{background:rgba(14,16,22,.7);color:#fff}
+body.gl .tile svg path,body.gl .tile svg polyline,body.gl .tile svg line{stroke:#E7C65A}
+body.gl .tile{color:#fff}
+body.gl .chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8)}
+body.gl .chip.on{background:linear-gradient(135deg,#F6E7B4,#E7C65A 55%,#C9A227);color:#14161D;border-color:transparent}
+body.gl .ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff}
+body.gl .tbl{border-radius:22px;padding:6px 10px;background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+body.gl .tbl td{color:#F4F5F8;border-color:rgba(255,255,255,.08)}body.gl .tbl th{color:#E7C65A;border-color:rgba(255,255,255,.14)}
+body.gl .tbl tr td:first-child{color:#fff;font-weight:600}
+body.gl .nav{background:rgba(14,16,22,.72);border-top:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
+body.gl .nb{color:rgba(255,255,255,.55)}body.gl .nb.on{color:#E7C65A}
+body.gl .nb svg path,body.gl .nb svg polyline,body.gl .nb svg line,body.gl .nb svg rect,body.gl .nb svg circle{stroke:currentColor}
+body.gl #top{background:rgba(14,16,22,.6);border-color:rgba(255,255,255,.1);color:#fff}
+/* ── โปรแกรม: glass + ปัดเปลี่ยนวัน ── */
+@keyframes swinL{from{opacity:0;transform:translateX(30%)}to{opacity:1;transform:none}}@keyframes swinR{from{opacity:0;transform:translateX(-30%)}to{opacity:1;transform:none}}
+#app.swin-l{animation:swinL .32s cubic-bezier(.2,.8,.2,1)}#app.swin-r{animation:swinR .32s cubic-bezier(.2,.8,.2,1)}
+.swhint{text-align:center;font-size:12px;color:rgba(255,255,255,.55);margin:2px 0 -2px;animation:swh 2.2s ease-in-out 3}
+@keyframes swh{0%,100%{transform:none}30%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
+body.gl .bar{background:rgba(14,16,22,.55);border-bottom:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+body.gl .bar h1{background:none;color:#fff;-webkit-text-fill-color:#fff}
+body.gl .back{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+body.gl .back svg path,body.gl .back svg polyline{stroke:#fff}
+body.gl .count{color:#E7C65A}
+body.gl .chip.done:not(.on){color:#E7C65A;border-color:rgba(231,198,90,.45)}
+body.gl .ex{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(231,198,90,.45);border-radius:26px;box-shadow:0 20px 44px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);color:#fff}
+body.gl .exname{color:#fff}
+body.gl .opill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)!important;color:#fff!important}
+body.gl .opill svg path,body.gl .opill svg polygon{stroke:#E7C65A}
+body.gl .gh{color:rgba(255,255,255,.55)}body.gl .sn{color:#E7C65A}body.gl .sn small{color:rgba(255,255,255,.5)}
+body.gl .in{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:14px}
+body.gl .in::placeholder{color:rgba(255,255,255,.38)}
+body.gl .in:focus{background:rgba(255,255,255,.12);border-color:rgba(231,198,90,.85);box-shadow:0 0 0 4px rgba(231,198,90,.15)}
+body.gl .ok{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.55);border-radius:14px}
+body.gl .ok.saved{background:linear-gradient(135deg,#F6E7B4,#E7C65A 55%,#C9A227);color:#14161D;border:0;box-shadow:0 6px 16px rgba(212,175,55,.35)}
+body.gl .prev,body.gl .bestline{color:rgba(255,255,255,.55)}
+body.gl .prevbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:rgba(255,255,255,.75)}body.gl .prevbox b{color:#E7C65A}
+body.gl .suggest{background:rgba(231,198,90,.12);border-color:rgba(231,198,90,.4);color:rgba(255,255,255,.85)}body.gl .suggest b{color:#E7C65A}
+body.gl .coachtip,body.gl .guide{color:rgba(255,255,255,.75)}
+body.gl .guide{background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px}
+body.gl .guide summary{color:#E7C65A!important}
+body.gl details>summary.mut{color:rgba(255,255,255,.65)}
+body.gl .nextrow{background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.gl .nextrow svg path,body.gl .nextrow svg polyline{stroke:rgba(255,255,255,.55)}
+body.gl .num{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff}
+body.gl .num.done{background:linear-gradient(135deg,#F6E7B4,#E7C65A);color:#14161D;border:0}
+body.gl .swapt{background:rgba(231,198,90,.2);color:#E7C65A}
+body.gl .foot{background:rgba(14,16,22,.72);border-top:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
+body.gl .tbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+body.gl .tbox .mut{color:rgba(255,255,255,.6)!important}body.gl .tnum{color:#E7C65A}
+body.gl #finish{background:linear-gradient(135deg,#F6E7B4,#E7C65A 50%,#C9A227);color:#14161D;border:0;box-shadow:0 8px 20px rgba(212,175,55,.35)}
+body.gl .prb{background:#E7C65A;color:#14161D}
 </style>
 </head>
 <body>
@@ -617,6 +683,7 @@ function call(fn, args, ok){
 }
 // โหมดหน้าจอ: tab = มีแถบล่าง, bar = มีแถบหัวพร้อมปุ่มกลับ
 function mode(tab, barTitle, barSub, onBack, right){
+  document.body.classList.toggle('gl', GLASS_TABS.indexOf(tab)>=0);
   document.body.setAttribute('data-tab', (tab==='home'&&!barTitle)?'home':'');
   var top=document.getElementById('top'); top.textContent='';
   document.getElementById('nav').style.display=(tab&&TOKEN)?'block':'none';
@@ -705,7 +772,7 @@ function home(){
 var CUR = null;
 function session(week, day){
   CUR=null;
-  mode(null,'โปรแกรมวันนี้',null,function(){ go('home'); });
+  mode(null,'โปรแกรมวันนี้',null,function(){ go('home'); }); document.body.classList.add('gl');
   call('getSession',[week||0,day||0],function(s){ S=s; renderSession(); });
 }
 function renderSession(){
@@ -720,7 +787,11 @@ function renderSession(){
 
   var a=app();
   var wk=el('div','chips'); S.weeks.forEach(function(w){ wk.appendChild(btn('chip'+(w===S.week?' on':''),'W'+w,function(){ session(w,S.day); })); }); a.appendChild(wk);
-  var dy=el('div','chips'); S.days.forEach(function(d){ dy.appendChild(btn('chip'+(d.n===S.day?' on':'')+(d.done?' done':''),'Day '+d.n+(d.done?' ✓':''),function(){ session(S.week,d.n); })); }); a.appendChild(dy);
+  var dy=el('div','chips'); S.days.forEach(function(d){ dy.appendChild(btn('chip'+(d.n===S.day?' on':'')+(d.done?' done':''),'Day '+d.n+(d.done?' ✓':''),function(){ swGo(d.n>S.day?1:-1,S.week,d.n); })); }); a.appendChild(dy);
+  var hc=0; try{ hc=Number(localStorage.getItem('cd_swhint')||0); }catch(e){}
+  if(hc<4){ a.appendChild(el('div','swhint','‹  ปัดซ้าย–ขวา เพื่อเปลี่ยนวันฝึก  ›')); try{ localStorage.setItem('cd_swhint',hc+1); }catch(e){} }
+  swipeInit(a);
+  if(SWDIR){ a.classList.remove('swin-l','swin-r'); void a.offsetWidth; a.classList.add(SWDIR>0?'swin-l':'swin-r'); SWDIR=0; }
   setTimeout(function(){ var on=wk.querySelector('.on'); if(on) wk.scrollLeft=on.offsetLeft-120; },0);
   if(!S.ex.length){ a.appendChild(el('div','center','วันนี้ยังไม่มีท่าในโปรแกรม')); return; }
 
@@ -735,6 +806,30 @@ function renderSession(){
     m.appendChild(el('div','mut',x.sets+' × '+x.reps+' · พัก '+x.rest)); r.appendChild(m); r.appendChild(svgEl(I.chev)); a.appendChild(r);
   });
   if(S.guide){ var g=el('details','guide'); var sm=el('summary',null,'คำแนะนำการฝึกสัปดาห์นี้'); sm.style.cssText='font-weight:700;color:#7A5C0C'; g.appendChild(sm); g.appendChild(el('div','coachtip',S.guide)); a.appendChild(g); }
+}
+// ── ปัดซ้าย/ขวาเปลี่ยนวัน (ต่อเนื่องข้ามสัปดาห์) ──
+var SWDIR=0, SWBOUND=false;
+function swTarget(dir){ var di=S.days.map(function(d){ return d.n; }), i=di.indexOf(S.day)+dir;
+  if(i>=0&&i<di.length) return [S.week,di[i]];
+  var wi=S.weeks.indexOf(S.week)+dir; if(wi<0||wi>=S.weeks.length) return null;
+  return [S.weeks[wi], dir>0?di[0]:di[di.length-1]]; }
+function swGo(dir,w,d){ var a=document.getElementById('app'); SWDIR=dir; a.classList.remove('swin-l','swin-r');
+  a.style.transition='transform .22s ease,opacity .22s ease'; a.style.transform='translateX('+(dir>0?-36:36)+'%)'; a.style.opacity='0';
+  if(navigator.vibrate) try{ navigator.vibrate(10); }catch(e){}
+  setTimeout(function(){ a.style.transition='none'; a.style.transform=''; a.style.opacity=''; CUR=null; session(w,d); },200); }
+function swipeInit(a){ if(SWBOUND) return; SWBOUND=true;
+  var x0=0,y0=0,dx=0,on=false,lock=0;
+  a.addEventListener('touchstart',function(e){ if(!S||!document.body.classList.contains('gl')||document.getElementById('foot').style.display==='none') return;
+    var t=e.target; if(t.closest('input,textarea,select,.chips,.chart,.sheet')) return;
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; on=true; lock=0; a.style.transition='none'; },{passive:true});
+  a.addEventListener('touchmove',function(e){ if(!on) return; var X=e.touches[0].clientX-x0, Y=e.touches[0].clientY-y0;
+    if(!lock){ if(Math.abs(X)>12||Math.abs(Y)>12) lock=Math.abs(X)>Math.abs(Y)*1.3?1:2; }
+    if(lock!==1) return; dx=X; var can=swTarget(dx<0?1:-1); var k=can?0.45:0.15;
+    a.style.transform='translateX('+(dx*k)+'px)'; a.style.opacity=String(1-Math.min(Math.abs(dx)/900,0.35)); },{passive:true});
+  a.addEventListener('touchend',function(){ if(!on) return; on=false; if(lock!==1) return;
+    var dir=dx<0?1:-1, tg=swTarget(dir);
+    if(Math.abs(dx)>70&&tg){ swGo(dir,tg[0],tg[1]); }
+    else { a.style.transition='transform .3s cubic-bezier(.3,1.4,.5,1),opacity .3s'; a.style.transform=''; a.style.opacity=''; if(Math.abs(dx)>70&&!tg) toast(dir>0?'วันสุดท้ายของโปรแกรมแล้ว':'วันแรกของโปรแกรมแล้ว'); } },{passive:true});
 }
 function exCard(x){
   var c=el('div','ex'), top=el('div','row'); top.style.alignItems='flex-start';
@@ -925,6 +1020,7 @@ function renderLibrary(cat,q){
 
 // ── ความคืบหน้า ──
 var PSEL=0;
+var GLASS_TABS=['progress']; // หน้าที่ใช้ธีม glass
 function progress(){
   mode('progress');
   call('getProgress',[],function(p){ renderProgress(p); });
@@ -1005,10 +1101,11 @@ function chart(pts){
   if(y0===y1){ y0-=1; y1+=1; } if(x0===x1) x1=x0+1;
   function X(v){ return P+(v-x0)/(x1-x0)*(W-P-16); } function Y(v){ return 14+(y1-v)/(y1-y0)*(H-44); }
   var mid=Math.round((y0+y1)/2*10)/10;
-  var g='<g stroke="#2A2A2A"><line x1="'+P+'" y1="'+Y(y1)+'" x2="'+W+'" y2="'+Y(y1)+'"/><line x1="'+P+'" y1="'+Y(mid)+'" x2="'+W+'" y2="'+Y(mid)+'"/><line x1="'+P+'" y1="'+Y(y0)+'" x2="'+W+'" y2="'+Y(y0)+'"/></g>'+
-    '<g fill="#4E5570" font-size="11" font-family="Inter"><text x="0" y="'+(Y(y1)+4)+'">'+y1+'</text><text x="0" y="'+(Y(mid)+4)+'">'+mid+'</text><text x="0" y="'+(Y(y0)+4)+'">'+y0+'</text></g>'+
-    '<polyline points="'+pts.map(function(p){ return X(p.week)+','+Y(Number(p.kg)); }).join(' ')+'" fill="none" stroke="#B8901A" stroke-width="3"/>'+
-    pts.map(function(p){ return '<circle cx="'+X(p.week)+'" cy="'+Y(Number(p.kg))+'" r="5" fill="#FFFFFF" stroke="#B8901A" stroke-width="3"/><text x="'+X(p.week)+'" y="'+(H-6)+'" fill="#4E5570" font-size="11" text-anchor="middle">W'+p.week+'</text>'; }).join('');
+  var GL=document.body.classList.contains('gl'), LC=GL?'rgba(255,255,255,.12)':'#2A2A2A', TC=GL?'rgba(255,255,255,.55)':'#4E5570', PC=GL?'#E7C65A':'#B8901A', DC=GL?'#1C2030':'#FFFFFF';
+  var g='<g stroke="'+LC+'"><line x1="'+P+'" y1="'+Y(y1)+'" x2="'+W+'" y2="'+Y(y1)+'"/><line x1="'+P+'" y1="'+Y(mid)+'" x2="'+W+'" y2="'+Y(mid)+'"/><line x1="'+P+'" y1="'+Y(y0)+'" x2="'+W+'" y2="'+Y(y0)+'"/></g>'+
+    '<g fill="'+TC+'" font-size="11" font-family="Inter"><text x="0" y="'+(Y(y1)+4)+'">'+y1+'</text><text x="0" y="'+(Y(mid)+4)+'">'+mid+'</text><text x="0" y="'+(Y(y0)+4)+'">'+y0+'</text></g>'+
+    '<polyline points="'+pts.map(function(p){ return X(p.week)+','+Y(Number(p.kg)); }).join(' ')+'" fill="none" stroke="'+PC+'" stroke-width="3"/>'+
+    pts.map(function(p){ return '<circle cx="'+X(p.week)+'" cy="'+Y(Number(p.kg))+'" r="5" fill="'+DC+'" stroke="'+PC+'" stroke-width="3"/><text x="'+X(p.week)+'" y="'+(H-6)+'" fill="'+TC+'" font-size="11" text-anchor="middle">W'+p.week+'</text>'; }).join('');
   var d=document.createElement('div');
   d.innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟจากสัปดาห์ '+x0+' ถึง '+x1+' จาก '+ys[0]+' เป็น '+ys[ys.length-1]+'">'+g+'</svg>';
   return d.firstChild;
