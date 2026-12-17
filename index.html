@@ -696,7 +696,7 @@ function exCard(x){
     var kg=el('input','in'); kg.inputMode='decimal'; kg.value=r.kg; kg.placeholder=(sg&&sg.kg)?String(sg.kg):'kg'; kg.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' น้ำหนัก');
     var rp=el('input','in'); rp.inputMode='numeric'; rp.value=r.reps; rp.placeholder='—'; rp.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' จำนวนครั้ง');
     var ok=btn('ok'+(r.reps!==''?' saved':''),null,function(){ saveSet(x,r,kg,rp,ok,true); }); ok.setAttribute('aria-label','บันทึกเซ็ต '+r.set); ok.innerHTML=I.check;
-    kg.onchange=rp.onchange=function(){ if(rp.value!=='') saveSet(x,r,kg,rp,ok,false); };
+    kg.onchange=rp.onchange=function(){ if(rp.value!=='') saveSet(x,r,kg,rp,ok,false); else if(r.reps!==''||r.kg!=='') clearSet(x,r,kg,rp,ok); };
     if(isPR(x,r.kg,r.reps)) sn.appendChild(el('span','prb','PR'));
     g.appendChild(sn); g.appendChild(kg); g.appendChild(rp); g.appendChild(ok);
     if(r.prev){ g.appendChild(el('div')); g.appendChild(el('div','prev','สัปดาห์ก่อน '+r.prev)); }
@@ -714,6 +714,16 @@ function saveSet(x,r,kg,rp,ok,startRest){
     if(all && !x.done){ x.done=true; toast('ครบ '+x.shown+' แล้ว'); }
     if(startRest){ unlockAudio(); rest(x.restSec); }
   }).withFailureHandler(function(e){ ok.classList.remove('busy'); fail(e); }).saveSet(TOKEN,S.week,S.day,x.i,r.set,kg.value,rp.value);
+}
+// ลบค่าที่บันทึกไว้: ลบจำนวนครั้งจนว่าง → ล้างเซ็ตนั้นในชีต
+function clearSet(x,r,kg,rp,ok){
+  ok.classList.add('busy');
+  google.script.run.withSuccessHandler(function(){
+    ok.classList.remove('busy'); ok.classList.remove('saved'); r.kg=''; r.reps=''; kg.value='';
+    var sn=ok.parentNode.querySelector('.prb'); if(sn) sn.remove();
+    x.done=x.rows.filter(function(z){ return z.set<=x.minSets; }).every(function(z){ return z.reps!==''; });
+    toast('ลบเซ็ต '+r.set+' แล้ว');
+  }).withFailureHandler(function(e){ ok.classList.remove('busy'); fail(e); }).saveSet(TOKEN,S.week,S.day,x.i,r.set,'','');
 }
 function rest(sec){
   clearInterval(tInt); var end=Date.now()+sec*1000, n=document.getElementById('tnum');
