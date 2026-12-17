@@ -463,6 +463,67 @@ body.authmode #top,body.authmode .nav{display:none!important}
 .hubc.gold{background:linear-gradient(135deg,#14161D,#2A2410);color:#fff;border:0}
 .hubc.gold span{color:#D8D2BF}
 .hubc.gold .hi{background:#E7C65A;color:#14161D}
+
+/* ── Glass login ── */
+.gauth{position:fixed;inset:0;z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#F4F5F8;font-family:Inter,Sarabun,sans-serif}
+.gbg{position:fixed;inset:0;background:linear-gradient(165deg,#0E1016 0%,#1C2030 45%,#363D58 80%,#4A5473 100%);z-index:-2}
+.gorb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;will-change:transform;transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.gorb.o1{width:420px;height:420px;right:-120px;top:-120px;background:rgba(212,175,55,.55)}.gorb.o2{width:360px;height:360px;right:-80px;bottom:-60px;background:rgba(212,175,55,.32)}.gorb.o3{width:380px;height:380px;left:-180px;top:40%;background:rgba(150,160,200,.28)}
+.gwrap{position:relative;max-width:460px;margin:0 auto;padding:56px 20px 40px}
+@media (min-width:820px){.gwrap{padding-top:90px}}
+.gkick{font-size:12px;letter-spacing:.42em;color:#E7C65A;font-weight:700;text-align:center;opacity:0;transform:translateY(10px);animation:gup .7s .1s forwards}
+.gh1{text-align:center;font-size:34px;font-weight:800;letter-spacing:-.5px;margin-top:10px;line-height:1.15;color:#fff;opacity:0;transform:translateY(12px);animation:gup .7s .2s forwards}
+.gh1 em{display:block;font-style:normal;background:linear-gradient(90deg,#F6E7B4,#E7C65A 40%,#C9A227 60%,#F6E7B4);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshine 5s linear infinite}
+.gsub{text-align:center;color:rgba(255,255,255,.68);font-size:15px;margin-top:10px;line-height:1.6;opacity:0;animation:gup .7s .3s forwards}
+@keyframes gup{to{opacity:1;transform:none}}@keyframes gshine{to{background-position:200% center}}
+.gcard{position:relative;margin-top:26px;border-radius:28px;padding:20px 18px 22px;background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden;opacity:0;transform:translateY(18px) scale(.98);animation:gup .8s .4s cubic-bezier(.2,.8,.2,1) forwards}
+.gcard::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-20%),rgba(231,198,90,.22),transparent 60%);pointer-events:none}
+.gtabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:4px}
+.gtabs button{position:relative;z-index:1;background:none;border:0;color:rgba(255,255,255,.72);font:inherit;font-size:15px;font-weight:700;padding:12px 0;border-radius:12px;transition:color .3s}
+.gtabs button.on{color:#14161D}
+.gind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,#F6E7B4,#E7C65A 55%,#C9A227);box-shadow:0 6px 18px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.gtabs.r .gind{transform:translateX(100%)}
+.gform{margin-top:8px;transition:opacity .22s,transform .32s cubic-bezier(.2,.8,.2,1)}
+.gform.gout{opacity:0;transform:translateX(calc(var(--dx)*-1))}.gform.gin{opacity:0;transform:translateX(calc(var(--dx)*-1));transition:none}
+.gfl{position:relative;margin-top:14px}
+.gfl input{width:100%;height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;padding:22px 50px 6px 16px;outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+.gfl label{position:absolute;left:16px;top:18px;font-size:15px;color:rgba(255,255,255,.6);pointer-events:none;transition:all .22s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.gfl input:focus{border-color:rgba(231,198,90,.8);background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(231,198,90,.14)}
+.gfl input:focus+label,.gfl input:not(:placeholder-shown)+label{top:8px;font-size:11.5px;color:#E7C65A}
+.geye{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:12px;background:none;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;transition:transform .15s,color .2s}
+.geye.on{color:#E7C65A}.geye:active{transform:scale(.88)}
+.grow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;color:rgba(255,255,255,.78)}
+.gchk{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:rgba(255,255,255,.78)}
+.gchk input{position:absolute;opacity:0;width:1px;height:1px}
+.gchk i{width:22px;height:22px;flex:none;border-radius:7px;border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;transition:all .25s}
+.gchk.on i{background:#E7C65A;border-color:#E7C65A}.gchk i svg{opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.3,1.6,.5,1)}.gchk.on i svg{opacity:1;transform:none}
+.gchk input:focus-visible+i{box-shadow:0 0 0 3px rgba(231,198,90,.4)}
+.gconsent{align-items:flex-start;margin-top:14px;font-size:13px;line-height:1.55}.gconsent i{margin-top:2px}
+.glink{background:none;border:0;color:#E7C65A;font:inherit;font-size:14px;font-weight:700;padding:6px 0}
+.gerr{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(232,140,135,.16);border:1px solid rgba(232,140,135,.4);color:#FFD2CE;font-size:14px}.gerr.on{display:block;animation:gup .3s}
+.gbtnx{position:relative;overflow:hidden;width:100%;height:56px;margin-top:18px;border:0;border-radius:18px;font:inherit;font-size:16px;font-weight:800;color:#14161D;background:linear-gradient(135deg,#F6E7B4,#E7C65A 50%,#C9A227);box-shadow:0 12px 28px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .15s,box-shadow .2s,background .3s}
+.gbtnx:active{transform:scale(.97);box-shadow:0 6px 14px rgba(212,175,55,.3)}
+.gbtnx::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:gsweep 3.6s 1.2s infinite}
+.gbtnx.load::after{animation-duration:1s}.gbtnx.ok{background:linear-gradient(135deg,#C9F3D8,#3DDC84);font-size:22px}
+@keyframes gsweep{0%{left:-60%}35%,100%{left:130%}}
+.gline{background:rgba(6,199,85,.16);color:#fff;border:1px solid rgba(6,199,85,.55);box-shadow:none;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}.gline::after{display:none}
+.gline .gld{width:28px;height:28px;border-radius:9px;background:#06C755;display:flex;align-items:center;justify-content:center}.gline .gld svg{width:18px;height:18px}
+.gor{display:flex;align-items:center;gap:12px;margin-top:18px;color:rgba(255,255,255,.45);font-size:13px}.gor::before,.gor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.gshake{animation:gshake .4s!important;opacity:1!important}@keyframes gshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gfeat{margin-top:24px;display:grid;gap:10px}
+.gfc{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.gfc.shw{opacity:1;transform:none}.gfc b{display:block;font-size:15px;color:#fff}.gfc span{font-size:13px;color:rgba(255,255,255,.62)}
+.gic{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(231,198,90,.16);border:1px solid rgba(231,198,90,.35);display:flex;align-items:center;justify-content:center;color:#E7C65A}.gic svg{width:20px;height:20px}
+.gfoot{text-align:center;margin-top:22px;font-size:12px;color:rgba(255,255,255,.45)}
+/* ── ลูกเล่นทั้งแอป ── */
+.abtn,.gbtn,.ghost,.chip,.hubc,.opill,.ok,.opt,.back,.mcard,.fwd,.fmore,.seg button{transition:transform .15s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s}
+.abtn:active,.gbtn:active,.ghost:active,.chip:active,.hubc:active,.opill:active,.ok:active,.opt:active,.back:active,.mcard:active,.fwd:active,.fmore:active,.seg button:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:rgba(231,198,90,.38);transform:scale(0);animation:ripx .6s ease-out forwards;pointer-events:none;z-index:0}
+@keyframes ripx{to{transform:scale(4);opacity:0}}
+.rv{opacity:0;transform:translateY(16px)}
+.rv.shw{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ok.saved{animation:okpop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes okpop{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none}.gkick,.gh1,.gsub,.gcard{animation:none;opacity:1;transform:none}.gfc{opacity:1;transform:none}.gbtnx::after{display:none}}
 </style>
 </head>
 <body>
@@ -2061,52 +2122,70 @@ function lineStart(){
   var st=Math.random().toString(36).slice(2)+Date.now().toString(36); try{ localStorage.setItem('cd_lstate',st); if(TOKEN) localStorage.setItem('cd_llink',TOKEN); }catch(e){}
   location.href='https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id='+encodeURIComponent(AUTHCFG.lineId)+'&redirect_uri='+encodeURIComponent(PAGE_URL)+'&state='+st+'&scope=profile%20openid&bot_prompt=normal';
 }
+function gfield(lbl,type,auto){ var w=el('div','gfl'), i=el('input'); i.type=type; i.placeholder=' '; if(auto) i.autocomplete=auto; if(type==='tel'){ i.inputMode='tel'; i.maxLength=12; }
+  w.appendChild(i); w.appendChild(el('label',null,lbl));
+  if(type==='password'){ var e=btn('geye',null,function(){ i.type=i.type==='password'?'text':'password'; e.classList.toggle('on',i.type==='text'); }); e.setAttribute('aria-label','แสดงรหัสผ่าน'); e.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'; w.appendChild(e); }
+  w.input=i; return w; }
+function gchk(text,on){ var l=el('label','gchk'+(on?' on':'')), c=el('input'); c.type='checkbox'; c.checked=!!on; var box=el('i'); box.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#14161D" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>';
+  c.onchange=function(){ l.classList.toggle('on',c.checked); }; l.appendChild(c); l.appendChild(box); l.appendChild(el('span',null,text)); l.input=c; return l; }
 function loginPage(which){
   document.body.classList.add('authmode'); document.getElementById('nav').style.display='none'; document.getElementById('top').textContent='';
-  var a=app(), bg=el('div','authbg');
-  var tp=el('div','authtop'); tp.appendChild(el('div','k','COACH DREAM PROJECT')); var tt=el('div','t','Login & Signup'); tt.appendChild(el('span',null,'Coach Dream')); tp.appendChild(tt); bg.appendChild(tp);
-  var box=el('div','auth'), hero=el('div','ahero'), form=el('div','aform'), blade=el('div','blade');
-  box.appendChild(form); box.appendChild(hero); box.appendChild(blade); bg.appendChild(box);
-  bg.appendChild(el('div','authfoot','ข้อมูลของคุณใช้เพื่อการดูแลการฝึกเท่านั้น · Coach Dream Project'));
-  a.appendChild(bg);
+  var a=app(), bg=el('div','gauth'); bg.innerHTML='<div class="gbg"></div><div class="gorb o1"></div><div class="gorb o2"></div><div class="gorb o3"></div>';
+  var wr=el('div','gwrap'); bg.appendChild(wr); a.appendChild(bg);
+  wr.appendChild(el('div','gkick','COACH DREAM PROJECT'));
+  var h=el('h1','gh1','ยินดีต้อนรับ'); h.appendChild(el('em',null,'Coach Dream App')); wr.appendChild(h);
+  var sub=el('p','gsub'); wr.appendChild(sub);
+  var card=el('div','gcard'), tabs=el('div','gtabs'), ind=el('div','gind'); tabs.appendChild(ind);
+  var tIn=btn('on','เข้าสู่ระบบ',function(){ swap('in'); }), tUp=btn('','สมัครสมาชิก',function(){ swap('up'); });
+  tabs.appendChild(tIn); tabs.appendChild(tUp); card.appendChild(tabs);
+  var form=el('div','gform'); card.appendChild(form); wr.appendChild(card);
+  var feats=el('div','gfeat');
+  [['โปรแกรมที่ออกแบบเพื่อคุณ','บันทึกเซ็ต ดูท่า พักเซ็ตอัตโนมัติ',I.prog],['บันทึกอาหารเทียบเป้า','แคลอรี โปรตีน คาร์บ ไขมัน รายวัน',I.food],['ความคืบหน้าทุกสัปดาห์','กราฟน้ำหนักที่ยก สัดส่วน และรูป',I.lib]].forEach(function(f,i){
+    var c=el('div','gfc'); var ic=el('span','gic'); ic.innerHTML=(f[2]||'').replace(/stroke="#[0-9A-Fa-f]{3,6}"/g,'stroke="currentColor"'); c.appendChild(ic); var t=el('div'); t.appendChild(el('b',null,f[0])); t.appendChild(el('span',null,f[1])); c.appendChild(t); c.style.transitionDelay=(i*90)+'ms'; feats.appendChild(c); });
+  wr.appendChild(feats);
+  wr.appendChild(el('p','gfoot','ข้อมูลของคุณใช้เพื่อการดูแลการฝึกเท่านั้น · Coach Dream Project'));
   var cur=which||'in';
   function draw(){
-    box.classList.toggle('up',cur==='up'); hero.textContent=''; form.textContent='';
-    hero.appendChild(el('div','k','COACH DREAM'));
-    var h=el('h2',null,cur==='in'?'ยินดีต้อนรับ':'เริ่มต้น'); if(cur!=='in') h.appendChild(el('em',null,'กับโค้ชดรีม.')); hero.appendChild(h);
-    hero.appendChild(el('p',null,cur==='in'?'โปรแกรมฝึก แผนอาหาร และความคืบหน้าของคุณ อยู่ที่นี่ครบในที่เดียว':'สมัครครั้งเดียว ใช้ได้ทุกอย่างในแอปเดียว ทั้งโปรแกรมฝึก แผนอาหาร และอีบุ๊ก'));
-    form.appendChild(el('h3',null,cur==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก'));
-    var err=el('div','aerr'), F={};
-    function bad(m){ err.textContent=m; err.classList.add('on'); }
-    if(cur==='up'){ F.name=afield('ชื่อเล่น','text','เช่น ดรีม','nickname'); form.appendChild(F.name); }
-    F.phone=afield('เบอร์โทร','tel','0812345678','tel'); form.appendChild(F.phone);
-    F.pass=afield('รหัสผ่าน','password',cur==='up'?'อย่างน้อย 6 ตัว':'',cur==='in'?'current-password':'new-password'); form.appendChild(F.pass);
-    if(cur==='up'){ F.pass2=afield('ยืนยันรหัสผ่าน','password','','new-password'); form.appendChild(F.pass2);
-      var cs=el('label','aconsent'); var cb=el('input'); cb.type='checkbox'; cs.appendChild(cb); cs.appendChild(el('span',null,'ยินยอมให้ Coach Dream เก็บข้อมูลการฝึกและสุขภาพ เพื่อใช้วางแผนและดูแลการฝึกของฉัน')); form.appendChild(cs); F.consent=cb; }
-    else { var r2=el('div','arow2'); var rl=el('label'); var rc=el('input'); rc.type='checkbox'; rc.checked=true; rl.appendChild(rc); rl.appendChild(document.createTextNode('จดจำการเข้าสู่ระบบ')); r2.appendChild(rl);
-      r2.appendChild(btn('alink','ลืมรหัสผ่าน?',function(){ location.href='https://line.me/R/oaMessage/'+encodeURIComponent((AUTHCFG&&AUTHCFG.oa)||'@262hshjd')+'/?'+encodeURIComponent('ลืมรหัสผ่านแอป Coach Dream\nเบอร์ '+(F.phone.input.value||'')); })); form.appendChild(r2); F.rem=rc; }
+    tIn.classList.toggle('on',cur==='in'); tUp.classList.toggle('on',cur==='up'); tabs.classList.toggle('r',cur==='up');
+    sub.textContent=cur==='in'?'โปรแกรมฝึก แผนอาหาร และความคืบหน้าของคุณ อยู่ที่นี่ครบในที่เดียว':'สมัครครั้งเดียว ใช้ได้ทุกอย่างในแอปเดียว ทั้งโปรแกรมฝึก แผนอาหาร และอีบุ๊ก';
+    form.textContent=''; var err=el('div','gerr'), F={};
+    function bad(m){ err.textContent=m; err.classList.add('on'); card.classList.remove('gshake'); void card.offsetWidth; card.classList.add('gshake'); if(navigator.vibrate) navigator.vibrate([20,40,20]); }
+    if(cur==='up'){ F.name=gfield('ชื่อเล่น','text','nickname'); form.appendChild(F.name); }
+    F.phone=gfield('เบอร์โทร','tel','tel'); form.appendChild(F.phone);
+    F.pass=gfield(cur==='up'?'ตั้งรหัสผ่าน (อย่างน้อย 6 ตัว)':'รหัสผ่าน','password',cur==='in'?'current-password':'new-password'); form.appendChild(F.pass);
+    if(cur==='up'){ F.pass2=gfield('ยืนยันรหัสผ่าน','password','new-password'); form.appendChild(F.pass2);
+      var cs=gchk('ยินยอมให้ Coach Dream เก็บข้อมูลการฝึกและสุขภาพ เพื่อใช้วางแผนและดูแลการฝึกของฉัน',false); cs.classList.add('gconsent'); form.appendChild(cs); F.consent=cs.input; }
+    else { var r2=el('div','grow'); var rm=gchk('จดจำการเข้าสู่ระบบ',true); r2.appendChild(rm); F.rem=rm.input;
+      r2.appendChild(btn('glink','ลืมรหัสผ่าน?',function(){ location.href='https://line.me/R/oaMessage/'+encodeURIComponent((AUTHCFG&&AUTHCFG.oa)||'@262hshjd')+'/?'+encodeURIComponent('ลืมรหัสผ่านแอป Coach Dream\nเบอร์ '+(F.phone.input.value||'')); })); form.appendChild(r2); }
     form.appendChild(err);
-    var go1=btn('abtn',cur==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก',function(){
+    var go1=btn('gbtnx',cur==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก',function(){
       err.classList.remove('on'); var ph=F.phone.input.value.replace(/\D/g,''), pw=F.pass.input.value;
-      if(!/^0\d{8,9}$/.test(ph)) return bad('กรอกเบอร์โทรให้ถูกต้อง');
-      if(pw.length<6) return bad('รหัสผ่านอย่างน้อย 6 ตัว');
-      if(cur==='up'){ if(!F.name.input.value.trim()) return bad('กรอกชื่อเล่นก่อนครับ'); if(pw!==F.pass2.input.value) return bad('รหัสผ่านทั้งสองช่องไม่ตรงกัน'); if(!F.consent.checked) return bad('กรุณากดยินยอมการเก็บข้อมูลก่อน'); }
-      go1.disabled=true; go1.textContent='กำลังตรวจสอบ…';
-      var done=function(o){ saveSess(o); afterAuth(); }, er=function(e){ go1.disabled=false; go1.textContent=cur==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก'; bad((e&&e.message)||'ลองใหม่อีกครั้ง'); };
+      if(cur==='up'&&!F.name.input.value.trim()){ F.name.input.focus(); return bad('กรอกชื่อเล่นก่อนครับ'); }
+      if(!/^0\d{8,9}$/.test(ph)){ F.phone.input.focus(); return bad('กรอกเบอร์โทรให้ถูกต้อง'); }
+      if(pw.length<6){ F.pass.input.focus(); return bad('รหัสผ่านอย่างน้อย 6 ตัว'); }
+      if(cur==='up'){ if(pw!==F.pass2.input.value) return bad('รหัสผ่านทั้งสองช่องไม่ตรงกัน'); if(!F.consent.checked) return bad('กรุณากดยินยอมการเก็บข้อมูลก่อน'); }
+      go1.disabled=true; go1.classList.add('load'); go1.textContent='กำลังตรวจสอบ…';
+      var done=function(o){ go1.classList.remove('load'); go1.classList.add('ok'); go1.textContent='✓'; setTimeout(function(){ saveSess(o); afterAuth(); },380); },
+          er=function(e){ go1.disabled=false; go1.classList.remove('load'); go1.textContent=cur==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก'; bad((e&&e.message)||'ลองใหม่อีกครั้ง'); };
       if(cur==='in') rpc('authLogin',[ph,pw,F.rem.checked],done,er); else rpc('authRegister',[F.name.input.value.trim(),ph,pw,true,TOKEN||''],done,er);
     }); form.appendChild(go1);
-    [F.phone,F.pass,F.pass2].forEach(function(f){ if(f) f.input.addEventListener('keydown',function(e){ if(e.key==='Enter') go1.click(); }); });
-    if(AUTHCFG&&AUTHCFG.line){ form.appendChild(el('div','aor','หรือ')); var lb=btn('aline',null,lineStart); lb.innerHTML=LOGO_LINE+'<span>'+(cur==='in'?'เข้าสู่ระบบด้วย LINE':'สมัครด้วย LINE')+'</span>'; form.appendChild(lb); }
-    var sw=el('div','aswitch',cur==='in'?'ยังไม่มีบัญชี? ':'มีบัญชีแล้ว? '); sw.appendChild(btn('alink',cur==='in'?'สมัครสมาชิก':'เข้าสู่ระบบ',function(){ swap(cur==='in'?'up':'in'); })); form.appendChild(sw);
+    [F.name,F.phone,F.pass,F.pass2].forEach(function(f){ if(f) f.input.addEventListener('keydown',function(e){ if(e.key==='Enter') go1.click(); }); });
+    if(!AUTHCFG||AUTHCFG.line){ form.appendChild(el('div','gor','หรือ')); var lb=btn('gbtnx gline',null,function(){ if(AUTHCFG) return lineStart(); lb.classList.add('load'); rpc('authConfig',[],function(c){ AUTHCFG=c; lb.classList.remove('load'); if(c&&c.line) lineStart(); else toast('ตอนนี้เข้าด้วย LINE ไม่ได้ ใช้เบอร์โทรแทนก่อนครับ'); },function(){ lb.classList.remove('load'); toast('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'); }); }); lb.innerHTML='<span class="gld">'+LOGO_LINE+'</span><span>'+(cur==='in'?'เข้าสู่ระบบด้วย LINE':'สมัครด้วย LINE')+'</span>'; form.appendChild(lb); }
   }
-  function swap(to){
-    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ cur=to; draw(); return; }
-    blade.classList.remove('go'); void blade.offsetWidth; blade.classList.add('go'); form.classList.add('fade');
-    setTimeout(function(){ cur=to; draw(); form.classList.remove('fade'); },330);
-    setTimeout(function(){ blade.classList.remove('go'); },760);
+  function swap(to){ if(to===cur) return; var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ cur=to; draw(); return; }
+    var dir=to==='up'?1:-1; form.style.setProperty('--dx',(dir*28)+'px'); form.classList.add('gout');
+    tabs.classList.toggle('r',to==='up'); tIn.classList.toggle('on',to==='in'); tUp.classList.toggle('on',to==='up');
+    setTimeout(function(){ cur=to; draw(); form.style.setProperty('--dx',(-dir*28)+'px'); form.classList.remove('gout'); form.classList.add('gin'); void form.offsetWidth; form.classList.remove('gin'); },220);
   }
+  // แสงตามนิ้ว + parallax + การ์ดฟีเจอร์โผล่ตอนเลื่อน
+  function glow(e){ var r=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-r.left)+'px'); card.style.setProperty('--my',(e.clientY-r.top)+'px'); }
+  card.addEventListener('pointermove',glow); card.addEventListener('pointerdown',glow);
+  var orbs=bg.querySelectorAll('.gorb'); bg.addEventListener('scroll',function(){ var y=bg.scrollTop; orbs[0].style.transform='translateY('+(y*.25)+'px)'; orbs[1].style.transform='translateY('+(-y*.15)+'px)'; orbs[2].style.transform='translateY('+(y*.1)+'px)'; },{passive:true});
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shw'); io.unobserve(en.target); } }); },{root:bg,threshold:.15}); feats.querySelectorAll('.gfc').forEach(function(f){ io.observe(f); }); }
+  else feats.querySelectorAll('.gfc').forEach(function(f){ f.classList.add('shw'); });
   draw();
-  if(!AUTHCFG) rpc('authConfig',[],function(c){ AUTHCFG=c; draw(); },function(){});
+  if(!AUTHCFG) rpc('authConfig',[],function(c){ AUTHCFG=c; if(!c||!c.line) draw(); },function(){});
 }
 function afterAuth(){
   document.body.classList.remove('authmode');
@@ -2210,6 +2289,31 @@ function accountPage(){
   if(SESS){ app().appendChild(el('div','center','กำลังโหลด…')); rpc('authMe',[SESS],function(m){ ME=m; afterAuth(); },function(e){ try{ localStorage.removeItem('cd_sess'); }catch(x){} SESS=''; if(TOKEN) go(START||'home'); else { loginPage('in'); fail(e); } }); return; }
   if(TOKEN){ go(START||'home'); return; }
   loginPage(sl?'in':'in');
+})();
+
+// ── ลูกเล่น UI: คลื่นแสงตอนกด + สั่นเบา ๆ + การ์ดโผล่ตอนเปลี่ยนหน้า/เลื่อน ──
+(function(){
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SEL='.abtn,.gbtn,.ghost,.chip,.hubc,.opill,.opt,.mcard,.gbtnx,.fmore';
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest(SEL); if(!b||b.disabled) return;
+    if(navigator.vibrate) try{ navigator.vibrate(8); }catch(x){}
+    if(RM) return;
+    var cs=getComputedStyle(b); if(cs.position==='static') b.style.position='relative'; if(cs.overflow!=='hidden') b.style.overflow='hidden';
+    var r=b.getBoundingClientRect(), sz=Math.max(r.width,r.height), d=document.createElement('span'); d.className='rip';
+    d.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(e.clientX-r.left-sz/2)+'px;top:'+(e.clientY-r.top-sz/2)+'px';
+    b.appendChild(d); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },650);
+  },{passive:true});
+  if(RM||!('IntersectionObserver' in window)||!('MutationObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shw'); io.unobserve(en.target); } }); },{threshold:.08});
+  var root=document.getElementById('app');
+  new MutationObserver(function(ms){ var n=0;
+    ms.forEach(function(m){ m.addedNodes.forEach(function(x){
+      if(x.nodeType!==1||x.classList.contains('gauth')||x.classList.contains('center')) return;
+      x.classList.add('rv'); x.style.transitionDelay=Math.min(n++,6)*55+'ms'; io.observe(x);
+      setTimeout(function(){ x.style.transitionDelay=''; },900);
+    }); });
+  }).observe(root,{childList:true});
 })();
 </script>
 </body>
