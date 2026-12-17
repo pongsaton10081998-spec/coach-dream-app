@@ -605,7 +605,7 @@ function home(){
     });
     a.appendChild(tl);
     if(ME){ var hx=el('div'); hx.style.marginTop='4px'; hubCards(hx,false); a.appendChild(hx); }
-    else if(API_URL){ var lc=el('div','card'); lc.appendChild(el('b',null,'ตั้งค่าเข้าสู่ระบบ')); lc.appendChild(el('div','mut','สร้างบัญชีครั้งเดียว เปิดแอปได้ทุกเครื่องโดยไม่ต้องใช้ลิงก์ และรวมตารางนัดกับอีบุ๊กไว้ที่เดียว'));
+    else if(API_URL){ var lc=el('div','card'); lc.appendChild(el('b',null,'ตั้งค่าเข้าสู่ระบบ')); lc.appendChild(el('div','mut','สร้างบัญชีครั้งเดียว เปิดแอปได้ทุกเครื่องโดยไม่ต้องใช้ลิงก์ และรวมโปรแกรมกับอีบุ๊กไว้ที่เดียว'));
       var lg=btn('gbtn','สร้างบัญชี / เข้าสู่ระบบ',function(){ loginPage('up'); }); lg.style.marginTop='10px'; lc.appendChild(lg); a.appendChild(lc); }
   });
 }
@@ -1907,8 +1907,8 @@ function loginPage(which){
   function draw(){
     box.classList.toggle('up',cur==='up'); hero.textContent=''; form.textContent='';
     hero.appendChild(el('div','k','COACH DREAM'));
-    var h=el('h2',null,cur==='in'?'ยินดีต้อนรับ':'เริ่มต้น'); h.appendChild(el('em',null,cur==='in'?'กลับมา.':'กับโค้ชดรีม.')); hero.appendChild(h);
-    hero.appendChild(el('p',null,cur==='in'?'โปรแกรมฝึก แผนอาหาร ตารางนัด และความคืบหน้าของคุณ รออยู่ตรงที่คุณทิ้งไว้':'สมัครครั้งเดียว ใช้ได้ทุกอย่างในแอปเดียว ทั้งโปรแกรมฝึก ตารางนัด และอีบุ๊ก'));
+    var h=el('h2',null,cur==='in'?'ยินดีต้อนรับ':'เริ่มต้น'); if(cur!=='in') h.appendChild(el('em',null,'กับโค้ชดรีม.')); hero.appendChild(h);
+    hero.appendChild(el('p',null,cur==='in'?'โปรแกรมฝึก แผนอาหาร และความคืบหน้าของคุณ อยู่ที่นี่ครบในที่เดียว':'สมัครครั้งเดียว ใช้ได้ทุกอย่างในแอปเดียว ทั้งโปรแกรมฝึก แผนอาหาร และอีบุ๊ก'));
     form.appendChild(el('h3',null,cur==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก'));
     var err=el('div','aerr'), F={};
     function bad(m){ err.textContent=m; err.classList.add('on'); }
@@ -2009,7 +2009,6 @@ function hub(){
     a.appendChild(el('div','hsec','เมนูของฉัน'));
   }
   hubCards(a,true);
-  if(m.pt&&!m.sched){ var ct=el('div','card'); ct.appendChild(el('b',null,'เพิ่มตารางนัดเทรนเข้าแอป')); ct.appendChild(el('div','mut','เปิดลิงก์ตารางนัดที่โค้ชส่งให้ แล้วกดปุ่ม "เพิ่มเข้าแอป Coach Dream" ครั้งเดียว')); a.appendChild(ct); }
 }
 function accountPage(){
   document.body.classList.remove('authmode');
@@ -2030,7 +2029,8 @@ function accountPage(){
 // ── เริ่ม ──
 (function boot(){
   var code=Q.get('code'), st=Q.get('state'), sl=Q.get('sl');
-  if(sl&&/^https:\/\//.test(sl)){ try{ localStorage.setItem('cd_pend_sched',sl); }catch(e){} }
+  // ตารางนัดไม่รวมในแอปแล้ว: ลิงก์เก่า ?sl= ส่งต่อไปหน้าตารางนัดตามเดิม
+  if(sl&&/^https:\/\//.test(sl)){ location.replace(sl); return; }
   if(code||sl||Q.get('error')){ try{ history.replaceState(null,'',location.pathname); }catch(e){} }
   if(code){
     var okSt=''; try{ okSt=localStorage.getItem('cd_lstate')||''; localStorage.removeItem('cd_lstate'); }catch(e){}
