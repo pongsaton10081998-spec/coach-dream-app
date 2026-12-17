@@ -2394,7 +2394,7 @@ function accountPage(){
   var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SEL='.abtn,.gbtn,.ghost,.chip,.hubc,.opill,.opt,.mcard,.gbtnx,.fmore';
   document.addEventListener('pointerdown',function(e){
-    var b=e.target.closest&&e.target.closest(SEL); if(!b||b.disabled) return; if(e.target.closest('.mfigs,.mpart,.mdet')) return;
+    var b=e.target.closest&&e.target.closest(SEL); if(!b||b.disabled) return; if(e.target.closest('.mfigs,.mfig,.mpart,.mdet')||b.querySelector('.mfig')) return;
     if(navigator.vibrate) try{ navigator.vibrate(8); }catch(x){}
     if(RM) return;
     var cs=getComputedStyle(b); if(cs.position==='static') b.style.position='relative'; if(cs.overflow!=='hidden') b.style.overflow='hidden';
