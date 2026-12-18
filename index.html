@@ -523,6 +523,34 @@ body.authmode #top,body.authmode .nav{display:none!important}
 .rv{opacity:0;transform:translateY(16px)}
 .rv.shw{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .ok.saved{animation:okpop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes okpop{50%{transform:scale(1.15)}}
+/* ── หน้าเข้าสู่ระบบ: ธีมเดียวกับริชเมนู ── */
+.gbg{background:linear-gradient(150deg,#10121A 0%,#1B1F2E 38%,#30364F 70%,#6E7592 100%)}
+.gorb.o1{width:380px;height:380px;right:-140px;top:-140px;background:rgba(110,100,85,.38)}
+.gorb.o2{width:420px;height:420px;left:-200px;right:auto;bottom:-160px;background:rgba(150,125,70,.42)}
+.gorb.o3{width:420px;height:420px;left:auto;right:-160px;top:55%;background:rgba(140,150,190,.30)}
+.gkick{color:#E2BF55;letter-spacing:.32em}
+.gh1{font-weight:800;color:#fff}
+.gh1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;animation:none;font-size:1.06em;letter-spacing:-.02em}
+.gsub{color:rgba(255,255,255,.66)}
+.gcard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.12)}
+.gcard::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.08),transparent 60%)}
+.gtabs{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.gtabs button{color:rgba(255,255,255,.7)}
+.gtabs button.on{color:#12141C}
+.gind{background:linear-gradient(160deg,#F7F7F9,#E9EAEE);box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+.gfl input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.gfl input:focus{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.gfl input:focus+label,.gfl input:not(:placeholder-shown)+label{color:#E2BF55}
+.gbtnx{color:#12141C;background:linear-gradient(160deg,#F8F8FA,#E6E7EC);box-shadow:0 14px 30px rgba(0,0,0,.30),inset 0 1px 0 #fff}
+.gbtnx:active{box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.gbtnx::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent)}
+.gline{background:rgba(6,199,85,.14);color:#fff;border:1px solid rgba(6,199,85,.5);box-shadow:none}
+.gfc{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-color:rgba(255,255,255,.14);border-radius:22px}
+.gic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.10);border:0;color:#E2BF55}
+.gfc:first-child{background:linear-gradient(160deg,#F7F7F9,#E9EAEE);border-color:transparent}
+.gfc:first-child b{color:#12141C}.gfc:first-child span{color:#5B6170}
+.gfc:first-child .gic{background:#0E0F14;color:#E2BF55}
+.rip{background:rgba(255,255,255,.35)}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none}.gkick,.gh1,.gsub,.gcard{animation:none;opacity:1;transform:none}.gfc{opacity:1;transform:none}.gbtnx::after{display:none}}
 
 /* ── ธีม glass (body.gl) ── */
@@ -590,6 +618,23 @@ body.gl .tbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255
 body.gl .tbox .mut{color:rgba(255,255,255,.6)!important}body.gl .tnum{color:#E7C65A}
 body.gl #finish{background:linear-gradient(135deg,#F6E7B4,#E7C65A 50%,#C9A227);color:#14161D;border:0;box-shadow:0 8px 20px rgba(212,175,55,.35)}
 body.gl .prb{background:#E7C65A;color:#14161D}
+/* ── ธีมริชเมนู สำหรับหน้า glass (โปรแกรม · ความคืบหน้า) ── */
+html:has(body.gl){background:#10121A}
+body.gl::before{background:linear-gradient(150deg,#10121A 0%,#1B1F2E 38%,#30364F 70%,#6E7592 100%)}
+body.gl::after{background:radial-gradient(460px circle at 0% 100%,rgba(150,125,70,.38),transparent 70%),radial-gradient(380px circle at 100% 0%,rgba(110,100,85,.30),transparent 70%),radial-gradient(420px circle at 100% 65%,rgba(140,150,190,.22),transparent 70%)}
+body.gl h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;-webkit-text-fill-color:#fff}
+body.gl .kick,body.gl .count{color:#E2BF55}
+body.gl .card,body.gl .stats>div,body.gl .tile,body.gl .ex,body.gl .tbl,body.gl .nextrow,body.gl .guide{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.15);box-shadow:0 18px 40px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10)}
+body.gl .ex{border-radius:26px}
+body.gl .chip.on,body.gl .ok.saved,body.gl .num.done,body.gl #finish{background:linear-gradient(160deg,#F8F8FA,#E6E7EC);color:#12141C;border-color:transparent;box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+body.gl .chip.done:not(.on){color:#E2BF55;border-color:rgba(226,191,85,.4)}
+body.gl .in:focus{border-color:rgba(255,255,255,.6);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+body.gl .suggest{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+body.gl .ph.add{background:rgba(255,255,255,.05);border:1.5px dashed rgba(255,255,255,.35)}body.gl .ph.add,body.gl .ph.add span{color:#E2BF55}
+body.gl .nav,body.gl .foot,body.gl .bar{background:rgba(16,18,26,.72)}
+body.gl .nb.on{color:#fff}
+body.gl .prb{background:#F2F2F5;color:#12141C}
+body.gl .rip{background:rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
@@ -2067,12 +2112,12 @@ function loadImg(src,cb){ if(!src) return cb(null); var i=new Image(); i.onload=
 function drawCard(d,ratio,done){
   var W=1080, H=ratio==='story'?1920:1080, sq=ratio!=='story', cv=document.createElement('canvas'); cv.width=W; cv.height=H; var c=cv.getContext('2d');
   var F='Inter, Sarabun, sans-serif';
-  var INK='#0E0F14', TX='#F4F5F8', MU='rgba(255,255,255,0.62)', LN='rgba(255,255,255,0.18)', GOLD='#D4AF37', GOLDL='#E7C65A', GREEN='#3DDC84', PALE='rgba(255,255,255,0.05)', ROW='rgba(255,255,255,0.08)';
+  var INK='#0E0F14', TX='#F4F5F8', MU='rgba(255,255,255,0.62)', LN='rgba(255,255,255,0.18)', GOLD='#F2F2F5', GOLDL='#E2BF55', WH='#F2F2F5', GREEN='#3DDC84', PALE='rgba(255,255,255,0.05)', ROW='rgba(255,255,255,0.08)';
   function t(s,x,y,sz,col,wt,al,ls){ c.font=(wt||500)+' '+sz+'px '+F; c.fillStyle=col||TX; c.textAlign=al||'left'; c.textBaseline='alphabetic'; if(c.letterSpacing!==undefined) c.letterSpacing=(ls||0)+'px'; c.fillText(s,x,y); if(c.letterSpacing!==undefined) c.letterSpacing='0px'; return c.measureText(s).width; }
   function wrap(s,x,y,maxW,sz,col,wt,lh){ c.font=(wt||600)+' '+sz+'px '+F; var words=String(s).split(' '), line='', yy=y; words.forEach(function(w){ var tst=line?line+' '+w:w; if(c.measureText(tst).width>maxW&&line){ t(line,x,yy,sz,col,wt); line=w; yy+=lh; } else line=tst; }); if(line) t(line,x,yy,sz,col,wt); return yy; }
   function card(x,y,w,h,fill){ rr(c,x,y,w,h,40); var g=c.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,'rgba(255,255,255,0.11)'); g.addColorStop(1,fill||'rgba(255,255,255,0.05)'); c.fillStyle=g; c.fill(); rr(c,x,y,w,h,40); c.strokeStyle=LN; c.lineWidth=2; c.stroke(); }
-  function paintBg(){ var g=c.createLinearGradient(0,0,W*0.6,H); g.addColorStop(0,'#0E1016'); g.addColorStop(0.45,'#1C2030'); g.addColorStop(0.8,'#363D58'); g.addColorStop(1,'#4A5473'); c.fillStyle=g; c.fillRect(0,0,W,H);
-    [[W*0.98,H*0.06,W*0.62,'rgba(212,175,55,0.55)'],[W*0.95,H*0.86,W*0.55,'rgba(212,175,55,0.32)'],[0,H*0.5,W*0.6,'rgba(150,160,200,0.22)']].forEach(function(o){ var rg=c.createRadialGradient(o[0],o[1],0,o[0],o[1],o[2]); rg.addColorStop(0,o[3]); rg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H); }); }
+  function paintBg(){ var g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,'#10121A'); g.addColorStop(0.38,'#1B1F2E'); g.addColorStop(0.7,'#30364F'); g.addColorStop(1,'#6E7592'); c.fillStyle=g; c.fillRect(0,0,W,H);
+    [[0,H,W*0.75,'rgba(150,125,70,0.45)'],[W,0,W*0.6,'rgba(110,100,85,0.35)'],[W,H*0.62,W*0.65,'rgba(140,150,190,0.25)']].forEach(function(o){ var rg=c.createRadialGradient(o[0],o[1],0,o[0],o[1],o[2]); rg.addColorStop(0,o[3]); rg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H); }); }
   function ring(cx,cy,r,frac,col){ c.lineWidth=r*0.24; c.lineCap='round'; c.strokeStyle='rgba(255,255,255,0.12)'; c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.stroke(); if(frac>0){ c.strokeStyle=col; c.beginPath(); c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(frac,1)); c.stroke(); } }
   function stat(x,y,w,h,icon,label,val,sub,frac,col){ card(x,y,w,h);
     t(label,x+38,y+66,28,MU,700,'left',2);
@@ -2128,7 +2173,7 @@ function drawCard(d,ratio,done){
       shown.forEach(function(e,k){ var yy=ry+k*(rh+rg);
         rr(c,P+28,yy,rw,rh,26); c.fillStyle=ROW; c.fill();
         var nx=P+56, nmW=rw-60;
-        if(e.pr){ c.font='800 22px '+F; var bw=c.measureText('PR').width+28; rr(c,W-P-28-24-bw,yy+(sq?12:16),bw,38,19); c.fillStyle=GOLDL; c.fill(); t('PR',W-P-28-24-bw/2,yy+(sq?39:43),22,INK,800,'center',1); nmW-=bw+16; }
+        if(e.pr){ c.font='800 22px '+F; var bw=c.measureText('PR').width+28; rr(c,W-P-28-24-bw,yy+(sq?12:16),bw,38,19); c.fillStyle=WH; c.fill(); t('PR',W-P-28-24-bw/2,yy+(sq?39:43),22,INK,800,'center',1); nmW-=bw+16; }
         c.font='700 32px '+F; var nm=e.name; while(c.measureText(nm).width>nmW&&nm.length>4) nm=nm.slice(0,-2); if(nm!==e.name) nm=nm.replace(/\s+$/,'')+'…';
         t(nm,nx,yy+(sq?36:40),sq?29:32,TX,700);
         t(setTxt(e.sets,rw-60),nx,yy+(sq?66:78),sq?26:28,e.pr?GOLDL:MU,e.pr?700:500);
@@ -2171,7 +2216,7 @@ function drawCard(d,ratio,done){
       y+=sh2+gap; var bh=sq?150:480; card(P,y,W-P*2,bh+(sq?60:210),PALE,false);
       t('น้ำหนักที่ยกแต่ละวัน',P+38,y+64,28,TX,700,'left',2);
       var n=d.days.length, bx=P+38, bw=(W-P*2-76-(n-1)*20)/n, base=y+(sq?bh+20:bh+60), mx=Math.max.apply(null,d.days.map(function(z){ return z.vol; }).concat([1])), area=sq?70:bh-120;
-      d.days.forEach(function(z,i){ var x=bx+i*(bw+20), h=z.vol?Math.max(24,z.vol/mx*area):18; rr(c,x,base-h,bw,h,14); c.fillStyle=z.vol?(z.done?GOLDL:'rgba(255,255,255,0.35)'):ROW; c.fill();
+      d.days.forEach(function(z,i){ var x=bx+i*(bw+20), h=z.vol?Math.max(24,z.vol/mx*area):18; rr(c,x,base-h,bw,h,14); c.fillStyle=z.vol?(z.done?WH:'rgba(255,255,255,0.35)'):ROW; c.fill();
         var lab=z.wd?({'จันทร์':'จ','อังคาร':'อ','พุธ':'พ','พฤหัส':'พฤ','ศุกร์':'ศ','เสาร์':'ส','อาทิตย์':'อา'})[z.wd]||('D'+z.n):'D'+z.n; t(lab,x+bw/2,base+(sq?34:44),sq?24:28,MU,600,'center'); });
       if(!sq) t('รวม '+fmtK(d.vol)+' kg · สถิติใหม่ '+d.prs+' ท่า',P+38,y+bh+172,30,TX,600);
       pill(sq?H-150:H-230,'Coach Dream App','');
@@ -2181,7 +2226,7 @@ function drawCard(d,ratio,done){
       if(d.showPhoto){ var ps=d.photos||[], ph2=sq?(d.showNum?330:520):(d.showNum?740:1000);
         [[ps[0],'W'+(ps[0]?ps[0].week:d.from)],[ps[ps.length-1],'W'+(ps.length?ps[ps.length-1].week:d.to)]].forEach(function(o,i){ var x=P+i*(cw+gap); c.save(); rr(c,x,y,cw,ph2,40); c.clip(); c.fillStyle=ROW; c.fillRect(x,y,cw,ph2);
           if(o[0]&&o[0].img){ var im=o[0].img, s=Math.max(cw/im.width,ph2/im.height); c.drawImage(im,x+(cw-im.width*s)/2,y+(ph2-im.height*s)/2,im.width*s,im.height*s); } else t('ยังไม่มีรูป',x+cw/2,y+ph2/2,30,MU,500,'center');
-          c.restore(); rr(c,x+22,y+22,130,54,27); c.fillStyle=i?GOLDL:'rgba(14,15,20,0.72)'; c.fill(); t(o[1],x+87,y+60,26,i?INK:'#fff',700,'center'); });
+          c.restore(); rr(c,x+22,y+22,130,54,27); c.fillStyle=i?WH:'rgba(14,15,20,0.72)'; c.fill(); t(o[1],x+87,y+60,26,i?INK:'#fff',700,'center'); });
         y+=ph2+gap; }
       if(d.showNum){ var sh3=sq?250:300;
         stat(P,y,cw,sh3,'','น้ำหนักตัว',d.dkg===null?'—':((d.dkg>0?'+':'')+d.dkg),'kg',null);
