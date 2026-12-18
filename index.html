@@ -744,6 +744,7 @@ function call(fn, args, ok){
   r[fn].apply(r,[TOKEN].concat(args||[]));
 }
 // โหมดหน้าจอ: tab = มีแถบล่าง, bar = มีแถบหัวพร้อมปุ่มกลับ
+function navOn(tab){ if(!TOKEN) return; document.getElementById('nav').style.display='block'; document.querySelectorAll('.nb').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===tab); }); }
 function mode(tab, barTitle, barSub, onBack, right){
   document.body.classList.remove('sessnav');
   document.body.classList.toggle('gl', GLASS_TABS.indexOf(tab)>=0);
@@ -1582,7 +1583,7 @@ var MUS_INFO={
 };
 var MRANGE='week', MSEL=null, MPART=null, MVIEW='train', MSIDE='F';
 function musclePage(){
-  mode(null,'แผนที่กล้ามเนื้อ',null,function(){ go('home'); });
+  mode(null,'แผนที่กล้ามเนื้อ',null,function(){ go('home'); }); navOn('home');
   if(!TOKEN){ MVIEW='atlas'; renderAtlas(app(),null); return; }
   getStatsCached(function(st){ if(!st){ fail(); return; }
     if(LIB) renderMuscle(st); else google.script.run.withSuccessHandler(function(l){ LIB=l; renderMuscle(st); }).withFailureHandler(fail).getLibrary(TOKEN);
@@ -1750,7 +1751,7 @@ function parseYmd(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); ret
 function monOf(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
 function addD(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
 function calendarPage(){
-  mode(null,'ปฏิทินฝึก',null,function(){ go('home'); });
+  mode(null,'ปฏิทินฝึก',null,function(){ go('home'); }); navOn('home');
   getStatsCached(function(st){ if(!st){ fail(); return; } renderCal(st); },true);
 }
 function calMap(st){
@@ -1880,7 +1881,7 @@ function dayLogSheet(w,d){
 
 // ═════════ เครื่องคำนวณ (ข้อ 8, 9, 12, 13, 14, 15, 18) ═════════
 var TOOL='lift';
-function tools(){ mode(null,'เครื่องคำนวณ',null,function(){ go('home'); }); if(FOODDATA) return renderTools(); nutri(function(n){ FOODDATA=n; renderTools(); },function(){ renderTools(); }); }
+function tools(){ mode(null,'เครื่องคำนวณ',null,function(){ go('home'); }); navOn('home'); if(FOODDATA) return renderTools(); nutri(function(n){ FOODDATA=n; renderTools(); },function(){ renderTools(); }); }
 function renderTools(){
   var a=app();
   var hd=el('div'); hd.appendChild(el('div','kick','CALCULATORS')); hd.appendChild(el('h1',null,'เครื่องคำนวณ')); hd.appendChild(el('div','mut','ตัวเลขเป็นค่าประมาณ ใช้ประกอบแผนจากโค้ช')); a.appendChild(hd);
