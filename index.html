@@ -648,6 +648,8 @@ body.gl .rip{background:rgba(255,255,255,.3)}
 .nav.mini .nb.on::before{inset:7px}
 body.gl .nav{border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(20,22,30,.62);box-shadow:0 14px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
 body.gl .nb.on::before{background:rgba(255,255,255,.12)}
+body.sessnav .foot{left:max(12px,calc(50% - 260px));right:auto;width:min(520px,calc(100% - 24px));bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 12px;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:bottom .42s cubic-bezier(.2,.9,.2,1)}
+body.sessnav #app{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
 #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.nav,.nb{transition:none}}
 </style>
@@ -743,6 +745,7 @@ function call(fn, args, ok){
 }
 // โหมดหน้าจอ: tab = มีแถบล่าง, bar = มีแถบหัวพร้อมปุ่มกลับ
 function mode(tab, barTitle, barSub, onBack, right){
+  document.body.classList.remove('sessnav');
   document.body.classList.toggle('gl', GLASS_TABS.indexOf(tab)>=0);
   document.body.setAttribute('data-tab', (tab==='home'&&!barTitle)?'home':'');
   var top=document.getElementById('top'); top.textContent='';
@@ -833,6 +836,7 @@ var CUR = null;
 function session(week, day){
   CUR=null;
   mode(null,'โปรแกรมวันนี้',null,function(){ go('home'); }); document.body.classList.add('gl');
+  if(TOKEN){ document.getElementById('nav').style.display='block'; document.body.classList.add('sessnav'); document.querySelectorAll('.nb').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')==='session'); }); }
   call('getSession',[week||0,day||0],function(s){ S=s; renderSession(); });
 }
 function renderSession(){
@@ -842,7 +846,7 @@ function renderSession(){
   var t=el('div'); t.style.flex='1'; var h=el('h1',null,S.shortTitle||('Day '+S.day)); h.style.cssText='margin:0;font-size:22px'; t.appendChild(h);
   t.appendChild(el('div','mut','สัปดาห์ '+S.week+(S.weekday?' · วัน'+S.weekday:'')+' · '+S.ex.length+' ท่า')); bar.appendChild(t);
   bar.appendChild(el('div','count',done+' / '+S.ex.length)); top.appendChild(bar);
-  document.getElementById('nav').style.display='none';
+  document.getElementById('nav').style.display=TOKEN?'block':'none';
   document.getElementById('foot').style.display='block';
 
   var a=app();
