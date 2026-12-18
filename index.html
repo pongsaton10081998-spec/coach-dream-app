@@ -805,7 +805,7 @@ function call(fn, args, ok){
   r[fn].apply(r,[TOKEN].concat(args||[]));
 }
 // โหมดหน้าจอ: tab = มีแถบล่าง, bar = มีแถบหัวพร้อมปุ่มกลับ
-function navOn(tab){ if(!TOKEN) return; document.getElementById('nav').style.display='block'; document.querySelectorAll('.nb').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===tab); }); }
+function navOn(tab){ if(!TOKEN) return; document.getElementById('nav').style.display='block'; var bk=document.querySelector('#top .bar>.back'); if(bk) bk.remove(); document.querySelectorAll('.nb').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===tab); }); }
 function mode(tab, barTitle, barSub, onBack, right){
   if(window.kpClose) kpClose();
   document.body.classList.remove('sessnav');
@@ -816,7 +816,7 @@ function mode(tab, barTitle, barSub, onBack, right){
   document.getElementById('foot').style.display='none';
   document.querySelectorAll('.nb').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===tab); });
   if(barTitle!==undefined && barTitle!==null){
-    var bar=el('div','bar'); var b=btn('back',null,onBack); b.setAttribute('aria-label','กลับ'); b.innerHTML=I.back; bar.appendChild(b);
+    var bar=el('div','bar'); if(!(tab&&TOKEN)){ var b=btn('back',null,onBack); b.setAttribute('aria-label','กลับ'); b.innerHTML=I.back; bar.appendChild(b); }
     var t=el('div'); t.style.flex='1'; t.appendChild(el('h1',null,barTitle)); t.firstChild.style.cssText='margin:0;font-size:22px';
     if(barSub) t.appendChild(el('div','mut',barSub)); bar.appendChild(t);
     if(right) bar.appendChild(right);
@@ -905,7 +905,7 @@ function session(week, day){
 function renderSession(){
   var done=S.ex.filter(function(x){ return x.done; }).length;
   var top=document.getElementById('top'); top.textContent='';
-  var bar=el('div','bar'); var b=btn('back',null,function(){ go('home'); }); b.setAttribute('aria-label','กลับ'); b.innerHTML=I.back; bar.appendChild(b);
+  var bar=el('div','bar'); if(!TOKEN){ var b=btn('back',null,function(){ go('home'); }); b.setAttribute('aria-label','กลับ'); b.innerHTML=I.back; bar.appendChild(b); }
   var t=el('div'); t.style.flex='1'; var h=el('h1',null,S.shortTitle||('Day '+S.day)); h.style.cssText='margin:0;font-size:22px'; t.appendChild(h);
   t.appendChild(el('div','mut','สัปดาห์ '+S.week+(S.weekday?' · วัน'+S.weekday:'')+' · '+S.ex.length+' ท่า')); bar.appendChild(t);
   bar.appendChild(el('div','count',done+' / '+S.ex.length)); top.appendChild(bar);
