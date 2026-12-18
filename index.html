@@ -650,6 +650,46 @@ body.gl .nav{border:1px solid rgba(255,255,255,.14);border-radius:999px;backgrou
 body.gl .nb.on::before{background:rgba(255,255,255,.12)}
 body.sessnav .foot{left:max(12px,calc(50% - 260px));right:auto;width:min(520px,calc(100% - 24px));bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 12px;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:bottom .42s cubic-bezier(.2,.9,.2,1)}
 body.sessnav #app{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+/* ── วงล้อเลือกท่า ── */
+.exdrum{position:relative;height:220px;margin:4px 0 14px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.exdrum .dband{position:absolute;left:8px;right:8px;top:83px;height:54px;border-radius:16px;background:linear-gradient(160deg,#F8F8FA,#E6E7EC);box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:none}
+.exdrum .dsc{position:relative;height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.exdrum .dsc::-webkit-scrollbar{display:none}
+.exdrum .dpad{height:83px}
+.exdrum .dit{height:54px;scroll-snap-align:center;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:0 20px;color:#fff;cursor:pointer;will-change:transform,opacity}
+.exdrum .dn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,sans-serif;border:1.5px solid rgba(255,255,255,.35)}
+.exdrum .dit b{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exdrum .dit small{font-size:12.5px;color:rgba(255,255,255,.55);white-space:nowrap}
+.exdrum .dit.sel,.exdrum .dit.sel b{color:#12141C}.exdrum .dit.sel .dn{border-color:#12141C}.exdrum .dit.sel small{color:#5B6170}
+.exdrum .dit.done .dn{background:#3DDC84;border-color:#3DDC84;color:#0E1016}
+.dlbl{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.55);margin:2px 4px 6px}
+.exhold .ex{transition:opacity .2s,transform .2s}.exhold .ex.sw{opacity:0;transform:translateY(10px) scale(.985)}
+body.gl .ex .in.wh{cursor:pointer;caret-color:transparent}
+/* ── วงล้อเลือก kg / ครั้ง ── */
+.whov{position:fixed;inset:0;z-index:40;background:rgba(5,6,10,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.whov.on{opacity:1;pointer-events:auto}
+.whsh{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:520px;margin:0 auto;border-radius:28px 28px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#222636,#14161E);border:1px solid rgba(255,255,255,.12);border-bottom:0;color:#fff;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.2,1);box-shadow:0 -20px 50px rgba(0,0,0,.4)}
+.whsh.on{transform:none}
+.whsh .grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:2px auto 12px}
+.whsh .wht{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.whsh .wht b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whsh .wht a{color:rgba(255,255,255,.6);font-size:13px;white-space:nowrap;text-decoration:underline;cursor:pointer}
+.whsh .whl{margin:6px 0 2px;font-size:13px;color:#E2BF55;min-height:18px}
+.whw{position:relative;display:flex;justify-content:center;gap:4px;margin:8px 0 12px;height:220px;-webkit-mask:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+.whw .whb{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.whc{position:relative;height:220px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;width:84px}
+.whc::-webkit-scrollbar{display:none}
+.whc .whp{height:88px}
+.whc .whi{height:44px;scroll-snap-align:center;display:grid;place-items:center;font:600 26px Inter,sans-serif;color:#fff;will-change:transform,opacity}
+.whc.dec{width:56px}
+.whw .whu{align-self:center;font-size:14px;color:rgba(255,255,255,.6);width:34px}
+.whw .whd{align-self:center;font:700 26px Inter,sans-serif;margin:0 -6px}
+.whq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.whq button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px Inter,Sarabun,sans-serif}
+.wha{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.wha button{height:52px;border-radius:16px;font:700 16px Sarabun,Inter,sans-serif;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff}
+.wha .go{background:linear-gradient(160deg,#F8F8FA,#E6E7EC);color:#12141C;border:0}
+@media(prefers-reduced-motion:reduce){.whsh,.whov,.exhold .ex{transition:none}}
 #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.nav,.nb{transition:none}}
 </style>
@@ -861,15 +901,9 @@ function renderSession(){
   if(!S.ex.length){ a.appendChild(el('div','center','วันนี้ยังไม่มีท่าในโปรแกรม')); return; }
 
   if(CUR===null){ CUR=S.ex.findIndex(function(x){ return !x.done; }); if(CUR<0) CUR=0; }
-  a.appendChild(exCard(S.ex[CUR]));
-  var rest=S.ex.filter(function(x){ return x.i!==CUR; });
-  if(rest.length) a.appendChild(el('div','mut','ท่าอื่นวันนี้'));
-  rest.forEach(function(x){
-    var r=btn('nextrow',null,function(){ CUR=x.i; renderSession(); window.scrollTo(0,0); });
-    r.appendChild(el('div','num'+(x.done?' done':''),x.done?'✓':String(x.i+1)));
-    var m=el('div'); m.style.flex='1'; m.appendChild(el('div',null,x.shown)).style.cssText='font-size:15px;font-weight:700';
-    m.appendChild(el('div','mut',x.sets+' × '+x.reps+' · พัก '+x.rest)); r.appendChild(m); r.appendChild(svgEl(I.chev)); a.appendChild(r);
-  });
+  var hold=el('div','exhold');
+  a.appendChild(exDrum(function(k){ CUR=k; var old=hold.firstChild; if(old) old.classList.add('sw'); setTimeout(function(){ hold.textContent=''; var c=exCard(S.ex[CUR]); c.classList.add('sw'); hold.appendChild(c); requestAnimationFrame(function(){ c.classList.remove('sw'); }); },150); }));
+  hold.appendChild(exCard(S.ex[CUR])); a.appendChild(hold);
   if(S.guide){ var g=el('details','guide'); var sm=el('summary',null,'คำแนะนำการฝึกสัปดาห์นี้'); sm.style.cssText='font-weight:700;color:#7A5C0C'; g.appendChild(sm); g.appendChild(el('div','coachtip',S.guide)); a.appendChild(g); }
 }
 // ── ปัดซ้าย/ขวาเปลี่ยนวัน (ต่อเนื่องข้ามสัปดาห์) ──
@@ -885,7 +919,7 @@ function swGo(dir,w,d){ var a=document.getElementById('app'); SWDIR=dir; a.class
 function swipeInit(a){ if(SWBOUND) return; SWBOUND=true;
   var x0=0,y0=0,dx=0,on=false,lock=0;
   a.addEventListener('touchstart',function(e){ if(!S||!document.body.classList.contains('gl')||document.getElementById('foot').style.display==='none') return;
-    var t=e.target; if(t.closest('input,textarea,select,.chips,.chart,.sheet')) return;
+    var t=e.target; if(t.closest('input,textarea,select,.chips,.chart,.sheet,.exdrum')) return;
     x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; on=true; lock=0; a.style.transition='none'; },{passive:true});
   a.addEventListener('touchmove',function(e){ if(!on) return; var X=e.touches[0].clientX-x0, Y=e.touches[0].clientY-y0;
     if(!lock){ if(Math.abs(X)>12||Math.abs(Y)>12) lock=Math.abs(X)>Math.abs(Y)*1.3?1:2; }
@@ -895,6 +929,65 @@ function swipeInit(a){ if(SWBOUND) return; SWBOUND=true;
     var dir=dx<0?1:-1, tg=swTarget(dir);
     if(Math.abs(dx)>70&&tg){ swGo(dir,tg[0],tg[1]); }
     else { a.style.transition='transform .3s cubic-bezier(.3,1.4,.5,1),opacity .3s'; a.style.transform=''; a.style.opacity=''; if(Math.abs(dx)>70&&!tg) toast(dir>0?'วันสุดท้ายของโปรแกรมแล้ว':'วันแรกของโปรแกรมแล้ว'); } },{passive:true});
+}
+// ── วงล้อเลือกท่า ──
+var DRUM=null;
+function exDrum(onPick){
+  var wrap=el('div'), lb=el('div','dlbl'); lb.appendChild(el('span',null,'เลื่อนขึ้น–ลงเพื่อเลือกท่า')); var pos=el('span'); lb.appendChild(pos); wrap.appendChild(lb);
+  var d=el('div','exdrum'); d.appendChild(el('div','dband')); var sc=el('div','dsc'); d.appendChild(sc); wrap.appendChild(d);
+  sc.appendChild(el('div','dpad'));
+  var its=S.ex.map(function(x,i){ var it=el('div','dit'); it.appendChild(el('span','dn',x.done?'✓':String(i+1))); it.appendChild(el('b',null,x.shown)); it.appendChild(el('small',null,x.sets+'×'+String(x.reps).replace(/\s/g,'')));
+    it.onclick=function(){ sc.scrollTo({top:i*54,behavior:'smooth'}); }; sc.appendChild(it); return it; });
+  sc.appendChild(el('div','dpad'));
+  function paint(){ var t=sc.scrollTop; its.forEach(function(e,i){ var k=(i*54-t)/54, a=Math.min(Math.abs(k),3);
+    e.style.transform='perspective(400px) rotateX('+(-k*16)+'deg) scale('+(1-a*0.06)+')'; e.style.opacity=String(1-a*0.3); e.classList.toggle('sel',a<0.5); }); }
+  function setPos(i){ pos.textContent='ท่า '+(i+1)+' จาก '+S.ex.length; }
+  var tmr, last=CUR; sc.addEventListener('scroll',function(){ paint(); clearTimeout(tmr); tmr=setTimeout(function(){ var i=Math.max(0,Math.min(S.ex.length-1,Math.round(sc.scrollTop/54))); if(i!==last){ last=i; setPos(i); if(navigator.vibrate) try{ navigator.vibrate(6); }catch(e){} onPick(i); } },90); },{passive:true});
+  requestAnimationFrame(function(){ sc.scrollTop=CUR*54; paint(); }); setPos(CUR);
+  DRUM={refresh:function(){ its.forEach(function(e,i){ var x=S.ex[i]; e.classList.toggle('done',!!x.done); e.querySelector('.dn').textContent=x.done?'✓':String(i+1); }); }};
+  DRUM.refresh(); return wrap;
+}
+// ── วงล้อเลือก kg / ครั้ง ──
+var WH=null;
+function whInit(){ if(WH) return WH;
+  var ov=el('div','whov'), sh=el('div','whsh'); sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true');
+  sh.innerHTML='<div class="grab"></div><div class="wht"><b></b><a>พิมพ์เอง</a></div><div class="whl"></div>'+
+    '<div class="whw"><div class="whb"></div><div class="whc" data-k="kg"></div><div class="whd">.</div><div class="whc dec" data-k="dec"></div><div class="whu">kg</div><div style="width:14px"></div><div class="whc" data-k="rep"></div><div class="whu">ครั้ง</div></div>'+
+    '<div class="whq"><button data-d="-2.5">−2.5</button><button data-d="2.5">+2.5</button><button data-d="5">+5</button><button data-same>เท่าครั้งก่อน</button></div>'+
+    '<div class="wha"><button type="button" data-x>ยกเลิก</button><button type="button" class="go" data-save>บันทึกเซ็ตนี้ ✓</button></div>';
+  document.body.appendChild(ov); document.body.appendChild(sh);
+  var KG=[],DEC=[0,5],REP=[]; for(var k=0;k<=300;k++) KG.push(k); for(var r=0;r<=60;r++) REP.push(r);
+  function col(key,vals){ var c=sh.querySelector('[data-k="'+key+'"]'); c.innerHTML='<div class="whp"></div>'+vals.map(function(v){ return '<div class="whi">'+v+'</div>'; }).join('')+'<div class="whp"></div>'; c._v=vals; c._it=[].slice.call(c.querySelectorAll('.whi'));
+    var lastI=-1; c.addEventListener('scroll',function(){ paint(c); var i=idx(c); if(i!==lastI){ lastI=i; if(navigator.vibrate) try{ navigator.vibrate(3); }catch(e){} } },{passive:true}); return c; }
+  function idx(c){ return Math.max(0,Math.min(c._v.length-1,Math.round(c.scrollTop/44))); }
+  function paint(c){ var t=c.scrollTop; c._it.forEach(function(e,i){ var d=(i*44-t)/44, a=Math.min(Math.abs(d),3); e.style.transform='perspective(300px) rotateX('+(-d*18)+'deg) scale('+(1-a*0.08)+')'; e.style.opacity=String(1-a*0.28); }); }
+  function setI(c,i,sm){ c.scrollTo({top:i*44,behavior:sm?'smooth':'auto'}); paint(c); }
+  var ck=col('kg',KG), cd=col('dec',DEC), cr=col('rep',REP);
+  WH={ov:ov,sh:sh,
+    setKg:function(v,sm){ v=Math.max(0,Math.min(300.5,Math.round((+v||0)*2)/2)); setI(ck,Math.floor(v),sm); setI(cd,(v%1)?1:0,sm); },
+    setRep:function(v,sm){ setI(cr,Math.max(0,Math.min(60,Math.round(+v||0))),sm); },
+    kg:function(){ return KG[idx(ck)]+(DEC[idx(cd)]?0.5:0); }, rep:function(){ return REP[idx(cr)]; },
+    close:function(){ ov.classList.remove('on'); sh.classList.remove('on'); document.body.style.overflow=''; }};
+  ov.onclick=WH.close; sh.querySelector('[data-x]').onclick=WH.close;
+  sh.querySelectorAll('[data-d]').forEach(function(b){ b.onclick=function(){ WH.setKg(WH.kg()+(+b.getAttribute('data-d')),true); }; });
+  var y0=null; sh.addEventListener('touchstart',function(e){ y0=e.target.closest('.whc')?null:e.touches[0].clientY; },{passive:true});
+  sh.addEventListener('touchend',function(e){ if(y0!==null&&e.changedTouches[0].clientY-y0>80) WH.close(); y0=null; },{passive:true});
+  return WH;
+}
+function repTarget(x){ var m=String(x.reps||'').match(/(\d+)\s*$/); return m?+m[1]:10; }
+function openSetWheel(x,r,kg,rp,ok){
+  var w=whInit(), sh=w.sh, prevRow=x.rows.filter(function(z){ return z.set===r.set-1; })[0], sg=suggestKg(x);
+  var pm=String(r.prev||'').match(/([\d.]+)\s*kg?\s*[×x]\s*(\d+)/i)||String(r.prev||'').match(/([\d.]+)\s*[×x]\s*(\d+)/);
+  var k0=kg.value!==''?kg.value:(prevRow&&prevRow.kg!==''?prevRow.kg:(sg&&sg.kg?sg.kg:(pm?pm[1]:(x.best?x.best.kg:0))));
+  var r0=rp.value!==''?rp.value:(prevRow&&prevRow.reps!==''?prevRow.reps:(pm?pm[2]:repTarget(x)));
+  sh.querySelector('.wht b').textContent='เซ็ต '+r.set+' · '+x.shown;
+  sh.querySelector('.whl').textContent=r.prev?('สัปดาห์ก่อน '+r.prev):(sg&&sg.kg?('แนะนำวันนี้ '+sg.kg+' kg'):'');
+  var same=sh.querySelector('[data-same]'); same.style.display=pm?'':'none'; same.onclick=function(){ if(pm){ w.setKg(pm[1],true); w.setRep(pm[2],true); } };
+  sh.querySelector('.wht a').onclick=function(){ w.close(); kg.readOnly=false; rp.readOnly=false; kg.focus(); };
+  sh.querySelector('[data-save]').onclick=function(){ var kv=w.kg(), rv=w.rep(); if(!rv){ toast('เลือกจำนวนครั้งก่อน'); return; }
+    kg.value=String(kv); rp.value=String(rv); w.close(); saveSet(x,r,kg,rp,ok,true); };
+  w.ov.classList.add('on'); sh.classList.add('on'); document.body.style.overflow='hidden';
+  requestAnimationFrame(function(){ w.setKg(k0,false); w.setRep(r0,false); });
 }
 function exCard(x){
   var c=el('div','ex'), top=el('div','row'); top.style.alignItems='flex-start';
@@ -917,6 +1010,7 @@ function exCard(x){
     var kg=el('input','in'); kg.inputMode='decimal'; kg.value=r.kg; kg.placeholder=(sg&&sg.kg)?String(sg.kg):'kg'; kg.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' น้ำหนัก');
     var rp=el('input','in'); rp.inputMode='numeric'; rp.value=r.reps; rp.placeholder='—'; rp.setAttribute('aria-label',x.shown+' เซ็ต '+r.set+' จำนวนครั้ง');
     var ok=btn('ok'+(r.reps!==''?' saved':''),null,function(){ saveSet(x,r,kg,rp,ok,true); }); ok.setAttribute('aria-label','บันทึกเซ็ต '+r.set); ok.innerHTML=I.check;
+    kg.readOnly=true; rp.readOnly=true; kg.classList.add('wh'); rp.classList.add('wh'); kg.onclick=rp.onclick=function(){ if(kg.readOnly) openSetWheel(x,r,kg,rp,ok); };
     kg.onchange=rp.onchange=function(){ if(rp.value!=='') saveSet(x,r,kg,rp,ok,false); else if(r.reps!==''||r.kg!=='') clearSet(x,r,kg,rp,ok); };
     if(isPR(x,r.kg,r.reps)) sn.appendChild(el('span','prb','PR'));
     g.appendChild(sn); g.appendChild(kg); g.appendChild(rp); g.appendChild(ok);
@@ -933,6 +1027,7 @@ function saveSet(x,r,kg,rp,ok,startRest){
     if(isPR(x,r.kg,r.reps)){ toast('🏆 สถิติใหม่! '+x.shown+' '+r.kg+' kg × '+r.reps); var sn=ok.parentNode.querySelector('.sn'); if(sn&&!sn.querySelector('.prb')) sn.appendChild(el('span','prb','PR')); }
     var all=x.rows.filter(function(z){ return z.set<=x.minSets; }).every(function(z){ return z.reps!==''; });
     if(all && !x.done){ x.done=true; toast('ครบ '+x.shown+' แล้ว'); }
+    if(DRUM) DRUM.refresh(); var cn=document.querySelector('#top .count'); if(cn) cn.textContent=S.ex.filter(function(z){ return z.done; }).length+' / '+S.ex.length;
     if(startRest){ unlockAudio(); rest(x.restSec); }
   }).withFailureHandler(function(e){ ok.classList.remove('busy'); fail(e); }).saveSet(TOKEN,S.week,S.day,x.i,r.set,kg.value,rp.value);
 }
@@ -943,7 +1038,7 @@ function clearSet(x,r,kg,rp,ok){
     ok.classList.remove('busy'); ok.classList.remove('saved'); r.kg=''; r.reps=''; kg.value='';
     var sn=ok.parentNode.querySelector('.prb'); if(sn) sn.remove();
     x.done=x.rows.filter(function(z){ return z.set<=x.minSets; }).every(function(z){ return z.reps!==''; });
-    toast('ลบเซ็ต '+r.set+' แล้ว');
+    if(DRUM) DRUM.refresh(); toast('ลบเซ็ต '+r.set+' แล้ว');
   }).withFailureHandler(function(e){ ok.classList.remove('busy'); fail(e); }).saveSet(TOKEN,S.week,S.day,x.i,r.set,'','');
 }
 function rest(sec){
