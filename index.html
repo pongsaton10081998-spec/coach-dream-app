@@ -713,6 +713,42 @@ body.kpopen .sheet{margin-bottom:322px;max-height:calc(100vh - 340px);overflow:a
 @media(prefers-reduced-motion:reduce){.kp{transition:none}.kp .kval i{animation:none}}
 #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.nav,.nb{transition:none}}
+/* หน้าเมนูหลัก PT: การ์ดตารางนัด + การ์ดเข้าแอป */
+body.pth{background:radial-gradient(460px circle at 0% 100%,rgba(150,125,70,.45),transparent 70%),radial-gradient(380px circle at 100% 0%,rgba(110,100,85,.3),transparent 70%),linear-gradient(150deg,#10121A 0%,#1B1F2E 38%,#30364F 70%,#6E7592 100%) fixed;color:#fff}
+html:has(body.pth){background:#10121A}
+body.pth #top,body.pth .nav{display:none!important}
+.pth #app{padding-top:max(34px,env(safe-area-inset-top))}
+.pth .pk{font-size:11px;letter-spacing:.32em;color:#E2BF55;font-weight:700}
+.pth h1.ph1{font-size:30px;margin:8px 0 2px;color:#fff}
+.pth .psub{color:rgba(255,255,255,.65);font-size:14px}
+.pth .pbadge{display:inline-flex;gap:6px;align-items:center;margin-top:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.85)}
+.pth .pbadge b{color:#E2BF55}
+.pth .pcard{margin-top:16px;border-radius:24px;padding:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.pth .phd{display:flex;gap:14px;align-items:center}
+.pth .pic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.pth .pic.app{background:linear-gradient(160deg,#1c2030,#0c0e14);border:1px solid rgba(255,255,255,.15);font-weight:900;font-size:17px;line-height:1;text-align:center}
+.pth .pic.app small{display:block;font-size:6px;color:#E2BF55;letter-spacing:.15em;margin-top:2px}
+.pth .pic.cal{background:rgba(226,191,85,.14);border:1px solid rgba(226,191,85,.35)}
+.pth .pic.cal svg{width:26px;height:26px}
+.pth .pt{font-size:18px;font-weight:800}.pth .pd{font-size:13px;color:rgba(255,255,255,.62);margin-top:2px}
+.pth .pchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.pth .pchips span{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+.pth .pbtn{margin-top:16px;width:100%;display:flex;justify-content:center;align-items:center;height:52px;border-radius:16px;font-weight:800;font-size:16px;color:#12141C;background:linear-gradient(160deg,#F8F8FA,#E6E7EC);box-shadow:0 10px 24px rgba(0,0,0,.25);border:0;font-family:inherit}
+.pth .pbtn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.pth .pnext{margin-top:14px;border-radius:16px;padding:14px;background:rgba(255,255,255,.95);color:#12141C;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pth .pnext .l{font-size:11.5px;color:#8a6d1c;font-weight:700;letter-spacing:.08em}.pth .pnext .v{font-size:19px;font-weight:800;margin-top:2px}.pth .pnext .w{font-size:12.5px;color:#666b7a}
+.pth .pnext .tm{font-size:24px;font-weight:900;white-space:nowrap}
+.pth .pnone{margin-top:14px;border-radius:16px;padding:14px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);font-size:14px}
+.pth .pwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.pth .pwk div{text-align:center;border-radius:12px;padding:7px 0;font-size:11px;color:rgba(255,255,255,.55);background:rgba(255,255,255,.04);border:1px solid transparent}
+.pth .pwk div b{display:block;font-size:15px;color:#fff;margin-top:2px}
+.pth .pwk div.td{border-color:rgba(255,255,255,.3)}
+.pth .pwk div.on{background:rgba(226,191,85,.16);color:#E2BF55;border-color:rgba(226,191,85,.4)}.pth .pwk div.on i{display:block;width:5px;height:5px;border-radius:50%;background:#E2BF55;margin:3px auto 0}
+.pth .pwk div.off{opacity:.45}
+.pth .prow{display:flex;gap:10px;margin-top:16px}.pth .prow button{flex:1;padding:13px 0;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13.5px;color:rgba(255,255,255,.8);font-family:inherit}
+.pth .pload{margin-top:14px;height:84px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:pshim 1.2s linear infinite}
+@keyframes pshim{to{background-position:-200% 0}}
+.hmenu{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;margin-bottom:12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:13.5px;font-weight:700;font-family:inherit}
+.hmenu svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -808,6 +844,7 @@ function call(fn, args, ok){
 function navOn(tab){ if(!TOKEN) return; document.getElementById('nav').style.display='block'; var bk=document.querySelector('#top .bar>.back'); if(bk) bk.remove(); document.querySelectorAll('.nb').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===tab); }); }
 function mode(tab, barTitle, barSub, onBack, right){
   if(window.kpClose) kpClose();
+  document.body.classList.remove('pth');
   document.body.classList.remove('sessnav');
   document.body.classList.toggle('gl', GLASS_TABS.indexOf(tab)>=0);
   document.body.setAttribute('data-tab', (tab==='home'&&!barTitle)?'home':'');
@@ -834,7 +871,7 @@ function home(){
   call('getHome',[],function(h){
     var a=app();
     var hd=el('div','row'); hd.style.alignItems='flex-start';
-    var l=el('div'); l.appendChild(el('div','kick','COACH DREAM PROJECT')); l.appendChild(el('h1',null,'สวัสดีครับ คุณ'+h.name));
+    var l=el('div'); if(ptHubOK()){ var hm=btn('hmenu',null,ptHub); hm.innerHTML=GRID_SVG+'เมนูหลัก'; hm.setAttribute('aria-label','กลับเมนูหลัก'); l.appendChild(hm); } l.appendChild(el('div','kick','COACH DREAM PROJECT')); l.appendChild(el('h1',null,'สวัสดีครับ คุณ'+h.name));
     l.appendChild(el('div','pill',(h.kind==='pt'?'PT 1:1':'ออนไลน์')+' · สัปดาห์ '+h.week+' / '+h.totalWeeks)); hd.appendChild(l);
     var av=btn('avatar',String(h.name).charAt(0).toUpperCase(),function(){ go('progress'); }); av.setAttribute('aria-label','ความคืบหน้า'); hd.appendChild(av);
     a.appendChild(hd);
@@ -2481,7 +2518,7 @@ function route(){
   var on=ME&&ME.modules.online;
   var pt=ME&&ME.modules.pt;
   if(on&&on.active){ TOKEN=on.token; store('cd_token',TOKEN); go(START||'home'); }
-  else if(pt&&pt.active&&pt.token){ TOKEN=pt.token; store('cd_token',TOKEN); go(START||'home'); }
+  else if(pt&&pt.active&&pt.token){ TOKEN=pt.token; store('cd_token',TOKEN); if(!START&&ptHubOK()) ptHub(); else go(START||'home'); }
   else hub();
 }
 function hubCards(box,full){
@@ -2516,6 +2553,7 @@ function codeForm(box){
   box.appendChild(b); box.appendChild(el('div','mut','ยังไม่มีรหัส? ทักโค้ชใน LINE หรือกดสมัครเทรนออนไลน์ด้านบน'));
 }
 function hub(){
+  if(ptHubOK()) return ptHub();
   document.body.classList.remove('authmode'); mode(null); var a=app(), m=(ME&&ME.modules)||{};
   var hd=el('div'); hd.appendChild(el('div','kick',m.pt?'PT 1:1 · '+m.pt.code:'COACH DREAM')); hd.appendChild(el('h1',null,'สวัสดี คุณ'+((ME&&ME.name)||''))); a.appendChild(hd);
   var on=m.online;
@@ -2535,9 +2573,59 @@ function hub(){
   }
   hubCards(a,true);
 }
+// ── เมนูหลัก PT: ตารางนัดของฉัน + เข้าแอป ──
+var GRID_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+function ptHubOK(){ var m=ME&&ME.modules; return !!(TOKEN&&m&&m.pt&&m.pt.active&&m.sched&&m.sched.url); }
+function schedOpen(){ var u=ME.modules.sched.url; location.href=u+(u.indexOf('from=')<0?(u.indexOf('?')<0?'?':'&')+'from=cd':''); }
+function schedFetch(ok,bad){
+  var u; try{ u=new URL(ME.modules.sched.url); }catch(e){ return bad(); }
+  var t=u.searchParams.get('t'), api=u.searchParams.get('api'); if(!t||!api) return bad();
+  var ck='cd_schedc_'+t; try{ var c=JSON.parse(sessionStorage.getItem(ck)||'null'); if(c) ok(c,true); }catch(e){}
+  var ctl=window.AbortController?new AbortController():null; var tm=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
+  fetch(api+(api.indexOf('?')<0?'?':'&')+'api=1',{method:'POST',body:JSON.stringify({fn:'getAppt',args:[t]}),signal:ctl?ctl.signal:undefined})
+    .then(function(r){ return r.json(); }).then(function(j){ clearTimeout(tm); if(!j||!j.ok) return bad(); try{ sessionStorage.setItem(ck,JSON.stringify(j.data)); }catch(e){} ok(j.data,false); })
+    .catch(function(){ clearTimeout(tm); bad(); });
+}
+function ptHub(){
+  window.scrollTo(0,0); mode(null); document.body.classList.add('pth');
+  var a=app(), m=ME.modules;
+  a.appendChild(el('div','pk','COACH DREAM PROJECT'));
+  a.appendChild(el('h1','ph1','สวัสดี คุณ'+(ME.name||'')));
+  a.appendChild(el('div','psub','เลือกสิ่งที่ต้องการได้เลย'));
+  var bd=el('div','pbadge'); bd.appendChild(document.createTextNode('PT 1:1 · ')); bd.appendChild(el('b',null,m.pt.code||'')); bd.appendChild(document.createTextNode(ME.line?' · ผูก LINE แล้ว':'')); a.appendChild(bd);
+  // การ์ดตารางนัด
+  var sc=el('div','pcard'), h=el('div','phd'), ic=el('div','pic cal'); ic.innerHTML=I.cal.replace(/stroke="#B8901A"/g,'stroke="#E2BF55"'); h.appendChild(ic);
+  var ht=el('div'); ht.appendChild(el('div','pt','ตารางนัดของฉัน')); var sub=el('div','pd','นัดเทรนกับโค้ชสัปดาห์นี้'); ht.appendChild(sub); h.appendChild(ht); sc.appendChild(h);
+  var body=el('div'); body.appendChild(el('div','pload')); sc.appendChild(body);
+  sc.appendChild(btn('pbtn o','ดูตารางนัดทั้งหมด →',schedOpen)); a.appendChild(sc);
+  schedFetch(function(d){
+    body.textContent='';
+    if(!d||!d.mine||!d.days){ body.appendChild(el('div','pnone','กดดูตารางนัดด้านล่างได้เลยครับ')); return; }
+    if(d.days.length) sub.textContent='สัปดาห์ '+d.days[0].dm+' – '+d.days[d.days.length-1].dm+(d.confirmed?' · โค้ชยืนยันแล้ว':' · รอโค้ชยืนยัน');
+    var nx=null; d.mine.forEach(function(x){ if(!nx&&!x.past&&!x.leave) nx=x; });
+    if(nx){ var n=el('div','pnext'), l=el('div'); l.appendChild(el('div','l',nx.pending?'นัดถัดไป · รอโค้ชอนุมัติเลื่อน':'นัดถัดไป'));
+      var day=null; d.days.forEach(function(z){ if(z.ymd===nx.ymd) day=z; });
+      l.appendChild(el('div','v',day?(day.name||day.dow)+' '+day.dm:String(nx.label||'').split(' · ')[0]));
+      var di=-1, ti=-1; d.days.forEach(function(z,i){ if(z.ymd===nx.ymd) di=i; if(z.today) ti=i; });
+      var w=(di>=0&&ti>=0)?(di===ti?'วันนี้':di-ti===1?'พรุ่งนี้':'อีก '+(di-ti)+' วัน'):'';
+      if(nx.with&&nx.with.length) w+=(w?' · ':'')+'เทรนคู่กับ '+nx.with.join(', ');
+      if(w) l.appendChild(el('div','w',w)); n.appendChild(l); n.appendChild(el('div','tm',String(nx.time||'').split(/\s*[–-]\s*/)[0])); body.appendChild(n); }
+    else body.appendChild(el('div','pnone',d.mine.length?'นัดสัปดาห์นี้ครบแล้ว เจอกันสัปดาห์หน้าครับ':'สัปดาห์นี้ยังไม่มีนัด โค้ชอัปเดตตารางทุกวันอาทิตย์'));
+    var g=el('div','pwk'), has={}, past={}; d.mine.forEach(function(x){ if(!x.leave){ has[x.ymd]=1; } });
+    d.days.forEach(function(z){ var c=el('div',(has[z.ymd]?'on':'')+(z.today?' td':'')); c.appendChild(document.createTextNode(z.dow||'')); c.appendChild(el('b',null,String(z.dm||'').split(' ')[0])); if(has[z.ymd]) c.appendChild(el('i')); g.appendChild(c); });
+    body.appendChild(g);
+  },function(){ body.textContent=''; body.appendChild(el('div','pnone','โหลดนัดล่าสุดไม่ได้ กดดูตารางนัดทั้งหมดได้เลยครับ')); });
+  // การ์ดเข้าแอป
+  var ac=el('div','pcard'), ah=el('div','phd'), ai=el('div','pic app'); ai.innerHTML='CD<small>TRAINING</small>'; ah.appendChild(ai);
+  var at=el('div'); at.appendChild(el('div','pt','Coach Dream App')); at.appendChild(el('div','pd','โปรแกรมฝึก แผนอาหาร และความคืบหน้า')); ah.appendChild(at); ac.appendChild(ah);
+  var ch=el('div','pchips'); ['โปรแกรมวันนี้','บันทึกอาหาร','ความคืบหน้า'].forEach(function(s){ ch.appendChild(el('span',null,s)); }); ac.appendChild(ch);
+  ac.appendChild(btn('pbtn','เข้าแอป →',function(){ go('home'); })); a.appendChild(ac);
+  var r=el('div','prow'); r.appendChild(btn('',null,accountPage)).textContent='บัญชีของฉัน';
+  r.appendChild(btn('',null,function(){ if(confirm('ออกจากระบบ?')) logout(); })).textContent='ออกจากระบบ'; a.appendChild(r);
+}
 function accountPage(){
   document.body.classList.remove('authmode');
-  mode(null,'บัญชีของฉัน',null,function(){ ME&&ME.modules.online&&ME.modules.online.active?go('home'):hub(); }); var a=app();
+  mode(null,'บัญชีของฉัน',null,function(){ ptHubOK()?ptHub():ME&&ME.modules.online&&ME.modules.online.active?go('home'):hub(); }); var a=app();
   var c=el('div','card'); c.appendChild(el('b',null,'คุณ'+(ME.name||''))); c.appendChild(el('div','mut',(ME.phone?'เบอร์ '+ME.phone:'ยังไม่ได้ตั้งเบอร์โทร')+' · '+(ME.line?'ผูก LINE แล้ว':'ยังไม่ได้ผูก LINE'))); a.appendChild(c);
   if(!ME.line&&AUTHCFG&&AUTHCFG.line){ var lb=btn('aline',null,function(){ try{ localStorage.setItem('cd_llinkme','1'); }catch(e){} lineStart(); }); lb.innerHTML=LOGO_LINE+'<span>ผูกบัญชี LINE</span>'; a.appendChild(lb); }
   var pc=el('div','card'); pc.appendChild(el('b',null,ME.hasPass?'เปลี่ยนรหัสผ่าน':(ME.phone?'ตั้งรหัสผ่าน':'ตั้งเบอร์โทร + รหัสผ่าน')));
