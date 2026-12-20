@@ -776,6 +776,11 @@ function store(k, v){ try{ if(v) localStorage.setItem(k, v); return v || localSt
 var API_URL = store('cd_api', Q.get('api')) || API_DEFAULT;
 var TOKEN = store('cd_token', /^[a-f0-9]{32}$/.test(Q.get('t')||'') ? Q.get('t') : '');
 var START = (Q.get('v')||'').replace(/[^a-z]/g,'');
+// รีเฟรชแล้วอยู่หน้าเดิม: จำหน้าล่าสุดไว้ในแท็บนี้ (เปิดใหม่จากริชเมนูเริ่มที่หน้าหลักตามปกติ)
+var LASTV=null; try{ LASTV=JSON.parse(sessionStorage.getItem('cd_last')||'null'); }catch(e){}
+if(LASTV&&LASTV.v&&!Q.get('code')) START=String(LASTV.v).replace(/[^a-z]/g,'');
+function saveLast(v,a,b){ try{ sessionStorage.setItem('cd_last',JSON.stringify({v:v,a:a||0,b:b||0})); }catch(e){} }
+function goStart(){ if(START==='hub'&&typeof ptHubOK==='function'&&ptHubOK()) return ptHub(); var v=START==='hub'?'home':(START||'home'); if(LASTV&&LASTV.v===v) go(v,LASTV.a,LASTV.b); else go(v); }
 if (Q.get('t') || Q.get('api')) { try { history.replaceState(null, '', location.pathname + (START ? '?v=' + START : '')); } catch(e){} }
 
 // จำลอง google.script.run ให้คุยกับ Apps Script ผ่าน fetch (โค้ดหน้าแอปเดิมใช้ต่อได้ทั้งหมด)
@@ -867,6 +872,7 @@ function go(v,a,b){ stopTimer(); if(v==='session') return session(a,b); if(v==='
 
 // ── หน้าหลัก ──
 function home(){
+  saveLast('home');
   mode('home');
   call('getHome',[],function(h){
     var a=app();
@@ -940,6 +946,7 @@ function session(week, day){
   call('getSession',[week||0,day||0],function(s){ S=s; renderSession(); });
 }
 function renderSession(){
+  saveLast('session',S.week,S.day);
   var done=S.ex.filter(function(x){ return x.done; }).length;
   var top=document.getElementById('top'); top.textContent='';
   var bar=el('div','bar'); if(!TOKEN){ var b=btn('back',null,function(){ go('home'); }); b.setAttribute('aria-label','กลับ'); b.innerHTML=I.back; bar.appendChild(b); }
@@ -1205,6 +1212,7 @@ function renderSessionBack(){ mode(null,''); renderSession(); }
 
 // ── คลังท่า ──
 function library(){
+  saveLast('library');
   mode('library');
   call('getLibrary',[],function(l){ LIB=l; renderLibrary('ทั้งหมด',''); });
 }
@@ -1241,6 +1249,7 @@ function renderLibrary(cat,q){
 var PSEL=0;
 var GLASS_TABS=['progress']; // หน้าที่ใช้ธีม glass
 function progress(){
+  saveLast('progress');
   mode('progress');
   call('getProgress',[],function(p){ renderProgress(p); });
 }
@@ -1347,6 +1356,7 @@ var FOODS=[
 function nutri(ok,err){ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(err||function(e){ app().appendChild(el('div','center',(e&&e.message)||'โหลดไม่สำเร็จ')); });
   if(TOKEN) r.getNutrition(TOKEN); else r.ptNutrition(SESS); }
 function food(){
+  saveLast('food');
   if(TOKEN) mode('food'); else mode(null,'อาหาร',null,function(){ go('home'); });
   nutri(function(n){ FOODDATA=n; renderFood(FTAB||1); });
 }
@@ -1579,6 +1589,7 @@ function foodEnergy(a){
 // ── เช็กอินรายสัปดาห์ (ช่องเดียวกับฟอร์ม Check-in เดิม) ──
 function numField(label, ph, mode){ var l=el('label','lbl',label), f=el('input','field'); f.inputMode=mode||'decimal'; f.placeholder=ph||''; l.appendChild(f); return {l:l,f:f}; }
 function checkin(){
+  saveLast('checkin');
   mode(null,'เช็กอินรายสัปดาห์',null,function(){ go('home'); });
   call('getHome', [], function(h){
     var a=app(), vals={sleep:0,tired:0,sore:0,hungry:0}, mf={};
@@ -1737,6 +1748,7 @@ var MUS_INFO={
 };
 var MRANGE='week', MSEL=null, MPART=null, MVIEW='train', MSIDE='F';
 function musclePage(){
+  saveLast('muscle');
   mode(null,'แผนที่กล้ามเนื้อ',null,function(){ go('home'); }); navOn('home');
   if(!TOKEN){ MVIEW='atlas'; renderAtlas(app(),null); return; }
   getStatsCached(function(st){ if(!st){ fail(); return; }
@@ -1905,6 +1917,7 @@ function parseYmd(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); ret
 function monOf(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
 function addD(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
 function calendarPage(){
+  saveLast('cal');
   mode(null,'ปฏิทินฝึก',null,function(){ go('home'); }); navOn('home');
   getStatsCached(function(st){ if(!st){ fail(); return; } renderCal(st); },true);
 }
@@ -2035,7 +2048,7 @@ function dayLogSheet(w,d){
 
 // ═════════ เครื่องคำนวณ (ข้อ 8, 9, 12, 13, 14, 15, 18) ═════════
 var TOOL='lift';
-function tools(){ mode(null,'เครื่องคำนวณ',null,function(){ go('home'); }); navOn('home'); if(FOODDATA) return renderTools(); nutri(function(n){ FOODDATA=n; renderTools(); },function(){ renderTools(); }); }
+function tools(){ saveLast('tools'); mode(null,'เครื่องคำนวณ',null,function(){ go('home'); }); navOn('home'); if(FOODDATA) return renderTools(); nutri(function(n){ FOODDATA=n; renderTools(); },function(){ renderTools(); }); }
 function renderTools(){
   var a=app();
   var hd=el('div'); hd.appendChild(el('div','kick','CALCULATORS')); hd.appendChild(el('h1',null,'เครื่องคำนวณ')); hd.appendChild(el('div','mut','ตัวเลขเป็นค่าประมาณ ใช้ประกอบแผนจากโค้ช')); a.appendChild(hd);
@@ -2427,7 +2440,7 @@ var SESS=store('cd_sess'), ME=null, URL_TOKEN=/^[a-f0-9]{32}$/.test(Q.get('t')||
 var PAGE_URL=location.origin+location.pathname;
 function rpc(fn,args,ok,err){ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(err||fail); r[fn].apply(r,args||[]); }
 function saveSess(o){ SESS=o.sess; ME=o.me; try{ localStorage.setItem('cd_sess',SESS); }catch(e){} }
-function logout(){ ['cd_sess','cd_token','cd_pend_sched'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); SESS=''; ME=null; TOKEN=''; loginPage('in'); }
+function logout(){ try{ sessionStorage.removeItem('cd_last'); }catch(e){} try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('cd_schedl_')===0) localStorage.removeItem(k); }); }catch(e){} ['cd_sess','cd_token','cd_pend_sched'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); SESS=''; ME=null; TOKEN=''; loginPage('in'); }
 var LOGO_LINE='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6C21.7 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>';
 var EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function afield(lbl,type,ph,auto){ var w=el('div','afield'); var l=el('label',null,lbl); var i=el('input'); i.type=type; i.placeholder=ph||''; if(auto) i.autocomplete=auto; if(type==='tel'){ i.inputMode='tel'; i.maxLength=12; }
@@ -2517,8 +2530,8 @@ function afterAuth(){
 function route(){
   var on=ME&&ME.modules.online;
   var pt=ME&&ME.modules.pt;
-  if(on&&on.active){ TOKEN=on.token; store('cd_token',TOKEN); go(START||'home'); }
-  else if(pt&&pt.active&&pt.token){ TOKEN=pt.token; store('cd_token',TOKEN); if(!START&&ptHubOK()) ptHub(); else go(START||'home'); }
+  if(on&&on.active){ TOKEN=on.token; store('cd_token',TOKEN); goStart(); }
+  else if(pt&&pt.active&&pt.token){ TOKEN=pt.token; store('cd_token',TOKEN); app().textContent=''; app().appendChild(el('div','center','กำลังโหลด…')); schedRefresh(function(){ if(!START&&ptHubOK()) ptHub(); else goStart(); }); }
   else hub();
 }
 function hubCards(box,full){
@@ -2575,10 +2588,17 @@ function hub(){
 }
 // ── เมนูหลัก PT: ตารางนัดของฉัน + เข้าแอป ──
 var GRID_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
-function ptHubOK(){ var m=ME&&ME.modules; return !!(TOKEN&&m&&m.pt&&m.pt.active&&m.sched&&m.sched.url); }
-function schedOpen(){ var u=ME.modules.sched.url; location.href=u+(u.indexOf('from=')<0?(u.indexOf('?')<0?'?':'&')+'from=cd':''); }
+function schedKey(){ return 'cd_schedl_'+TOKEN; }
+function schedUrl(){ var m=ME&&ME.modules; if(m&&m.sched&&m.sched.url) return m.sched.url; try{ return TOKEN?localStorage.getItem(schedKey())||'':''; }catch(e){ return ''; } }
+function ptHubOK(){ var m=ME&&ME.modules; return !!(TOKEN&&m&&m.pt&&m.pt.active&&schedUrl()); }
+function schedRefresh(cb){ var m=ME&&ME.modules, done=false; function fin(){ if(!done){ done=true; cb&&cb(); } }
+  if(!TOKEN||!(m&&m.pt&&m.pt.active)||(m.sched&&m.sched.url)) return fin();
+  var had=schedUrl(); if(had) fin(); else setTimeout(fin,6000);
+  rpc('getSchedLink',[TOKEN],function(o){ try{ if(o&&o.url) localStorage.setItem(schedKey(),o.url); else localStorage.removeItem(schedKey()); }catch(e){} fin(); },function(){ fin(); });
+}
+function schedOpen(){ var u=schedUrl(); location.href=u+(u.indexOf('from=')<0?(u.indexOf('?')<0?'?':'&')+'from=cd':''); }
 function schedFetch(ok,bad){
-  var u; try{ u=new URL(ME.modules.sched.url); }catch(e){ return bad(); }
+  var u; try{ u=new URL(schedUrl()); }catch(e){ return bad(); }
   var t=u.searchParams.get('t'), api=u.searchParams.get('api'); if(!t||!api) return bad();
   var ck='cd_schedc_'+t; try{ var c=JSON.parse(sessionStorage.getItem(ck)||'null'); if(c) ok(c,true); }catch(e){}
   var ctl=window.AbortController?new AbortController():null; var tm=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
@@ -2587,6 +2607,7 @@ function schedFetch(ok,bad){
     .catch(function(){ clearTimeout(tm); bad(); });
 }
 function ptHub(){
+  saveLast('hub');
   window.scrollTo(0,0); mode(null); document.body.classList.add('pth');
   var a=app(), m=ME.modules;
   a.appendChild(el('div','pk','COACH DREAM PROJECT'));
@@ -2655,7 +2676,7 @@ function accountPage(){
     return;
   }
   if(SESS){ app().appendChild(el('div','center','กำลังโหลด…')); rpc('authMe',[SESS],function(m){ ME=m; afterAuth(); },function(e){ try{ localStorage.removeItem('cd_sess'); }catch(x){} SESS=''; if(TOKEN) go(START||'home'); else { loginPage('in'); fail(e); } }); return; }
-  if(TOKEN){ go(START||'home'); return; }
+  if(TOKEN){ goStart(); return; }
   loginPage(sl?'in':'in');
 })();
 
